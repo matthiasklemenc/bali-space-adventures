@@ -225,9 +225,7 @@ const TrollWorld = (function () {
     // Höhleneingang am Ende
     if (FOREST_LEN + 200 > L) {
       const x = FOREST_LEN + 200;
-      ctx.fillStyle = '#5f6670'; ctx.beginPath(); ctx.ellipse(x, GYF, 260, 330, 0, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#121418'; ctx.beginPath(); ctx.ellipse(x, GYF, 150, 230, 0, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = '#f4f8ff'; ctx.beginPath(); ctx.ellipse(x, GYF - 300, 200, 40, 0, 0, Math.PI * 2); ctx.fill();
+      if (IMG.cave_entrance) drawSprite(IMG.cave_entrance.frames[0], x, GYF + 6, false);   // Bild: tools/sprites.json "cave_entrance"
     }
     for (const o of S.obst) if (o.x > L && o.x < R) drawObst(o);
     for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 5, now, 44, 'coin', c.x);
@@ -301,8 +299,8 @@ const TrollWorld = (function () {
     // Eiszapfen
     for (const ic of S.icicles) {
       ic.t += dt;
-      if (ic.t > 0.9) { ic.vy += 2600 * dt; ic.y += ic.vy * dt; }
-      if (!ic.dead && ic.y >= GYC - 10) { ic.dead = 0.01; ic.y = GYC - 10; tone(1400, 0.15, 'triangle', 0.05, 900); }
+      if (ic.t > 0.9 && !ic.dead) { ic.vy += 2600 * dt; ic.y += ic.vy * dt; }   // zersprungen = bleibt liegen
+      if (!ic.dead && ic.y >= GYC - 10) { ic.dead = 0.01; ic.y = GYC + 4; ic.ground = true; tone(1400, 0.15, 'triangle', 0.05, 900); }
       if (ic.dead) ic.dead += dt;
       if (!ic.dead && Math.abs(ic.x - k.x) < 34 && ic.y > k.y - 170 && ic.y < k.y) { ic.dead = 0.01; hurt(ic.x); }
     }
@@ -331,7 +329,7 @@ const TrollWorld = (function () {
       if (!B.smashed && B.t > 0.62) {
         B.smashed = true; tone(70, 0.4, 'square', 0.12, 40);
         const xs = [k.x, k.x + (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 200), 450 + Math.random() * (CAVE_W - 550)];
-        xs.forEach(x => S.icicles.push({ x: Math.max(380, Math.min(CAVE_W - 80, x)), y: 150, vy: 0, t: 0 }));
+        xs.forEach(x => S.icicles.push({ x: Math.max(380, Math.min(CAVE_W - 80, x)), y: 150, vy: 0, t: 0, v: Math.floor(Math.random() * 4) }));
       }
       if (B.t > 0.9) { B.state = 'wait'; B.t = 0; B.smashed = false; }
     }
@@ -392,9 +390,12 @@ const TrollWorld = (function () {
     });
     for (const ic of S.icicles) {
       if (ic.t < 0.9 && !ic.dead) { ctx.fillStyle = `rgba(0,0,0,${0.25 + ic.t * 0.3})`; ctx.beginPath(); ctx.ellipse(ic.x, GYC + 4, 26 + ic.t * 10, 7, 0, 0, Math.PI * 2); ctx.fill(); }
-      ctx.save(); ctx.globalAlpha = ic.dead ? Math.max(0, 1 - ic.dead * 2) : 1;
-      const g = ctx.createLinearGradient(ic.x - 14, 0, ic.x + 14, 0); g.addColorStop(0, '#e8f8ff'); g.addColorStop(1, '#7fc8f0');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ic.x - 15, ic.y - 70); ctx.lineTo(ic.x + 15, ic.y - 70); ctx.lineTo(ic.x, ic.y); ctx.fill(); ctx.restore();
+      // Bilder: icicle (4 Varianten) und icicle_break (4 Phasen: Aufprall, Brechen, Splitter, Krümel)
+      if (!ic.dead) { if (IMG.icicle) drawSprite(IMG.icicle.frames[ic.v || 0], ic.x, ic.y + 2, false); }
+      else if (IMG.icicle_break) {
+        const fr = IMG.icicle_break.frames, n = Math.min(3, (ic.ground ? 0 : 2) + Math.floor(ic.dead / 0.11));
+        drawSprite(fr[n], ic.x, ic.ground ? ic.y : ic.y + 20, false, n === 3 ? Math.max(0, 1 - (ic.dead - 0.33) * 6) : 1);
+      }
     }
     for (const c of S.coins) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 5, now, 46, 'coin', c.x);
     drawBoss();

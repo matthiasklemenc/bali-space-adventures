@@ -2334,5 +2334,45 @@
   "gruen": true,
   "_hinweis": "Lys, die Glühbirne: 1 normal, 2 Blinzeln, 3 leuchtend, 4 zwinkernd",
   "gruenstich": true
+ },
+ "icicle": {
+  "bogen": "Eiszapfen-Animationssequenz.png",
+  "raster": [
+   4,
+   2
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 140,
+  "gruen": true,
+  "_hinweis": "Troll-Höhle: fallende Eiszapfen (4 Varianten, obere Reihe)"
+ },
+ "icicle_break": {
+  "bogen": "Eiszapfen-Animationssequenz.png",
+  "raster": [
+   4,
+   2
+  ],
+  "bilder": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 129,
+  "fps": 10,
+  "gruen": true,
+  "_hinweis": "Troll-Höhle: Eiszapfen zerspringt am Boden (4 Phasen, untere Reihe, gleiche Bodenlinie). hoehe 129 = gleicher Massstab wie icicle (140 * 368/398)"
+ },
+ "cave_entrance": {
+  "bogen": "Verschneiter Trollhöhleneingang mit Fackeln.png",
+  "oben_weg": 0,
+  "hoehe": 480,
+  "gruen": true,
+  "_hinweis": "Trollwald: Höhleneingang am Ende (Troll passt aufrecht hinein)"
  }
 }
