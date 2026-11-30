@@ -1,0 +1,6 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+# interne Notizen, nur lokal
+UEBERGABE.md
