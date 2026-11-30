@@ -158,6 +158,22 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 @media (max-height:430px){.tbtn span{display:none}.tbtn{padding:4px 8px}.tbtn img{width:30px;height:30px}.maphint{display:none}.bubble p{font-size:15px}.mico{width:42px;height:42px}.mtx{font-size:13px}.mtx b{font-size:15px}.mrow{padding:5px 8px}.msell{min-height:40px;padding:6px 12px}.buy>.svth{width:110px}.scenebtn{right:118px}}
 @media (max-width:700px){.bubble{max-width:42%}.mktlist{width:52%}}
 @media (prefers-reduced-motion:reduce){.ship{animation:none}}
+/* Niedrige Handy-Bildschirme (quer): Fenster kompakter, damit nichts gescrollt werden muss */
+@media (max-height:430px){.overlay{padding:8px}.dialog{gap:8px}.dialog .panel{padding:10px 14px}.dialog .speaker{font-size:17px}.qline{font-size:17px;margin:2px 0 4px}.ans{font-size:16px;padding:5px 12px;min-height:38px;margin-top:5px}.dialog .spk:not(.mini){width:30px;height:30px;font-size:15px;margin-left:10px}.dialog .say{font-size:16px!important;line-height:1.3}.dialog h2{font-size:22px}.dialog .big{min-height:42px;padding:7px 22px}.dialog .soft{min-height:38px;padding:6px 14px}.qx{width:32px;height:32px;top:6px;right:6px}}
+@media (max-height:340px){.overlay{padding:5px}.ans{min-height:34px;margin-top:4px;padding:4px 12px}.dialog .panel{padding:8px 12px}}
+/* Quiz: 🔊 immer rechts neben dem Text (nie in eigener Zeile) */
+.ans{display:flex;align-items:center;gap:10px}.ans>span:first-child{flex:1}.ans .spk{margin-left:0}
+/* Quiz: Rückmeldung und Weiter-Knopf in einer Zeile */
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.qfoot:has(#qNext[style*=none]):has(#qRes:empty){display:none}#qRes{font-size:18px;flex:1}
+@media (max-height:430px){.qfoot{margin-top:6px}#qRes{font-size:16px}}
+/* Figurenwahl: Karten nehmen nur den Platz, der übrig bleibt – Bild passt sich an, nie runterscrollen */
+#scrChar{overflow:hidden}#scrChar .content{min-height:0}
+.cards{flex:1 1 0;grid-auto-rows:minmax(0,1fr)}
+.char{min-height:0;height:100%}
+.char img{flex:1 1 0;min-height:0;max-height:none;width:100%;object-fit:contain;object-position:center bottom}
+.char .q{min-height:0;font-size:clamp(36px,12vh,80px)}
+#scrChar .row{flex:none;flex-wrap:nowrap}
+@media (max-height:430px){#scrChar .content{gap:8px}#scrChar .topbar h2{font-size:22px}#scrChar .topbar .soft{min-height:36px;padding:5px 14px}.char{padding:4px;border-width:3px;border-radius:14px}.char .nm{font-size:17px;margin-top:2px}.cards .char img{max-height:none}.char .tag{font-size:12px;top:5px}#scrChar .row label{font-size:15px!important}#scrChar input.name{min-height:40px;padding:6px 12px;font-size:17px;width:min(240px,100%)}#scrChar .big{min-height:42px;padding:7px 24px}}
 </style>
 </head>
 <body>

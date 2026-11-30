@@ -244,8 +244,7 @@ function quizDialog(qKey, aKey, country, sect, onNext) {
   dialog(`<div class="panel"><button class="qx" id="qX" aria-label="X">✕</button><div class="speaker">💡 ${esc(t('quizTitle'))}</div>
     <p class="qline"><span class="say">${esc(t(qKey))}</span>${spk(t(qKey))}</p>
     ${ans.map((x, i) => `<button class="ans" data-i="${i}"><span>${esc(x.a)}</span>${spk(x.a)}</button>`).join('')}
-    <p id="qRes" style="margin-top:10px;font-size:18px;min-height:24px"></p></div>
-    <div class="row"><button class="big" id="qNext" style="display:none">${esc(t('next'))}</button></div>`);
+    <div class="qfoot"><p id="qRes"></p><button class="big" id="qNext" style="display:none">${esc(t('next'))}</button></div></div>`);
   speak(t(qKey));
   const box = byId('dialog');
   box.querySelectorAll('.spk').forEach(s => {
