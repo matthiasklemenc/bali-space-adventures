@@ -17,7 +17,6 @@
       <div class="row">
         <button class="big" id="playBtn" data-t="play"></button>
         <button class="soft" id="newBtn" data-t="newGame"></button>
-        <button class="soft" id="storyBtn" data-t="storyBtn"></button>
       </div>
       <div class="row"><a class="soft" id="bookBtn" data-t="book" target="_blank" rel="noopener" style="text-decoration:none;display:none"></a></div>
     </div>
@@ -33,6 +32,7 @@
     <div class="row">
       <label class="say" data-t="yourName" for="nameIn" style="font-size:18px"></label>
       <input class="name" id="nameIn" maxlength="16" autocomplete="off">
+      <button class="soft" id="storyBtn" data-t="storyBtn"></button>
       <button class="big" id="charNext" data-t="next"></button>
     </div>
   </div>
@@ -41,7 +41,7 @@
 <!-- Vorgeschichte auf Aurora 61 -->
 <section class="screen" id="scrStory">
   <div class="stbg" id="stBg"></div>
-  <div class="ststage" id="stStage"><img id="stImg" alt=""></div>
+  <div class="ststage" id="stStage"><img id="stImg" alt=""><div class="stmiss" id="stMiss" style="display:none" data-t="picSoon"></div></div>
   <div class="sttop"><span class="pill" id="stNum"></span><span class="sp"></span><button class="soft" id="stSkip" data-t="skip"></button></div>
   <div class="stbar">
     <button class="stnav" id="stPrev" aria-label="◀">◀</button>

@@ -40,7 +40,10 @@ document.getElementById('soundBtn').addEventListener('click', () => { SAVE.sound
 document.getElementById('fsBtn').addEventListener('click', () => {
   try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => { try { screen.orientation.lock('landscape'); } catch (e) {} }).catch(() => {}); } catch (e) {}
 });
-document.getElementById('playBtn').addEventListener('click', () => { audio(); SFX.click(); show(SAVE.char ? 'scrMap' : 'scrChar'); });
+document.getElementById('playBtn').addEventListener('click', () => { audio(); SFX.click(); openChar(); });
+function openChar() {   // Figurenwahl, vorausgefüllt mit der gespeicherten Figur und dem Namen
+  if (SAVE.char) pickedChar = SAVE.char; byId('nameIn').value = SAVE.name || ''; show('scrChar');
+}
 document.getElementById('newBtn').addEventListener('click', () => {
   SFX.click();
   dialog(`<div class="panel"><p class="say" style="font-size:20px">${esc(t('confirmNew'))}</p></div>
@@ -68,9 +71,11 @@ function renderChars() {
   applyTexts(byId('scrChar'));
 }
 byId('charNext').addEventListener('click', () => {
-  SFX.click(); SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store();
-  if (!SAVE.storySeen) Story.open(() => show('scrMap')); else show('scrMap');
+  SFX.click(); saveChar(); show('scrMap');
 });
+function saveChar() { SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store(); }
+// "Die Geschichte" auf der Figurenwahl: erst Figur + Name merken, dann die Geschichte für diese Figur zeigen, danach zurück zur Figurenwahl
+byId('storyBtn').addEventListener('click', () => { audio(); SFX.click(); saveChar(); Story.open(() => openChar()); });
 
 // ---------- Reisekarte ----------
 // Positionen der Nummern auf dem Kartenbild (in Prozent, Bild 2000 x 810)

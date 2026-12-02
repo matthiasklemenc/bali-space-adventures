@@ -197,6 +197,7 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 .mcard .front b{font-size:calc(var(--ch)*.42);font-weight:400;line-height:1}.mcard .front i{font-style:normal;font-size:clamp(11px,calc(var(--ch)*.12),18px);font-weight:600;margin-top:4px;text-align:center}
 .mcard.up .back{transform:rotateY(180deg)}.mcard.up .front{transform:rotateY(360deg)}
 .mcard.ok .front{border-color:#5fd38a;background:#effff4}
+.stmiss{aspect-ratio:16/9;height:100%;max-width:100%;border-radius:14px;border:3px dashed rgba(255,255,255,.5);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8);font-size:26px;font-weight:600}
 </style>
 </head>
 <body>
@@ -220,7 +221,6 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
       <div class="row">
         <button class="big" id="playBtn" data-t="play"></button>
         <button class="soft" id="newBtn" data-t="newGame"></button>
-        <button class="soft" id="storyBtn" data-t="storyBtn"></button>
       </div>
       <div class="row"><a class="soft" id="bookBtn" data-t="book" target="_blank" rel="noopener" style="text-decoration:none;display:none"></a></div>
     </div>
@@ -236,6 +236,7 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
     <div class="row">
       <label class="say" data-t="yourName" for="nameIn" style="font-size:18px"></label>
       <input class="name" id="nameIn" maxlength="16" autocomplete="off">
+      <button class="soft" id="storyBtn" data-t="storyBtn"></button>
       <button class="big" id="charNext" data-t="next"></button>
     </div>
   </div>
@@ -244,7 +245,7 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 <!-- Vorgeschichte auf Aurora 61 -->
 <section class="screen" id="scrStory">
   <div class="stbg" id="stBg"></div>
-  <div class="ststage" id="stStage"><img id="stImg" alt=""></div>
+  <div class="ststage" id="stStage"><img id="stImg" alt=""><div class="stmiss" id="stMiss" style="display:none" data-t="picSoon"></div></div>
   <div class="sttop"><span class="pill" id="stNum"></span><span class="sp"></span><button class="soft" id="stSkip" data-t="skip"></button></div>
   <div class="stbar">
     <button class="stnav" id="stPrev" aria-label="◀">◀</button>
@@ -785,8 +786,8 @@ const VOICE_LANG = { de: 'de-DE', en: 'en-US', es: 'es-MX' };
 // ===== Weitere Texte: Vorgeschichte + neue Länder (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten stammen aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
-  storyBtn: 'Die Geschichte', skip: 'Überspringen',
-  story1: 'Weit draussen im All, im Sternbild Löwe, liegt ein unsichtbarer Planet: Aurora 61. Dort gibt es viele Bäume, Flüsse und Wasserfälle. Hier wohnt {name} mit Opa Abu.',
+  storyBtn: 'Die Geschichte', skip: 'Überspringen', picSoon: 'Bild folgt',
+  story1: 'Weit draussen im All, im Sternbild Löwe, liegt ein unsichtbarer Planet: Aurora 61. Dort gibt es viele Bäume, Flüsse und Wasserfälle. Hier wohnen Bali und {name} mit Opa Abu.',
   story2: 'Eines Abends liest Abu {name} aus einem Buch über einen anderen Planeten vor. Dort soll es eine Mauer geben, die so lang ist, dass man ihr Ende nicht sieht. Und eine Pyramide, so riesig, dass 100 Raumschiffe hineinpassen würden!',
   story3: 'Abu lacht: „Dieser Planet heisst Erde. Du kannst ihn besuchen! Nimm meine Kamera mit.“ – „Danke, Abu! Ich fliege zur Erde und bringe dir ganz viele Fotos mit!“',
   story4: 'Am nächsten Morgen packt {name} den Rucksack und macht sich auf den Weg zum Weltraumbahnhof.',
@@ -834,8 +835,8 @@ Object.assign(TEXT.de, {
   lys_france_cannes_a: 'Bei einem Filmfestival laufen die Schauspielerinnen und Schauspieler über einen langen roten Teppich zum Kino. Alle Fotografen machen dann Fotos von ihnen.',
 });
 Object.assign(TEXT.en, {
-  storyBtn: 'The story', skip: 'Skip',
-  story1: 'Far out in space, in the constellation of Leo, there is an invisible planet: Aurora 61. It has lots of trees, rivers and waterfalls. This is where {name} lives with Grandpa Abu.',
+  storyBtn: 'The story', skip: 'Skip', picSoon: 'Picture coming soon',
+  story1: 'Far out in space, in the constellation of Leo, there is an invisible planet: Aurora 61. It has lots of trees, rivers and waterfalls. This is where Bali and {name} live with Grandpa Abu.',
   story2: 'One evening Abu reads {name} a book about another planet. There is supposed to be a wall so long that you cannot even see the end of it. And a pyramid so huge that 100 spaceships would fit inside!',
   story3: 'Abu laughs: “This planet is called Earth. You can visit it! Take my camera with you.” – “Thank you, Abu! I will fly to Earth and bring you back lots of photos!”',
   story4: 'The next morning {name} packs a backpack and sets off for the space station.',
@@ -883,8 +884,8 @@ Object.assign(TEXT.en, {
   lys_france_cannes_a: 'At a film festival the actors walk along a long red carpet to the cinema. All the photographers then take pictures of them.',
 });
 Object.assign(TEXT.es, {
-  storyBtn: 'La historia', skip: 'Saltar',
-  story1: 'Muy lejos en el espacio, en la constelación de Leo, hay un planeta invisible: Aurora 61. Tiene muchos árboles, ríos y cascadas. Aquí vive {name} con el abuelo Abu.',
+  storyBtn: 'La historia', skip: 'Saltar', picSoon: 'Imagen próximamente',
+  story1: 'Muy lejos en el espacio, en la constelación de Leo, hay un planeta invisible: Aurora 61. Tiene muchos árboles, ríos y cascadas. Aquí viven Bali y {name} con el abuelo Abu.',
   story2: 'Una noche Abu le lee a {name} un libro sobre otro planeta. Dicen que allí hay una muralla tan larga que no se ve su final. ¡Y una pirámide tan enorme que cabrían 100 naves espaciales dentro!',
   story3: 'Abu se ríe: «Ese planeta se llama Tierra. ¡Puedes visitarlo! Llévate mi cámara.» – «¡Gracias, Abu! Volaré a la Tierra y te traeré muchísimas fotos.»',
   story4: 'A la mañana siguiente {name} prepara la mochila y se pone en camino hacia la estación espacial.',
@@ -1577,7 +1578,10 @@ document.getElementById('soundBtn').addEventListener('click', () => { SAVE.sound
 document.getElementById('fsBtn').addEventListener('click', () => {
   try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => { try { screen.orientation.lock('landscape'); } catch (e) {} }).catch(() => {}); } catch (e) {}
 });
-document.getElementById('playBtn').addEventListener('click', () => { audio(); SFX.click(); show(SAVE.char ? 'scrMap' : 'scrChar'); });
+document.getElementById('playBtn').addEventListener('click', () => { audio(); SFX.click(); openChar(); });
+function openChar() {   // Figurenwahl, vorausgefüllt mit der gespeicherten Figur und dem Namen
+  if (SAVE.char) pickedChar = SAVE.char; byId('nameIn').value = SAVE.name || ''; show('scrChar');
+}
 document.getElementById('newBtn').addEventListener('click', () => {
   SFX.click();
   dialog(`<div class="panel"><p class="say" style="font-size:20px">${esc(t('confirmNew'))}</p></div>
@@ -1605,9 +1609,11 @@ function renderChars() {
   applyTexts(byId('scrChar'));
 }
 byId('charNext').addEventListener('click', () => {
-  SFX.click(); SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store();
-  if (!SAVE.storySeen) Story.open(() => show('scrMap')); else show('scrMap');
+  SFX.click(); saveChar(); show('scrMap');
 });
+function saveChar() { SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store(); }
+// "Die Geschichte" auf der Figurenwahl: erst Figur + Name merken, dann die Geschichte für diese Figur zeigen, danach zurück zur Figurenwahl
+byId('storyBtn').addEventListener('click', () => { audio(); SFX.click(); saveChar(); Story.open(() => openChar()); });
 
 // ---------- Reisekarte ----------
 // Positionen der Nummern auf dem Kartenbild (in Prozent, Bild 2000 x 810)
@@ -3833,24 +3839,32 @@ const Country = (function () {
 
 // ---- story.js ----
 // ===== Vorgeschichte auf Aurora 61 (Bildergeschichte wie im Buch) =====
-// Kommt einmal nach der Figurenwahl (SAVE.storySeen) und jederzeit über den Knopf "Geschichte" auf dem Startbildschirm.
-// Bilder: docs/assets/story/s1..s9 (Ausschnitte aus dem Buch, Seiten "Aurora 61" und "Welcome back", Raumschiff vom Cover).
+// Knopf "Die Geschichte" auf der Figurenwahl (erst Figur wählen, dann Geschichte – Bilder passen zur Figur).
+// Bilder: docs/assets/story/<name>.jpg = für alle gleich (Planet, Raumschiff, Erde).
+// Seiten mit der Spielfigur: docs/assets/story/<figur>/<name>.jpg (z. B. story/kai/s2_read.jpg). Bali = Buchbilder (story/s2_read.jpg …).
+// Fehlt das Bild für die Figur, steht dort "Bild folgt".
 // Texte: story1..story9 in i18n_more.js. Antippen / Leertaste / ▶ = weiter, ◀ = zurück, "Überspringen" = direkt zur Reisekarte.
 const Story = (function () {
   const PAGES = ['s1_aurora', 's2_read', 's3_camera', 's4_station', 's5_city', 's6_ships', 's7_cockpit', 's8_fly', 's9_earth'];
+  const WITH_CHAR = { s2_read: 1, s3_camera: 1, s4_station: 1, s5_city: 1, s6_ships: 1, s7_cockpit: 1 };   // Seiten, auf denen die Spielfigur zu sehen ist
   let i = 0, onEnd = null, on = false;
   const pre = {};
-  function preload(n) { if (n < PAGES.length && !pre[n]) pre[n] = loadImage('assets/story/' + PAGES[n] + '.jpg'); }
+  function srcOf(n) { const p = PAGES[n], c = SAVE.char || 'kai'; return 'assets/story/' + (WITH_CHAR[p] && c !== 'bali' ? c + '/' : '') + p + '.jpg'; }
+  function preload(n) { if (n < PAGES.length && !pre[n]) { const im = new Image(); im.onerror = () => { im.bad = true; }; im.src = srcOf(n); pre[n] = im; } }
   function render() {
-    const src = 'assets/story/' + PAGES[i] + '.jpg', txt = fill(t('story' + (i + 1)));
-    byId('stImg').src = src; byId('stBg').style.backgroundImage = `url(${src})`;
-    byId('stText').textContent = txt; byId('stSpk').dataset.say = txt;
+    const src = srcOf(i), txt = fill(t('story' + (i + 1))), im = byId('stImg');
+    byId('stMiss').style.display = 'none'; im.style.display = '';
+    im.onerror = () => { im.style.display = 'none'; byId('stMiss').style.display = ''; byId('stBg').style.backgroundImage = 'none'; };
+    im.src = src; byId('stBg').style.backgroundImage = `url(${src})`;
+    byId('stText').textContent = txt; byId('stSpk').dataset.say = sayText(txt);
     byId('stNum').textContent = `${i + 1} / ${PAGES.length}`;
     byId('stPrev').style.visibility = i > 0 ? 'visible' : 'hidden';
     byId('stNext').textContent = i < PAGES.length - 1 ? '▶' : '🚀';
     byId('stImg').classList.remove('in'); void byId('stImg').offsetWidth; byId('stImg').classList.add('in');
-    preload(i + 1); speak(txt);
+    preload(i + 1); speak(sayText(txt));
   }
+  // Vorlesen: Zahl vor einem Punkt ("Aurora 61.") würde als Ordnungszahl gelesen und ohne Pause weitergehen -> Punkt durch Pause ersetzen
+  function sayText(x) { return x.replace(/(\d)\.(\s)/g, '$1 …$2'); }
   function go(d) {
     if (!on) return;
     if (i + d >= PAGES.length) { end(); return; }
@@ -3880,7 +3894,6 @@ const Story = (function () {
     if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); go(1); }
     else if (e.code === 'ArrowLeft') go(-1); else if (e.code === 'Escape') end();
   });
-  byId('storyBtn').addEventListener('click', () => { audio(); SFX.click(); open(() => show('scrTitle')); });
   return { open };
 })();
 

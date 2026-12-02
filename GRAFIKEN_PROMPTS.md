@@ -63,21 +63,24 @@ Erstelle einen Animations-Bilderbogen im Stil eines farbenfrohen 3D-Kinderbuchs 
 
 ---
 
-## C – Vorgeschichte mit Kai (statt Bali)
+## C – Vorgeschichte
 
-Die Vorgeschichte benutzt jetzt Bilder aus dem Buch – darauf ist **Bali** zu sehen, gespielt wird aber **Kai**.
-Wenn du willst, ersetzen diese Bilder die Buchbilder. Für alle gilt:
+**C0 – Startbild Aurora 61 (schickt Matt):** Das erste Bild ist im Moment nur ein schmales Hochformat-Stück aus dem Buch. Matt schickt ein eigenes, breites Bild vom Planeten Aurora 61 (Querformat). Speichern als `Game Assets\Story Aurora 61.png` → wird `docs/assets/story/s1_aurora.jpg`.
+
+**C1–C6 – Kai-Bilder:** Die Geschichte passt sich der gewählten Figur an. Für Kai zeigt das Spiel bis dahin auf diesen 6 Seiten „Bild folgt“ (die Buchbilder mit Bali bleiben für Bali). Für alle gilt:
 
 ```
 Im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), Querformat 16:9. Kai ist ein 6-jähriger Junge mit blonden, schulterlangen Haaren, blauer Kappe, kurzen Hosen, Turnschuhen und Rucksack. Abu ist sein Opa: weisser Bart, Brille, freundliches Lachen, kariertes Hemd mit Hosenträgern. Keine Schrift.
 ```
 
-- **C1 `Story Kai liest mit Abu.png`** – Abu liest Kai abends auf dem Sofa aus einem Buch vor, warmes Licht.
-- **C2 `Story Kamera.png`** – Abu gibt Kai lachend seine alte Kamera, Kai freut sich riesig.
-- **C3 `Story Weg zum Weltraumbahnhof.png`** – Kai läuft mit Rucksack durch einen bunten Blumenweg auf Aurora 61, hinten futuristische Gebäude.
-- **C4 `Story Weltraumbahnhof.png`** – Kai steht von hinten vor einer futuristischen Stadt mit startenden Raketen.
-- **C5 `Story Raumschiffhalle.png`** – Kai steht von hinten in einer hellen Halle voller gelb-weisser Raumschiffe.
-- **C6 `Story Cockpit.png`** – Kai sitzt im Cockpit und schaut aus dem Fenster ins All, unten die Erde.
+| Nr. | Datei in `Game Assets` | Motiv | wird im Spiel |
+|---|---|---|---|
+| C1 | `Story Kai liest mit Abu.png` | Abu liest Kai und seiner Schwester Bali abends auf dem Sofa aus einem Buch vor, warmes Licht | story/kai/s2_read.jpg |
+| C2 | `Story Kamera.png` | Abu gibt Kai lachend seine alte Kamera, Kai freut sich riesig | story/kai/s3_camera.jpg |
+| C3 | `Story Weg zum Weltraumbahnhof.png` | Kai läuft mit Rucksack durch einen bunten Blumenweg auf Aurora 61, hinten futuristische Gebäude | story/kai/s4_station.jpg |
+| C4 | `Story Weltraumbahnhof.png` | Kai steht von hinten vor einer futuristischen Stadt mit startenden Raketen | story/kai/s5_city.jpg |
+| C5 | `Story Raumschiffhalle.png` | Kai steht von hinten in einer hellen Halle voller gelb-weisser Raumschiffe | story/kai/s6_ships.jpg |
+| C6 | `Story Cockpit.png` | Kai sitzt im Cockpit und schaut aus dem Fenster ins All, unten die Erde | story/kai/s7_cockpit.jpg |
 
 ---
 

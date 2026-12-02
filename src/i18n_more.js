@@ -1,8 +1,8 @@
 // ===== Weitere Texte: Vorgeschichte + neue Länder (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten stammen aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
-  storyBtn: 'Die Geschichte', skip: 'Überspringen',
-  story1: 'Weit draussen im All, im Sternbild Löwe, liegt ein unsichtbarer Planet: Aurora 61. Dort gibt es viele Bäume, Flüsse und Wasserfälle. Hier wohnt {name} mit Opa Abu.',
+  storyBtn: 'Die Geschichte', skip: 'Überspringen', picSoon: 'Bild folgt',
+  story1: 'Weit draussen im All, im Sternbild Löwe, liegt ein unsichtbarer Planet: Aurora 61. Dort gibt es viele Bäume, Flüsse und Wasserfälle. Hier wohnen Bali und {name} mit Opa Abu.',
   story2: 'Eines Abends liest Abu {name} aus einem Buch über einen anderen Planeten vor. Dort soll es eine Mauer geben, die so lang ist, dass man ihr Ende nicht sieht. Und eine Pyramide, so riesig, dass 100 Raumschiffe hineinpassen würden!',
   story3: 'Abu lacht: „Dieser Planet heisst Erde. Du kannst ihn besuchen! Nimm meine Kamera mit.“ – „Danke, Abu! Ich fliege zur Erde und bringe dir ganz viele Fotos mit!“',
   story4: 'Am nächsten Morgen packt {name} den Rucksack und macht sich auf den Weg zum Weltraumbahnhof.',
@@ -50,8 +50,8 @@ Object.assign(TEXT.de, {
   lys_france_cannes_a: 'Bei einem Filmfestival laufen die Schauspielerinnen und Schauspieler über einen langen roten Teppich zum Kino. Alle Fotografen machen dann Fotos von ihnen.',
 });
 Object.assign(TEXT.en, {
-  storyBtn: 'The story', skip: 'Skip',
-  story1: 'Far out in space, in the constellation of Leo, there is an invisible planet: Aurora 61. It has lots of trees, rivers and waterfalls. This is where {name} lives with Grandpa Abu.',
+  storyBtn: 'The story', skip: 'Skip', picSoon: 'Picture coming soon',
+  story1: 'Far out in space, in the constellation of Leo, there is an invisible planet: Aurora 61. It has lots of trees, rivers and waterfalls. This is where Bali and {name} live with Grandpa Abu.',
   story2: 'One evening Abu reads {name} a book about another planet. There is supposed to be a wall so long that you cannot even see the end of it. And a pyramid so huge that 100 spaceships would fit inside!',
   story3: 'Abu laughs: “This planet is called Earth. You can visit it! Take my camera with you.” – “Thank you, Abu! I will fly to Earth and bring you back lots of photos!”',
   story4: 'The next morning {name} packs a backpack and sets off for the space station.',
@@ -99,8 +99,8 @@ Object.assign(TEXT.en, {
   lys_france_cannes_a: 'At a film festival the actors walk along a long red carpet to the cinema. All the photographers then take pictures of them.',
 });
 Object.assign(TEXT.es, {
-  storyBtn: 'La historia', skip: 'Saltar',
-  story1: 'Muy lejos en el espacio, en la constelación de Leo, hay un planeta invisible: Aurora 61. Tiene muchos árboles, ríos y cascadas. Aquí vive {name} con el abuelo Abu.',
+  storyBtn: 'La historia', skip: 'Saltar', picSoon: 'Imagen próximamente',
+  story1: 'Muy lejos en el espacio, en la constelación de Leo, hay un planeta invisible: Aurora 61. Tiene muchos árboles, ríos y cascadas. Aquí viven Bali y {name} con el abuelo Abu.',
   story2: 'Una noche Abu le lee a {name} un libro sobre otro planeta. Dicen que allí hay una muralla tan larga que no se ve su final. ¡Y una pirámide tan enorme que cabrían 100 naves espaciales dentro!',
   story3: 'Abu se ríe: «Ese planeta se llama Tierra. ¡Puedes visitarlo! Llévate mi cámara.» – «¡Gracias, Abu! Volaré a la Tierra y te traeré muchísimas fotos.»',
   story4: 'A la mañana siguiente {name} prepara la mochila y se pone en camino hacia la estación espacial.',
