@@ -211,14 +211,18 @@ const Mini = (function () {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true, noAct: true,
     setup() {
       S.kai = kaiNew(VW / 2); S.time = D.time || 40; S.items = []; S.spawn = 0.6; S.coinT = 0; S.coinN = 0;
+      if (D.order) { const r = () => Math.floor(Math.random() * D.good.length); S.queue = [r(), r(), r()]; S.since = 1; S.level = 0; S.qShift = 0; }   // Bestell-Leiste: die nächsten 3 Brote in der richtigen Reihenfolge
     },
     update(dt) {
       const k = S.kai, dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
       k.vx = dir * 560; if (dir) k.face = dir; k.x = Math.max(50, Math.min(VW - 50, k.x + k.vx * dt)); kaiPhysics(k, dt);
-      const el = (D.time || 40) - S.time, rate = Math.max(0.42, 0.85 - el * 0.012);
+      const el = (D.time || 40) - S.time, lv = S.level || 0, rate = Math.max(D.order ? 0.3 : 0.42, 0.85 - el * 0.012 - lv * 0.012);   // mit jedem richtigen Brot (Bestellung) etwas schneller
+      S.qShift = Math.max(0, (S.qShift || 0) - dt * 5);
       S.spawn -= dt; if (S.spawn <= 0) {
-        S.spawn = rate; const bad = Math.random() < (D.badRate || 0.22), list = bad ? D.bad : D.good, it = list[Math.floor(Math.random() * list.length)];
-        S.items.push({ x: 70 + Math.random() * (VW - 140), y: -60, vy: 220 + el * 5 + Math.random() * 80, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 4, it, bad });
+        S.spawn = rate; const bad = Math.random() < (D.badRate || 0.22), list = bad ? D.bad : D.good;
+        let gi = Math.floor(Math.random() * list.length);
+        if (D.order && !bad) { if (S.since >= 2) gi = S.queue[0]; S.since = gi === S.queue[0] ? 0 : S.since + 1; }   // spätestens jedes 3. gute Brot ist das gesuchte
+        S.items.push({ x: 70 + Math.random() * (VW - 140), y: -60, vy: 220 + el * 5 + lv * 14 + Math.random() * 80, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 4, it: list[gi], gi, bad });
       }
       const nextCoin = (S.coinN + 0.6) * (D.time || 40) / (COINS + 0.5);
       if (S.coinN < COINS && el > nextCoin) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.items.push({ x: 90 + Math.random() * (VW - 180), y: -60, vy: 260, rot: 0, vr: 0, coin: id }); }
@@ -228,7 +232,11 @@ const Mini = (function () {
           o.done = true;
           if (o.coin) { if (takeCoin(o.coin, 1)) float('+1', o.x, o.y - 30, '#ffd34d'); }
           else if (o.bad) { S.score = Math.max(0, S.score - 2); k.blink = 0.8; SFX.wrong(); float('−2', o.x, o.y - 30, '#ff8a8a'); }
-          else { S.score += o.it.p || 1; tone(1200 + Math.random() * 300, 0.08, 'triangle', 0.08); float('+' + (o.it.p || 1), o.x, o.y - 30, '#bff59a'); }
+          else if (D.order && o.gi !== S.queue[0]) { S.score = Math.max(0, S.score - 1); k.blink = 0.5; tone(300, 0.15, 'square', 0.05); float('−1', o.x, o.y - 30, '#ffc98a'); }   // gutes Brot, aber nicht das gesuchte
+          else {
+            S.score += o.it.p || 1; tone(1200 + Math.random() * 300, 0.08, 'triangle', 0.08); float('+' + (o.it.p || 1), o.x, o.y - 30, '#bff59a');
+            if (D.order) { S.lastDone = S.queue.shift(); S.queue.push(Math.floor(Math.random() * D.good.length)); S.level++; S.qShift = 1; }
+          }
         }
       }
       S.items = S.items.filter(o => !o.done && o.y < VH + 60);
@@ -244,6 +252,7 @@ const Mini = (function () {
         ctx.save(); if (o.bad && !D.badRaw) ctx.filter = 'brightness(.35) sepia(1)';
         emoji(o.it.e, o.x, o.y + 32, o.it.s || 62, o.rot); ctx.restore();
       }
+      if (D.order) drawOrder(now);
       drawFloats();
       timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🧺'} ${S.score}`;
       byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
@@ -302,6 +311,20 @@ const Mini = (function () {
       byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
     },
   };
+  function drawOrder(now) {   // Leiste oben: die nächsten 3 Brote, das linke ist jetzt dran
+    const sw = 96, n = 3, w = sw * n + 24, x0 = VW / 2 - w / 2, y0 = 92, h = 104, ease = S.qShift * S.qShift;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 20); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 20); ctx.clip();
+    for (let i = -1; i < n; i++) {
+      const gi = i < 0 ? S.lastDone : S.queue[i]; if (gi === undefined) continue;
+      const cx = x0 + 12 + sw * (i + 0.5 + ease), cy = y0 + h / 2;
+      if (i === 0 && ease < 0.3) { const p = 1 + 0.06 * Math.sin(now / 160); ctx.strokeStyle = '#f2b632'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 42 * p, cy - 42 * p, 84 * p, 84 * p, 16); ctx.stroke(); }
+      ctx.globalAlpha = i < 0 ? ease : i === 0 ? 1 : 0.55; emoji(D.good[gi].e, cx, cy + 24, i === 0 ? 66 : 54); ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    emoji('👉', x0 - 30, y0 + h / 2 + 18, 44);
+  }
   function drawBasket(x, y) {   // Weidenkorb, den Kai über dem Kopf hält: Boden bei y, oben offen
     const top = y - 44, wT = 58, wB = 40;
     ctx.save();
