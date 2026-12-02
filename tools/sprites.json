@@ -2575,5 +2575,30 @@
    0.5
   ],
   "_hinweis": "Kai zusammengerollt – das Spiel dreht ihn für 2 Rückwärtssaltos"
+ },
+ "butterfly": {
+  "bogen": "Frankreich/Schmetterling.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 80,
+  "fps": 11,
+  "gruen": true,
+  "ax": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "_hinweis": "Lavendelfeld: Schmetterling zum Mitfliegen, 4 Bilder Flügelschlag – mitten: Flügel ragen über die Rastergrenzen, darum Zelle um jede Figur",
+  "mitten": true,
+  "halbbreite": 300
  }
 }

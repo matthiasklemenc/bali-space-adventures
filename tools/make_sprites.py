@@ -130,8 +130,19 @@ for name,opt in cfg.items():
         if key not in cache: a=load(os.path.join(SRC,opt['bogen']),True); cache[key]=(a,)+components(a)
         a=cache[key][0]; cols,rows=opt['raster']; ch,cw=a.shape[0]//rows,a.shape[1]//cols
         cells=[]
+        if opt.get('mitten'):   # Figuren ragen über die Rastergrenzen: Zelle um die Mitte jeder Figur legen (gleich breit), nur die Figur selbst behalten
+            lab0,k0=ndi.label(a[...,3]>60); sz0=ndi.sum(np.ones(lab0.shape),lab0,range(1,k0+1))
+            big=sorted(range(k0),key=lambda i:-sz0[i])[:cols*rows]
+            cents=sorted([(ndi.center_of_mass(lab0==i+1)) for i in big],key=lambda c:(round(c[0]/ch),c[1]))
+            hw=int(opt.get('halbbreite',cw*0.6))
         for n in opt['bilder']:
-            r_,c_=(n-1)//cols,(n-1)%cols; sub=a[r_*ch:(r_+1)*ch, c_*cw:(c_+1)*cw].copy()
+            r_,c_=(n-1)//cols,(n-1)%cols
+            if opt.get('mitten'):
+                cx=int(cents[n-1][1]); pad=np.zeros((ch,2*hw,4),a.dtype); x0_,x1_=max(0,cx-hw),min(a.shape[1],cx+hw)
+                pad[:,x0_-(cx-hw):x0_-(cx-hw)+(x1_-x0_)]=a[r_*ch:(r_+1)*ch,x0_:x1_]; sub=pad
+                lab_,k_=ndi.label(ndi.binary_dilation(sub[...,3]>20,iterations=3)); mid=set(np.unique(lab_[:,hw-40:hw+40]))-{0}
+                sub[...,3]=np.where(np.isin(lab_,list(mid)),sub[...,3],0); cells.append(sub); continue
+            sub=a[r_*ch:(r_+1)*ch, c_*cw:(c_+1)*cw].copy()
             lab,k=ndi.label(sub[...,3]>20); sizes=ndi.sum(np.ones(lab.shape),lab,range(1,k+1))
             keep=np.isin(lab,[i+1 for i,z in enumerate(sizes) if z>=60]); keep=ndi.binary_dilation(keep,iterations=2)
             sub[...,3]=np.where(keep,sub[...,3],0); cells.append(sub)
