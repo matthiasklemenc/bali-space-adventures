@@ -1993,7 +1993,12 @@ const TrollWorld = (function () {
     ctx.fillStyle = '#9fd0f5'; ctx.fillRect(0, 0, VW, VH);
     if (bgF.complete && bgF.naturalWidth) {
       const sc = VH / bgF.naturalHeight, tw = bgF.naturalWidth * sc, o = cam * 0.55;
-      for (let x = Math.floor(o / tw) * tw - o; x < VW; x += tw) ctx.drawImage(bgF, Math.floor(x), 0, Math.ceil(tw) + 1, VH);
+      // abwechselnd normal und gespiegelt aneinanderhängen -> keine Nahtstelle (Bild: tools/make_bg.py "bergwald")
+      let n = Math.floor(o / tw);
+      for (let x = n * tw - o; x < VW; x += tw, n++) {
+        if (n % 2) { ctx.save(); ctx.translate(Math.floor(x) + Math.ceil(tw), 0); ctx.scale(-1, 1); ctx.drawImage(bgF, 0, 0, Math.ceil(tw) + 1, VH); ctx.restore(); }
+        else ctx.drawImage(bgF, Math.floor(x), 0, Math.ceil(tw) + 1, VH);
+      }
     }
     ctx.save(); ctx.translate(-cam, 0);
     const L = cam - 300, R = cam + VW + 300;
