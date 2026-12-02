@@ -2442,5 +2442,22 @@
   "gruen": true,
   "_hinweis": "Taube pickt (Bild 2 aus dem ersten Tauben-Bogen), gleicher Massstab wie 'pigeon' (70 * 283/543)",
   "anker_fuesse": true
+ },
+ "bike": {
+  "bogen": "Frankreich/Französischer Bäcker auf Fahrradtour.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 190,
+  "fps": 10,
+  "gruen": true,
+  "_hinweis": "Paris: Bäcker auf dem Fahrrad (fährt nach rechts), 4 Bilder Tretzyklus"
  }
 }

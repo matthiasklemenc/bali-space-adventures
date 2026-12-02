@@ -149,11 +149,11 @@ function shade(hex, d) { const n = parseInt(hex.slice(1), 16), c = v => Math.max
 
 // ---------- Platzhalter-Figuren ----------
 // Taube (Paris): face = 1 schaut nach rechts, flap = Flügelschlag (0..1), peck = Kopf unten (0..1)
-function drawPigeon(x, y, s, face, flying, flap, peck, step) {   // step = Gehzeit (für den Gehzyklus, 0 = steht)
-  const a = IMG.pigeon;
+function drawPigeon(x, y, s, face, flying, flap, peck, step, kind) {   // step = Gehzeit (für den Gehzyklus, 0 = steht), kind = Sprite-Name (Paris 'pigeon', Venedig 'pigeon_it')
+  const P = kind || 'pigeon', a = IMG[P];
   if (a) {
-    if (!flying && peck && IMG.pigeon_peck) { drawSprite(IMG.pigeon_peck.frames[0], x, y, face < 0, 1, s); return; }
-    if (!flying && step && IMG.pigeon_walk) { const W = IMG.pigeon_walk.frames; drawSprite(W[Math.floor(step * 7) % W.length], x, y, face < 0, 1, s); return; }
+    if (!flying && peck && IMG[P + '_peck']) { drawSprite(IMG[P + '_peck'].frames[0], x, y, face < 0, 1, s); return; }
+    if (!flying && step && IMG[P + '_walk']) { const W = IMG[P + '_walk'].frames; drawSprite(W[Math.floor(step * 7) % W.length], x, y, face < 0, 1, s); return; }
     const fr = a.frames[flying ? 1 + Math.floor(flap * 3) % (a.frames.length - 1) : 0]; drawSprite(fr, x, y, face < 0, 1, s * 70 / fr.h); return;
   }
   ctx.save(); ctx.translate(x, y); ctx.scale(face * s, s);

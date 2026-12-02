@@ -33,7 +33,7 @@ const COUNTRY_DEF = {
     photo: 'etna',
     sections: [
       { id: 'venice', kind: 'run', scene: 'it_venice', length: 13000, speed: 440, pick: '🍦', icon: '🍦', flyer: true, lys: [640], obstEmoji: ['🧳', '🪣', '📦'] },
-      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [12, 20], icon: '🐦', lys: [0.85] },
+      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [40, 55], icon: '🐦', lys: [0.85], pigeon: 'pigeon_it', bike: { sprite: 'tourist', emoji: '🧳', size: 90 }, poop: true, flee: [4, 7], combo: true },   // wie Paris; statt Fahrrad ein Tourist mit Rollkoffer (in Venedig ist Velofahren verboten), Tauben ohne Mütze
       { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 40, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
         good: [{ e: '🍅' }, { e: '🧀' }, { e: '🍄' }, { e: '🫒' }, { e: '🌿' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
       { id: 'rome', kind: 'memory', scene: 'it_rome',

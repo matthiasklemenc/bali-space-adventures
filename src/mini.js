@@ -110,7 +110,7 @@ const Mini = (function () {
           if (bk.warn > 0) { bk.warn -= dt; if (Math.floor(bk.warn * 6) !== bk.wb) { bk.wb = Math.floor(bk.warn * 6); if (bk.wb % 2) tone(1250, 0.05, 'square', 0.04); } }
           else {
             bk.x += bk.dir * 560 * dt;
-            if (!bk.hit && k.stun <= 0 && Math.abs(bk.x - k.x) < 62 && k.y > GY - 75) {
+            if (!bk.hit && k.stun <= 0 && Math.abs(bk.x - k.x) < 70 && k.y > GY - 75) {
               bk.hit = true; k.stun = 1.6; k.blink = 1.6; k.vy = 0; SFX.hit(); float('💫', k.x, k.y - 200, '#fff');
             }
             for (const b of S.birds) if (b.st === 'walk' && Math.abs(b.x - bk.x) < 60) scare(b, false);   // das Fahrrad verscheucht auch Tauben (ohne Punkt)
@@ -131,7 +131,7 @@ const Mini = (function () {
       }
       for (const b of S.birds) if (b.st !== 'wait') {
         if (D.target) emoji(D.target, b.x, b.y + 6 - (b.st === 'walk' ? Math.abs(Math.sin(b.t * 6)) * 6 : 0), D.targetSize || 70, b.st === 'fly' ? Math.sin(b.t * 20) * 0.3 : 0);
-        else drawPigeon(b.x, b.y, 1.15, b.face, b.st !== 'walk', b.t * 6, b.st === 'walk' ? b.peck : 0, b.step || 0);
+        else drawPigeon(b.x, b.y, 1.15, b.face, b.st !== 'walk', b.t * 6, b.st === 'walk' ? b.peck : 0, b.step || 0, D.pigeon);
       }
       if (S.bike) drawBike(S.bike, now);
       drawKai(S.kai);
@@ -142,7 +142,7 @@ const Mini = (function () {
       byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
     },
   };
-  function drawBike(bk, now) {   // A: Fahrrad (Sprite 'bike' schaut nach rechts, sonst Platzhalter-Emoji)
+  function drawBike(bk, now) {   // A: Fahrrad (Paris) bzw. was in D.bike steht, z. B. { sprite: 'tourist', emoji: '🧳' } (Venedig) – sonst Platzhalter-Emoji
     if (bk.warn > 0) {   // blinkendes "!" am Rand, wo es gleich kommt
       if (Math.floor(bk.warn * 6) % 2) return;
       const x = bk.dir > 0 ? 46 : VW - 46, y = GY - 70;
@@ -150,9 +150,9 @@ const Mini = (function () {
       ctx.fillStyle = '#fff'; ctx.font = '900 40px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y + 2); ctx.textBaseline = 'alphabetic';
       return;
     }
-    const A = IMG.bike;
+    const cfg = D.bike === true ? {} : D.bike, A = IMG[cfg.sprite || 'bike'];   // Sprite schaut nach rechts
     if (A) { drawSprite(A.frames[Math.floor(now / 90) % A.frames.length], bk.x, GY + 4, bk.dir < 0); return; }
-    ctx.save(); ctx.translate(bk.x, GY); ctx.scale(-bk.dir, 1); emoji('🚴', 0, 6, 120); ctx.restore();
+    ctx.save(); ctx.translate(bk.x, GY); ctx.scale(-bk.dir, 1); emoji(cfg.emoji || '🚴', 0, 6, cfg.size || 120); ctx.restore();
   }
   function landX() { let x; for (let i = 0; i < 6; i++) { x = 80 + Math.random() * (VW - 160); if (!S.kai || Math.abs(x - S.kai.x) > 260) break; } return x; }
   function newBird(n, start) { return { n, st: start ? 'walk' : 'wait', t: rnd(n) * 2, x: start ? landX() : 0, y: GY, face: rnd(n + 3) < 0.5 ? 1 : -1, wait: 1, peck: 0 }; }
