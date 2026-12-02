@@ -15,12 +15,13 @@ BG = {
     'nordlicht': 'Magische Polarlichter über dem Winterfjord.png',
     'fjord': 'Norwegischer Fjord mit Wasserfällen und roten Häusern 01.png',   # Bergen: Bootsfahrt (Kachel ohne Nahtstelle)
     'bergwald': ('Verschneite Berglandschaft mit Tannen.png', 345),
+    # Frankreich: Bilder liegen im Ordner Game Assets\Frankreich (Pfad relativ zu backgrounds)
     # Neue Länder (Platzhalter im Spiel, bis das Bild da ist) – Dateiname im Ordner "backgrounds" = <name>.png, siehe GRAFIKEN_PROMPTS.md
-    'fr_paris': 'fr_paris.png',
-    'fr_bakery': 'fr_bakery.png',
-    'fr_lavender': 'fr_lavender.png',
-    'fr_riviera': 'fr_riviera.png',
-    'fr_cannes': 'fr_cannes.png',
+    'fr_paris': '../Frankreich/Background - Pariser Frühling mit Eiffelturm.png',
+    'fr_bakery': '../Frankreich/Background - Gemütliche Pariser Bäckerei mit Ofen.png',
+    'fr_lavender': '../Frankreich/Backtround - Lavendellandschaft mit Gutshof.png',
+    'fr_riviera': '../Frankreich/Background - Mediterraner Hafen an der Côte d’Azur.png',
+    'fr_cannes': '../Frankreich/Background - Glamour am roten Teppich in Cannes.png',
     'ch_bern': 'ch_bern.png',
     'ch_hike': 'ch_hike.png',
     'ch_snow': 'ch_snow.png',

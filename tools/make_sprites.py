@@ -159,6 +159,13 @@ for name,opt in cfg.items():
         def _fix(im):
             a=np.array(im).astype(int); a[...,1]=np.minimum(a[...,1],a[...,0]); soft=a[...,3]<220; a[soft,0]=255; a[soft,1]=np.maximum(a[soft,1],225); a[soft,2]=np.maximum(a[soft,2],130); return Image.fromarray(a.astype(np.uint8),'RGBA')
         fr=[(_fix(im),ax,b) for im,ax,b in fr]
+    if opt.get('fluegel_hell'):   # durchsichtige Flügel auf Giftgrün (z. B. Biene): türkisen Schein heller und durchsichtiger machen
+        def _wing(im):
+            a=np.array(im).astype(float); r,g,b,al=a[...,0],a[...,1],a[...,2],a[...,3]
+            wing=((b>r+25)&(g>r+15))|((al>0)&(al<235)&(b>r))
+            for i,c in enumerate((238,246,255)): a[...,i]=np.where(wing,a[...,i]*0.45+c*0.55,a[...,i])
+            a[...,3]=np.where(wing,al*0.7,al); return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
+        fr=[(_wing(im),ax,b) for im,ax,b in fr]
     if 'hoehe_ref' in opt and 'boxen' in opt:
         ref=[cut_white(sheet,tuple(opt['boxen'][n-1]),hole=opt.get('loch',120))[0].height for n in opt['hoehe_ref']]
     elif 'hoehe_ref' in opt:
