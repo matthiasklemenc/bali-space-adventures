@@ -29,7 +29,27 @@ const Mini = (function () {
     ctx.save(); ctx.translate(k.x, GY + 2 - 12 * Math.sin(ang)); ctx.rotate(-k.face * ang);
     drawSprite(IMG.kai_stand.frames[0], 0, 0, k.face < 0); ctx.restore();
   }
+  // Kai wird vom Fahrrad/Tourist erwischt: kurz überrascht, fliegt im Bogen mit 2 Rückwärtssaltos (zusammengerollt), landet auf dem Rücken, setzt sich auf
+  const FLIP = { hit: 0.18, air: 1.1, lie: 0.85, sit: 0.45, wide: 280, high: 250 };
+  FLIP.total = FLIP.hit + FLIP.air + FLIP.lie + FLIP.sit;
+  function flipPos(k) {   // wo Kai gerade ist (x, y am Boden = GY) und wie er gedreht ist
+    const f = k.flip, t = f.t;
+    if (t < FLIP.hit) return { x: f.x0, y: GY, rot: 0, ph: 'hit' };
+    const u = Math.min(1, (t - FLIP.hit) / FLIP.air);
+    const x = f.x0 + (f.x1 - f.x0) * u, y = GY - FLIP.high * 4 * u * (1 - u);
+    if (u < 1) return { x, y, rot: -k.face * Math.PI * 4 * u, ph: 'air' };
+    return { x: f.x1, y: GY, rot: 0, ph: t < FLIP.hit + FLIP.air + FLIP.lie ? 'lie' : 'sit' };
+  }
+  function drawKaiFlip(k) {
+    const p = flipPos(k), B = IMG.kai_ball.frames[0], F = IMG.kai_fall.frames;
+    const lift = Math.min(1, (GY - p.y) / 400);
+    ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(p.x - (p.ph === 'lie' || p.ph === 'sit' ? k.face * 40 : 0), GY + 2, (p.ph === 'lie' ? 80 : 40) * (1 - lift * 0.6), 8, 0, 0, 7); ctx.fill();
+    if (p.ph === 'hit') { drawSprite(IMG.kai_hit.frames[0], p.x, GY - 10, k.face < 0); return; }
+    if (p.ph === 'air') { ctx.save(); ctx.translate(p.x, p.y - B.h / 2 - 4); ctx.rotate(p.rot); drawSprite(B, 0, B.h / 2, k.face < 0); ctx.restore(); return; }
+    drawSprite(F[p.ph === 'lie' ? 2 : 3], p.x, GY + 2, k.face < 0);
+  }
   function drawKai(k) {
+    if (k.flip) { drawKaiFlip(k); return; }
     if (k.fall > 0) { drawKaiFall(k); return; }
     ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 34 * (1 - Math.min((GY - k.y) / 500, 0.5)), 7, 0, 0, 7); ctx.fill();
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1;
@@ -64,6 +84,7 @@ const Mini = (function () {
     update(dt) {
       const k = S.kai; S.tt += dt;
       k.stun = Math.max(0, (k.stun || 0) - dt); k.fall = Math.max(0, (k.fall || 0) - dt);
+      if (k.flip) { k.flip.t += dt; k.x = flipPos(k).x; if (k.flip.t >= FLIP.total) k.flip = null; }
       const dir = k.stun > 0 ? 0 : (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
       k.vx = dir * 470; if (dir) k.face = dir; k.x = Math.max(40, Math.min(VW - 40, k.x + k.vx * dt)); kaiPhysics(k, dt);
       const scare = (b, byKai) => {   // Taube fliegt auf (byKai = Kai hat sie erschreckt -> Punkte)
@@ -93,7 +114,7 @@ const Mini = (function () {
           b.peck = !look && Math.max(0, Math.sin(b.t * 2.2 + b.n * 1.7)) > 0.8 ? 1 : 0;
           if (look) { if (Math.floor(b.t * 3.5) !== b.lk) { b.lk = Math.floor(b.t * 3.5); b.face *= -1; } }
           else if (!b.peck) { b.x += b.face * 38 * dt; b.step = (b.step || 0) + dt; if (b.x < 60 || b.x > VW - 60) b.face *= -1; }
-          if (Math.abs(b.x - k.x) < 75 && k.y > GY - 120) scare(b, true);   // erschreckt!
+          if (k.stun <= 0 && Math.abs(b.x - k.x) < 75 && k.y > GY - 120) scare(b, true);   // liegt/fliegt Kai gerade, erschreckt er keine Tauben   // erschreckt!
           else if (D.flee && b.t > b.life) { scare(b, false); tone(500, 0.15, 'sine', 0.05, 900); }   // C: zu langsam -> fliegt ohne Punkt weg
         } else if (b.st === 'fly') {
           b.x += b.face * 330 * dt; b.y -= 380 * dt;
@@ -128,7 +149,12 @@ const Mini = (function () {
           else {
             bk.x += bk.dir * 560 * dt;
             if (!bk.hit && k.stun <= 0 && Math.abs(bk.x - k.x) < 70 && k.y > GY - 75) {
-              bk.hit = true; k.stun = 1.6; k.blink = 1.6; k.vy = 0; SFX.hit(); float('💫', k.x, k.y - 200, '#fff');
+              bk.hit = true; k.vy = 0; k.y = GY; k.ground = true; SFX.hit();
+              if (IMG.kai_ball && IMG.kai_hit && IMG.kai_fall) {   // 2 Rückwärtssaltos weg vom Fahrrad
+                k.stun = FLIP.total; k.face = -bk.dir;
+                k.flip = { t: 0, x0: k.x, x1: Math.max(70, Math.min(VW - 70, k.x + bk.dir * FLIP.wide)) };
+                setTimeout(() => SFX.jump(), FLIP.hit * 1000);
+              } else { k.stun = 1.6; k.blink = 1.6; float('💫', k.x, k.y - 200, '#fff'); }
             }
             for (const b of S.birds) if (b.st === 'walk' && Math.abs(b.x - bk.x) < 60) scare(b, false);   // das Fahrrad verscheucht auch Tauben (ohne Punkt)
             if (bk.x < -160 || bk.x > VW + 160) S.bike = null;
@@ -152,7 +178,8 @@ const Mini = (function () {
       }
       if (S.bike) drawBike(S.bike, now);
       drawKai(S.kai);
-      if (S.kai.fall > 0) { if (FALL - S.kai.fall > 0.3) emoji('💫', S.kai.x - S.kai.face * (IMG.kai_fall ? 95 : 130) + Math.sin(now / 90) * 14, GY - (IMG.kai_fall ? 70 : 50), 40); }
+      if (S.kai.flip) { const fp = flipPos(S.kai); if (fp.ph === 'lie' || fp.ph === 'sit') emoji('💫', fp.x - S.kai.face * 95 + Math.sin(now / 90) * 14, GY - 70, 40); }
+      else if (S.kai.fall > 0) { if (FALL - S.kai.fall > 0.3) emoji('💫', S.kai.x - S.kai.face * (IMG.kai_fall ? 95 : 130) + Math.sin(now / 90) * 14, GY - (IMG.kai_fall ? 70 : 50), 40); }
       else if (S.kai.stun > 0) emoji('💫', S.kai.x + Math.sin(now / 90) * 14, S.kai.y - 178, 40);
       for (const d of S.drops) if (d.splat === undefined) { ctx.fillStyle = '#f7f7f0'; ctx.strokeStyle = '#9a9a90'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(d.x, d.y, 7, 10, 0, 0, 7); ctx.fill(); ctx.stroke(); }
       drawFloats();

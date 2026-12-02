@@ -2549,5 +2549,31 @@
    0.45
   ],
   "_hinweis": "Kai rutscht aus (Tauben-Spiel): 1 ausrutschen, 2 fällt (in der Luft), 3 liegt, 4 sitzt. Einzeln ausgeschnitten (Bild 3 ragt in Bild 2 hinein), ax = Ankerpunkt pro Bild"
+ },
+ "kai_hit": {
+  "bogen": "Frankreich/Kai Salto.png",
+  "bilder": [
+   1
+  ],
+  "hoehe": 131,
+  "fps": 1,
+  "gruen": true,
+  "ax": [
+   0.45
+  ],
+  "_hinweis": "Kai wird vom Fahrrad/Tourist angestupst. Massstab wie kai_fall (Kai ist im Bogen ~1,65x grösser): 646 px * 0.334/1.65"
+ },
+ "kai_ball": {
+  "bogen": "Frankreich/Kai Salto.png",
+  "bilder": [
+   2
+  ],
+  "hoehe": 105,
+  "fps": 1,
+  "gruen": true,
+  "ax": [
+   0.5
+  ],
+  "_hinweis": "Kai zusammengerollt – das Spiel dreht ihn für 2 Rückwärtssaltos"
  }
 }
