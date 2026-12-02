@@ -25,6 +25,7 @@ function drawScene(name, camX, now, par) {
 function emoji(ch, x, y, size, rot, alpha) {   // Emoji als Platzhalter-Figur (unten in der Mitte = x/y)
   ctx.save(); if (alpha !== undefined) ctx.globalAlpha = alpha;
   ctx.translate(x, y - size / 2); if (rot) ctx.rotate(rot);
+  ctx.fillStyle = '#000';   // sonst übernimmt das Emoji die Durchsichtigkeit der letzten Farbe
   ctx.font = `${size}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, 0, size * 0.06);
   ctx.restore();
@@ -148,8 +149,13 @@ function shade(hex, d) { const n = parseInt(hex.slice(1), 16), c = v => Math.max
 
 // ---------- Platzhalter-Figuren ----------
 // Taube (Paris): face = 1 schaut nach rechts, flap = Flügelschlag (0..1), peck = Kopf unten (0..1)
-function drawPigeon(x, y, s, face, flying, flap, peck) {
-  const a = IMG.pigeon; if (a) { const fr = a.frames[flying ? 1 + Math.floor(flap * 3) % (a.frames.length - 1) : 0]; drawSprite(fr, x, y, face < 0, 1, s * 70 / fr.h); return; }
+function drawPigeon(x, y, s, face, flying, flap, peck, step) {   // step = Gehzeit (für den Gehzyklus, 0 = steht)
+  const a = IMG.pigeon;
+  if (a) {
+    if (!flying && peck && IMG.pigeon_peck) { drawSprite(IMG.pigeon_peck.frames[0], x, y, face < 0, 1, s); return; }
+    if (!flying && step && IMG.pigeon_walk) { const W = IMG.pigeon_walk.frames; drawSprite(W[Math.floor(step * 7) % W.length], x, y, face < 0, 1, s); return; }
+    const fr = a.frames[flying ? 1 + Math.floor(flap * 3) % (a.frames.length - 1) : 0]; drawSprite(fr, x, y, face < 0, 1, s * 70 / fr.h); return;
+  }
   ctx.save(); ctx.translate(x, y); ctx.scale(face * s, s);
   ctx.fillStyle = 'rgba(0,0,0,.15)'; if (!flying) { ctx.beginPath(); ctx.ellipse(0, 0, 22, 5, 0, 0, 7); ctx.fill(); }
   ctx.fillStyle = '#c96'; ctx.fillRect(-4, -12, 3, 12); ctx.fillRect(4, -12, 3, 12);

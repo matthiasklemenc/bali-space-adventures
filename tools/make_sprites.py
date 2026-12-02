@@ -166,6 +166,9 @@ for name,opt in cfg.items():
             for i,c in enumerate((238,246,255)): a[...,i]=np.where(wing,a[...,i]*0.45+c*0.55,a[...,i])
             a[...,3]=np.where(wing,al*0.7,al); return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
         fr=[(_wing(im),ax,b) for im,ax,b in fr]
+    if opt.get('anker_fuesse'):   # Ankerpunkt = Mitte der Füsse im 1. Bild (für alle Bilder) -> Figur springt beim Bildwechsel nicht seitlich
+        a0=np.array(fr[0][0])[...,3]>60; ys,xs=np.where(a0); fx=xs[ys>=ys.max()-max(3,int(a0.shape[0]*0.06))].mean()/a0.shape[1]
+        fr=[(im,fx,b) for im,ax,b in fr]
     if 'hoehe_ref' in opt and 'boxen' in opt:
         ref=[cut_white(sheet,tuple(opt['boxen'][n-1]),hole=opt.get('loch',120))[0].height for n in opt['hoehe_ref']]
     elif 'hoehe_ref' in opt:

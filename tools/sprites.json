@@ -2389,7 +2389,8 @@
   "hoehe": 70,
   "fps": 8,
   "gruen": true,
-  "_hinweis": "Pierre, die Taube (Paris): 1 stehen, 2+3 fliegen (Flügel oben/unten). Bild 2 im Bogen (picken) wird nicht benutzt."
+  "_hinweis": "Pierre, die Taube (Paris): 1 stehen, 2+3 fliegen (Flügel oben/unten). Bild 2 im Bogen (picken) wird nicht benutzt.",
+  "anker_fuesse": true
  },
  "bee": {
   "bogen": "Frankreich/Vier süße Bienen im Flug.png",
@@ -2408,5 +2409,38 @@
   "gruen": true,
   "_hinweis": "Biene (Valensole), schaut nach links, 4 Flügelschlag-Phasen – fluegel_hell: Flügel heller/durchsichtiger",
   "fluegel_hell": true
+ },
+ "pigeon_walk": {
+  "bogen": "Frankreich/Vier Paris-Tauben im Laufzyklus.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 54,
+  "fps": 7,
+  "gruen": true,
+  "_hinweis": "Taube geht (Paris): 4 Bilder Gehzyklus, gleicher Massstab wie 'pigeon' (70 * 417/543)",
+  "anker_fuesse": true
+ },
+ "pigeon_peck": {
+  "bogen": "Frankreich/Vier fröhliche Tauben in Bewegung.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   2
+  ],
+  "hoehe": 36.5,
+  "fps": 1,
+  "gruen": true,
+  "_hinweis": "Taube pickt (Bild 2 aus dem ersten Tauben-Bogen), gleicher Massstab wie 'pigeon' (70 * 283/543)",
+  "anker_fuesse": true
  }
 }

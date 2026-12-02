@@ -47,24 +47,76 @@ const Mini = (function () {
   const chase = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true,
     setup() {
-      S.kai = kaiNew(VW * 0.25); S.time = D.time || 40; S.birds = [];
-      for (let i = 0; i < 6; i++) S.birds.push(newBird(i, true));
+      S.kai = kaiNew(VW * 0.25); S.time = D.time || 40; S.birds = []; S.drops = []; S.bike = null; S.bikeT = 5; S.tt = 0; S.lastScare = -9; S.chain = 0;
+      for (let i = 0; i < 6; i++) { const b = newBird(i, true); b.life = D.flee ? D.flee[0] + 1.5 + rnd(i + 4) * (D.flee[1] - D.flee[0]) : 1e9; S.birds.push(b); }
       S.coins = []; for (let i = 0; i < COINS; i++) S.coins.push({ id: coinId(i), x: 140 + (VW - 280) * (i + 0.5) / COINS + (rnd(i) - 0.5) * 80, y: GY - 250 - rnd(i + 9) * 60 });
     },
     update(dt) {
-      const k = S.kai, dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
+      const k = S.kai; S.tt += dt;
+      k.stun = Math.max(0, (k.stun || 0) - dt);
+      const dir = k.stun > 0 ? 0 : (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
       k.vx = dir * 470; if (dir) k.face = dir; k.x = Math.max(40, Math.min(VW - 40, k.x + k.vx * dt)); kaiPhysics(k, dt);
+      const scare = (b, byKai) => {   // Taube fliegt auf (byKai = Kai hat sie erschreckt -> Punkte)
+        b.st = 'fly'; b.t = 0; b.poop = D.poop && Math.random() < 0.4 ? 0.45 + Math.random() * 0.3 : 0;
+        if (!byKai) return;
+        b.face = b.x < k.x ? -1 : 1; S.score++; tone(900 + rnd(S.score) * 400, 0.12, 'triangle', 0.08, 1800);
+        if (D.combo && S.tt - S.lastScare < 0.4) {   // D: mehrere Tauben auf einmal -> Bonus
+          S.chain++; S.score++; float(t('combo') + ' +' + 2, b.x, b.y - 110, '#7cf3ff'); SFX.star();
+        } else { S.chain = 1; float(D.touch || '+1', b.x, b.y - 70, '#ffe28a'); }
+        S.lastScare = S.tt;
+      };
       for (const b of S.birds) {
         b.t += dt;
-        if (b.st === 'wait') { if (b.t > b.wait) { b.st = 'land'; b.t = 0; b.x = landX(); b.y = -60; b.face = rnd(b.n + b.t) < 0.5 ? 1 : -1; } continue; }
-        if (b.st === 'land') { b.y += 420 * dt; b.x += b.face * 60 * dt; if (b.y >= GY) { b.y = GY; b.st = 'walk'; b.t = 0; } }
-        else if (b.st === 'walk') {
-          b.x += b.face * 38 * dt; if (b.x < 60 || b.x > VW - 60) b.face *= -1;
-          b.peck = Math.max(0, Math.sin(b.t * 5 + b.n)) > 0.7 ? 1 : 0;
-          if (Math.abs(b.x - k.x) < 75 && k.y > GY - 120) {   // erschreckt!
-            b.st = 'fly'; b.t = 0; b.face = b.x < k.x ? -1 : 1; S.score++; tone(900 + rnd(S.score) * 400, 0.12, 'triangle', 0.08, 1800); float(D.touch || '+1', b.x, b.y - 70, '#ffe28a');
+        if (b.st === 'wait') {
+          if (b.t > b.wait) {
+            b.st = 'land'; b.t = 0; b.y = -60; b.face = rnd(b.n + S.tt) < 0.5 ? 1 : -1;
+            const mates = S.birds.filter(o => o !== b && o.st === 'walk');   // oft neben einer anderen Taube landen -> Gruppen (Bonus!)
+            b.x = mates.length && Math.random() < 0.5 ? Math.max(80, Math.min(VW - 80, mates[Math.floor(Math.random() * mates.length)].x + (Math.random() < 0.5 ? -1 : 1) * (45 + Math.random() * 30))) : landX();
+            b.x -= b.face * 60 * (GY + 60) / 420;   // so starten, dass sie genau dort landet
+            b.poop = D.poop && Math.random() < 0.3 ? 0.35 + Math.random() * 0.4 : 0;
           }
-        } else if (b.st === 'fly') { b.x += b.face * 330 * dt; b.y -= 380 * dt; if (b.y < -80 || b.x < -80 || b.x > VW + 80) { b.st = 'wait'; b.t = 0; b.wait = 0.4 + rnd(b.n * 7 + S.score) * 1.6; } }
+          continue;
+        }
+        if (b.st === 'land') { b.y += 420 * dt; b.x += b.face * 60 * dt; if (b.y >= GY) { b.y = GY; b.st = 'walk'; b.t = 0; b.life = D.flee ? D.flee[0] + Math.random() * (D.flee[1] - D.flee[0]) : 1e9; } }
+        else if (b.st === 'walk') {
+          const look = D.flee && b.t > b.life - 1.2;   // C: kurz vor dem Wegfliegen schaut sie sich um
+          b.peck = !look && Math.max(0, Math.sin(b.t * 2.2 + b.n * 1.7)) > 0.8 ? 1 : 0;
+          if (look) { if (Math.floor(b.t * 3.5) !== b.lk) { b.lk = Math.floor(b.t * 3.5); b.face *= -1; } }
+          else if (!b.peck) { b.x += b.face * 38 * dt; b.step = (b.step || 0) + dt; if (b.x < 60 || b.x > VW - 60) b.face *= -1; }
+          if (Math.abs(b.x - k.x) < 75 && k.y > GY - 120) scare(b, true);   // erschreckt!
+          else if (D.flee && b.t > b.life) { scare(b, false); tone(500, 0.15, 'sine', 0.05, 900); }   // C: zu langsam -> fliegt ohne Punkt weg
+        } else if (b.st === 'fly') {
+          b.x += b.face * 330 * dt; b.y -= 380 * dt;
+          if (b.poop && b.t > b.poop) { b.poop = 0; S.drops.push({ x: b.x, y: b.y + 10, vy: 0 }); }
+          if (b.y < -80 || b.x < -80 || b.x > VW + 80) { b.st = 'wait'; b.t = 0; b.wait = 0.4 + rnd(b.n * 7 + S.score) * 1.6; }
+        }
+        if (b.st === 'land' && b.poop && b.t > b.poop) { b.poop = 0; S.drops.push({ x: b.x, y: b.y + 10, vy: 0 }); }
+      }
+      // B: Tauben-Kacke fällt herunter (Schatten am Boden zeigt, wo)
+      for (const d of S.drops) {
+        if (d.splat !== undefined) { d.splat += dt; continue; }
+        d.vy += 900 * dt; d.y += d.vy * dt;
+        if (k.stun <= 0 && kaiHit(k, d.x, d.y, 10)) {
+          d.done = true; S.score = Math.max(0, S.score - 1); k.stun = 0.6; k.blink = 0.8; SFX.wrong(); float(t('poopHit'), k.x, k.y - 200, '#fff');
+        } else if (d.y >= GY) { d.y = GY; d.splat = 0; }
+      }
+      S.drops = S.drops.filter(d => !d.done && !(d.splat > 2.5));
+      // A: Fahrrad fährt über den Platz – vorher blinkt "!" am Rand. Drüberspringen!
+      if (D.bike) {
+        S.bikeT -= dt;
+        if (S.bikeT <= 0 && !S.bike) { const dirB = Math.random() < 0.5 ? 1 : -1; S.bike = { dir: dirB, warn: 1.4, x: dirB > 0 ? -120 : VW + 120 }; S.bikeT = 7 + Math.random() * 4; }
+        const bk = S.bike;
+        if (bk) {
+          if (bk.warn > 0) { bk.warn -= dt; if (Math.floor(bk.warn * 6) !== bk.wb) { bk.wb = Math.floor(bk.warn * 6); if (bk.wb % 2) tone(1250, 0.05, 'square', 0.04); } }
+          else {
+            bk.x += bk.dir * 560 * dt;
+            if (!bk.hit && k.stun <= 0 && Math.abs(bk.x - k.x) < 62 && k.y > GY - 75) {
+              bk.hit = true; k.stun = 1.6; k.blink = 1.6; k.vy = 0; SFX.hit(); float('💫', k.x, k.y - 200, '#fff');
+            }
+            for (const b of S.birds) if (b.st === 'walk' && Math.abs(b.x - bk.x) < 60) scare(b, false);   // das Fahrrad verscheucht auch Tauben (ohne Punkt)
+            if (bk.x < -160 || bk.x > VW + 160) S.bike = null;
+          }
+        }
       }
       for (const c of S.coins) if (!coinTaken(c.id) && kaiHit(k, c.x, c.y, 18) && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
       S.time -= dt; if (S.time <= 0) finish();
@@ -73,15 +125,35 @@ const Mini = (function () {
       drawScene(D.scene, 0, now);
       for (const c of S.coins) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
       lysAt(D.lys ? D.lys[0] * VW : VW * 0.62, GY - 2, 80);
+      for (const d of S.drops) {   // Schatten am Boden (wird grösser, je näher es kommt) bzw. Fleck am Boden
+        if (d.splat !== undefined) { ctx.globalAlpha = Math.max(0, 1 - d.splat / 2.5); ctx.fillStyle = '#f4f4ee'; ctx.beginPath(); ctx.ellipse(d.x, GY - 2, 16, 5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(d.x + 11, GY - 1, 6, 3, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; continue; }
+        const near = Math.max(0, Math.min(1, d.y / GY)); ctx.fillStyle = `rgba(30,30,40,${0.15 + near * 0.3})`; ctx.beginPath(); ctx.ellipse(d.x, GY - 1, 6 + near * 14, 2 + near * 4, 0, 0, 7); ctx.fill();
+      }
       for (const b of S.birds) if (b.st !== 'wait') {
         if (D.target) emoji(D.target, b.x, b.y + 6 - (b.st === 'walk' ? Math.abs(Math.sin(b.t * 6)) * 6 : 0), D.targetSize || 70, b.st === 'fly' ? Math.sin(b.t * 20) * 0.3 : 0);
-        else drawPigeon(b.x, b.y, 1.15, b.face, b.st !== 'walk', b.t * 6, b.st === 'walk' ? b.peck : 0);
+        else drawPigeon(b.x, b.y, 1.15, b.face, b.st !== 'walk', b.t * 6, b.st === 'walk' ? b.peck : 0, b.step || 0);
       }
-      drawKai(S.kai); drawFloats();
+      if (S.bike) drawBike(S.bike, now);
+      drawKai(S.kai);
+      if (S.kai.stun > 0) emoji('💫', S.kai.x + Math.sin(now / 90) * 14, S.kai.y - 178, 40);
+      for (const d of S.drops) if (d.splat === undefined) { ctx.fillStyle = '#f7f7f0'; ctx.strokeStyle = '#9a9a90'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(d.x, d.y, 7, 10, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+      drawFloats();
       timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🐦'} ${S.score}`;
       byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
     },
   };
+  function drawBike(bk, now) {   // A: Fahrrad (Sprite 'bike' schaut nach rechts, sonst Platzhalter-Emoji)
+    if (bk.warn > 0) {   // blinkendes "!" am Rand, wo es gleich kommt
+      if (Math.floor(bk.warn * 6) % 2) return;
+      const x = bk.dir > 0 ? 46 : VW - 46, y = GY - 70;
+      ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '900 40px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y + 2); ctx.textBaseline = 'alphabetic';
+      return;
+    }
+    const A = IMG.bike;
+    if (A) { drawSprite(A.frames[Math.floor(now / 90) % A.frames.length], bk.x, GY + 4, bk.dir < 0); return; }
+    ctx.save(); ctx.translate(bk.x, GY); ctx.scale(-bk.dir, 1); emoji('🚴', 0, 6, 120); ctx.restore();
+  }
   function landX() { let x; for (let i = 0; i < 6; i++) { x = 80 + Math.random() * (VW - 160); if (!S.kai || Math.abs(x - S.kai.x) > 260) break; } return x; }
   function newBird(n, start) { return { n, st: start ? 'walk' : 'wait', t: rnd(n) * 2, x: start ? landX() : 0, y: GY, face: rnd(n + 3) < 0.5 ? 1 : -1, wait: 1, peck: 0 }; }
 
@@ -326,7 +398,7 @@ const Mini = (function () {
   }
   function bindInput() {
     setButtons(K.btn[0], K.btn[1]);
-    const act = () => { if (paused || !S || S.count > 0 || S.over) return; if (K.shoot) K.shoot(); else if (K === chase) jump(S.kai, 980); };
+    const act = () => { if (paused || !S || S.count > 0 || S.over) return; if (K.shoot) K.shoot(); else if (K === chase && !(S.kai.stun > 0)) jump(S.kai, 980); };
     INPUT.on = { move: !!K.move, noCanvas: !K.canvas, duckDown: act, duckUp: () => {}, actDown: act, actUp: () => {}, pause };
   }
   function open(country, def) {
