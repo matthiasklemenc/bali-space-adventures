@@ -1,0 +1,96 @@
+// ===== Neue Länder: Einstellungen der 5 Abschnitte + allgemeine Länderseite =====
+// Norwegen hat eigene Programme (oslo.js, boat.js, troll.js, sled.js, aurora.js). Alle weiteren Länder laufen über
+// den Baukasten in mini.js. Pro Abschnitt: id, kind (chase/catch/run/memory/photo), scene (Hintergrund, scenes.js) + Einstellungen.
+// Bilder kommen später: docs/assets/bg/<scene>.jpg und Sprites in tools/sprites.json – solange sie fehlen, sieht man Platzhalter.
+// photo = welcher Abschnitt das Foto fürs Fotoalbum macht.
+const COUNTRY_DEF = {
+  france: {
+    photo: 'cannes',
+    sections: [
+      { id: 'paris', kind: 'chase', scene: 'fr_paris', time: 40, r: [12, 20], icon: '🐦', lys: [0.62] },
+      { id: 'bakery', kind: 'catch', scene: 'fr_bakery', time: 40, r: [16, 26], icon: '🥖', lys: [0.9],
+        good: [{ e: '🥖' }, { e: '🥐' }, { e: '🍞' }, { e: '🥨' }], bad: [{ e: '🥖' }, { e: '🥐' }], badRate: 0.22 },
+      { id: 'valensole', kind: 'run', scene: 'fr_lavender', length: 13000, speed: 440, pick: 'lavender', icon: '💜', flyer: true, lys: [640],
+        obstEmoji: ['🪨', '🌾', '🪵'] },
+      { id: 'riviera', kind: 'memory', scene: 'fr_riviera',
+        cards: [{ e: '🥞', n: 'food_crepe' }, { e: '🥐', n: 'food_croissant' }, { e: '🥖', n: 'food_baguette' }, { e: '🦞', n: 'food_lobster' }, { e: '🐟', n: 'food_fish' }, { e: '🍰', n: 'food_cake' }] },
+      { id: 'cannes', kind: 'photo', scene: 'fr_cannes', stars: ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'], shades: true, lys: [0.07] },
+    ],
+  },
+  switzerland: {
+    photo: 'matterhorn',
+    sections: [
+      { id: 'bern', kind: 'memory', scene: 'ch_bern',
+        cards: [{ e: '🧀', n: 'it_cheese' }, { e: '🍫', n: 'it_chocolate' }, { e: '⌚', n: 'it_watch' }, { e: '🐄', n: 'it_cow' }, { e: '🔪', n: 'it_knife' }, { e: '🚂', n: 'it_train' }] },
+      { id: 'uetliberg', kind: 'run', scene: 'ch_hike', length: 13000, speed: 430, pick: '🌼', icon: '🌼', flyer: false, lys: [640], obstEmoji: ['🪨', '🪵', '🐄'] },
+      { id: 'stbernard', kind: 'chase', scene: 'ch_snow', time: 40, r: [10, 18], icon: '❤️', target: '🥶', touch: '❤️', targetSize: 64, lys: [0.85] },
+      { id: 'fondue', kind: 'catch', scene: 'ch_fondue', time: 40, r: [16, 26], icon: '🧀', lys: [0.9], badRaw: true,
+        good: [{ e: '🧀' }, { e: '🍞' }, { e: '🥔' }, { e: '🍫' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🐄', '🐐', '🐕', '🦌', '🐑', '🐿️'], lys: [0.07] },
+    ],
+  },
+  italy: {
+    photo: 'etna',
+    sections: [
+      { id: 'venice', kind: 'run', scene: 'it_venice', length: 13000, speed: 440, pick: '🍦', icon: '🍦', flyer: true, lys: [640], obstEmoji: ['🧳', '🪣', '📦'] },
+      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [12, 20], icon: '🐦', lys: [0.85] },
+      { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 40, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
+        good: [{ e: '🍅' }, { e: '🧀' }, { e: '🍄' }, { e: '🫒' }, { e: '🌿' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'rome', kind: 'memory', scene: 'it_rome',
+        cards: [{ e: '🍕', n: 'it_pizza' }, { e: '🍝', n: 'it_pasta' }, { e: '🍦', n: 'it_gelato' }, { e: '☕', n: 'it_espresso' }, { e: '🛶', n: 'it_gondola' }, { e: '🏛️', n: 'it_colosseum' }] },
+      { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦅', '🐐', '🦎', '🐕', '🐈', '🦊'], lys: [0.07] },
+    ],
+  },
+  egypt: {
+    photo: 'kings',
+    sections: [
+      { id: 'camel', kind: 'run', scene: 'eg_desert', length: 13000, speed: 440, pick: '💎', icon: '💎', flyer: true, lys: [640], obstEmoji: ['🪨', '🏺', '🌵'] },
+      { id: 'pyramid', kind: 'memory', scene: 'eg_pyramid',
+        cards: [{ e: '🐪', n: 'it_camel' }, { e: '🐍', n: 'it_snake' }, { e: '🏺', n: 'it_vase' }, { e: '🐈', n: 'it_cat' }, { e: '🌴', n: 'it_palm' }, { e: '👑', n: 'it_crown' }] },
+      { id: 'sphinx', kind: 'chase', scene: 'eg_sphinx', time: 40, r: [12, 20], icon: '🪲', target: '🪲', touch: '+1', targetSize: 54, lys: [0.85] },
+      { id: 'nile', kind: 'catch', scene: 'eg_nile', time: 40, r: [16, 26], icon: '🐟', lys: [0.9], badRaw: true,
+        good: [{ e: '🐟' }, { e: '🐠' }, { e: '🌴' }], bad: [{ e: '🐊' }, { e: '🦂' }], badRate: 0.22 },
+      { id: 'kings', kind: 'photo', scene: 'eg_kings', stars: ['🐪', '🦅', '🐈', '🐍', '🦂', '🐫'], lys: [0.07] },
+    ],
+  },
+  india: {
+    photo: 'tajmahal',
+    sections: [
+      { id: 'holi', kind: 'catch', scene: 'in_holi', time: 40, r: [16, 26], icon: '🎨', lys: [0.9], badRaw: true,
+        good: [{ e: '🔴' }, { e: '🟡' }, { e: '🟢' }, { e: '🔵' }, { e: '🟣' }, { e: '🟠' }], bad: [{ e: '🌶️' }], badRate: 0.18 },
+      { id: 'market', kind: 'memory', scene: 'in_market',
+        cards: [{ e: '🌶️', n: 'it_chili' }, { e: '🍛', n: 'it_curry' }, { e: '🥭', n: 'it_mango' }, { e: '🍚', n: 'it_rice' }, { e: '🧄', n: 'it_garlic' }, { e: '🫓', n: 'it_naan' }] },
+      { id: 'snake', kind: 'chase', scene: 'in_street', time: 40, r: [12, 20], icon: '🐍', target: '🐍', touch: '🎵', targetSize: 60, lys: [0.85] },
+      { id: 'butter', kind: 'catch', scene: 'in_kitchen', time: 40, r: [16, 26], icon: '🍗', lys: [0.9], badRaw: true,
+        good: [{ e: '🍗' }, { e: '🍅' }, { e: '🧈' }, { e: '🧅' }, { e: '🍚' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'tajmahal', kind: 'photo', scene: 'in_taj', stars: ['🦚', '🐘', '🐒', '🐅', '🐄', '🦜'], lys: [0.07] },
+    ],
+  },
+};
+// Welche Länder auf der Reisekarte offen sind (Reihenfolge wie COUNTRY_IDS). Norwegen + alle mit Einstellungen oben.
+function countryOpen(id) { return id === 'norway' || !!COUNTRY_DEF[id]; }
+
+// ---------- Länderseite (für alle neuen Länder gleich) ----------
+const Country = (function () {
+  let cur = null;
+  function open(id) {
+    cur = id; const i = COUNTRY_IDS.indexOf(id), def = COUNTRY_DEF[id];
+    const sc = byId('scrCountry'); sc.style.backgroundImage = `url(assets/bg/${id}_title.jpg), url(assets/countries/${id}.jpg)`;
+    show('scrCountry');
+    byId('cTitle').textContent = t('countries')[i];
+    byId('cFacts').textContent = t(id + 'Facts');
+    const names = t(id + 'Sections');
+    byId('cTiles').innerHTML = def.sections.map((s, n) => {
+      const p = (SAVE.progress[id] || {})[s.id] || {};
+      const sub = p.best !== undefined ? (s.kind === 'memory' ? `🔁 ${p.best}` : `${t('points')}: ${p.best}`) : '';
+      return `<button class="tile sect" data-n="${n}"><span class="num">${n + 1}</span>
+        ${p.rating ? `<span class="st">${'★'.repeat(p.rating)}</span>` : ''}
+        <span class="t">${esc(names[n])}</span><span class="s">${esc(sub)}</span></button>`;
+    }).join('');
+    byId('cTiles').querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
+      const n = +b.dataset.n; speak(names[n]); SFX.click(); Mini.open(id, def.sections[n]);
+    }));
+    applyTexts(sc); refreshWallet();
+  }
+  return { open, get cur() { return cur; } };
+})();

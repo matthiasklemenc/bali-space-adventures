@@ -14,7 +14,7 @@ function show(id) {
   if (id === 'scrChar') renderChars();
   if (id === 'scrMap') renderMap();
   if (id === 'scrNorway') renderNorway();
-  if (id === 'scrMap' || id === 'scrNorway') refreshWallet();
+  if (id === 'scrMap' || id === 'scrNorway' || id === 'scrCountry') refreshWallet();
 }
 const GO = { title: 'scrTitle', map: 'scrMap', char: 'scrChar', norway: 'scrNorway' };
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { SFX.click(); show(GO[b.dataset.go]); }));
@@ -68,7 +68,8 @@ function renderChars() {
   applyTexts(byId('scrChar'));
 }
 byId('charNext').addEventListener('click', () => {
-  SFX.click(); SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store(); show('scrMap');
+  SFX.click(); SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store();
+  if (!SAVE.storySeen) Story.open(() => show('scrMap')); else show('scrMap');
 });
 
 // ---------- Reisekarte ----------
@@ -92,17 +93,18 @@ function highlight(i, on) {
 }
 function chooseCountry(i) {
   if (shipFlying) return;
-  speak(t('countries')[i] + (i ? '. ' + t('locked') : ''));
-  if (i !== 0) { SFX.wrong(); highlight(i, true); setTimeout(() => highlight(i, false), 900); return; }
+  const open = countryOpen(COUNTRY_IDS[i]);
+  speak(t('countries')[i] + (open ? '' : '. ' + t('locked')));
+  if (!open) { SFX.wrong(); highlight(i, true); setTimeout(() => highlight(i, false), 900); return; }
   SFX.click(); highlight(i, true); shipFlying = true;
   const same = SAVE.mapPos === i; SAVE.mapPos = i; store();
   placeShip(i, true); tone(220, 1.2, 'sine', 0.05, 660);
-  setTimeout(() => { shipFlying = false; highlight(i, false); show('scrNorway'); }, same ? 350 : 1450);
+  setTimeout(() => { shipFlying = false; highlight(i, false); if (i === 0) show('scrNorway'); else Country.open(COUNTRY_IDS[i]); }, same ? 350 : 1450);
 }
 function renderMap() {
   const names = t('countries');
   const tiles = COUNTRY_IDS.map((id, i) => {
-    const open = i === 0; const st = open ? sectionStars('norway') : 0;
+    const open = countryOpen(id); const st = open ? sectionStars(id) : 0;
     return `<button class="tile ${open ? '' : 'lock'}" data-i="${i}"><img src="assets/countries/${id}.jpg" alt=""><span class="num">${i + 1}</span>
       ${st ? `<span class="st">★ ${st}</span>` : ''}<span class="lbl">${esc(names[i])}</span></button>`;
   });

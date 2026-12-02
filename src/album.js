@@ -17,7 +17,13 @@ const Album = (function () {
   const SPREADS = Math.ceil(COUNTRY_IDS.length / 2);
 
   function photoOf(i) {
-    const p = PHOTOS[COUNTRY_IDS[i]]; if (!p) return null;
+    const id = COUNTRY_IDS[i], p = PHOTOS[id];
+    if (!p) {   // neue Länder: Foto aus dem Foto-Abschnitt, als kleines Bild im Spielstand gespeichert (SAVE.photos.<land>_<abschnitt>.data)
+      const def = typeof COUNTRY_DEF !== 'undefined' && COUNTRY_DEF[id]; if (!def || !def.photo) return null;
+      const s = SAVE.photos && SAVE.photos[id + '_' + def.photo]; if (!s || !s.data) return null;
+      if (!photoImg[s.data]) photoImg[s.data] = loadImage(s.data);
+      return { img: photoImg[s.data], b: 0.6, cam: 0.5, full: true };
+    }
     const s = SAVE.photos && SAVE.photos[p.key]; if (!s) return null;
     if (!photoImg[p.img]) photoImg[p.img] = loadImage(p.img);
     return { img: photoImg[p.img], b: s.b || 1, cam: s.cam === undefined ? 0.5 : s.cam };
@@ -58,8 +64,8 @@ const Album = (function () {
     c2.fillRect(-PW / 2 - B, -PH / 2 - B, PW + B * 2, PH + B * 2);
     c2.shadowColor = 'transparent';
     if (ph && ph.img.complete && ph.img.naturalWidth) {
-      const iw = ph.img.naturalWidth, ih = ph.img.naturalHeight, sh = ih * 0.92, sw = sh * PW / PH;
-      const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * ph.cam)), sy = ih * 0.02;
+      const iw = ph.img.naturalWidth, ih = ph.img.naturalHeight, sh = ph.full ? Math.min(ih, iw * PH / PW) : ih * 0.92, sw = sh * PW / PH;
+      const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * ph.cam)), sy = ph.full ? (ih - sh) / 2 : ih * 0.02;
       if ('filter' in c2) c2.filter = `brightness(${(0.9 + ph.b * 0.25).toFixed(2)}) saturate(1.15)`;
       c2.drawImage(ph.img, sx, sy, sw, sh, -PW / 2, -PH / 2, PW, PH);
       if ('filter' in c2) c2.filter = 'none';

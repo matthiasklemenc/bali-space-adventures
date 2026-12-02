@@ -17,6 +17,7 @@
       <div class="row">
         <button class="big" id="playBtn" data-t="play"></button>
         <button class="soft" id="newBtn" data-t="newGame"></button>
+        <button class="soft" id="storyBtn" data-t="storyBtn"></button>
       </div>
       <div class="row"><a class="soft" id="bookBtn" data-t="book" target="_blank" rel="noopener" style="text-decoration:none;display:none"></a></div>
     </div>
@@ -34,6 +35,18 @@
       <input class="name" id="nameIn" maxlength="16" autocomplete="off">
       <button class="big" id="charNext" data-t="next"></button>
     </div>
+  </div>
+</section>
+
+<!-- Vorgeschichte auf Aurora 61 -->
+<section class="screen" id="scrStory">
+  <div class="stbg" id="stBg"></div>
+  <div class="ststage" id="stStage"><img id="stImg" alt=""></div>
+  <div class="sttop"><span class="pill" id="stNum"></span><span class="sp"></span><button class="soft" id="stSkip" data-t="skip"></button></div>
+  <div class="stbar">
+    <button class="stnav" id="stPrev" aria-label="◀">◀</button>
+    <div class="panel sttext"><span class="spk mini tr" id="stSpk" role="button" tabindex="0" aria-label="🔊" data-say="">🔊</span><p class="say" id="stText"></p></div>
+    <button class="stnav" id="stNext" aria-label="▶">▶</button>
   </div>
 </section>
 
@@ -59,6 +72,16 @@
   </div>
 </section>
 
+<!-- Neue Länder (Frankreich, ...) – eine Seite für alle -->
+<section class="screen bgimg" id="scrCountry">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="topbar"><button class="soft tbtn" data-go="map"><img class="map-ico" alt=""><span data-t="map"></span></button><h2 class="say" id="cTitle"></h2><span class="sp"></span><span class="pill wal" data-wallet></span><button class="soft tbtn" data-bag><img class="bag-ico" alt=""><span data-t="souvenirs"></span></button><button class="soft tbtn" data-album><img src="assets/sprites/album_closed.webp" alt=""><span data-t="album"></span></button><button class="soft tbtn" data-market><img class="mk-ico" alt=""><span data-t="market"></span></button></div>
+    <div class="pill say" id="cFacts" style="align-self:flex-start;white-space:normal"></div>
+    <div class="tiles" id="cTiles"></div>
+  </div>
+</section>
+
 <!-- Marktplatz bei Marco -->
 <section class="screen" id="scrMarket">
   <canvas id="mktCv"></canvas>
@@ -80,6 +103,8 @@
   </div>
   <button class="albnav l" id="albPrev" aria-label="◀">◀</button><button class="albnav r" id="albNext" aria-label="▶">▶</button>
 </section>
+
+<div class="memgrid" id="memGrid"></div>
 
 <!-- Spiel-Anzeigen -->
 <div class="hud" id="hud"><div class="pill" id="hudTime"></div><div class="pill" id="hudStars"></div><div class="pill" id="hudCoins" style="display:none"></div><div class="prog"><i id="hudProg"></i></div></div>

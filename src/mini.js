@@ -1,0 +1,381 @@
+// ===== Minispiele für alle neuen Länder (ein Baukasten, über COUNTRY_DEF in countries.js eingestellt) =====
+// Arten: chase (Tauben verscheuchen), catch (Dinge auffangen), run (Laufen + Springen), memory (Paare finden), photo (Foto im richtigen Moment)
+// Jeder Abschnitt: Einleitung -> 3-2-1 -> Spiel -> Ergebnis mit Sternen -> Quiz -> "Schon gewusst?" -> zurück zur Länderseite.
+// 5 Münzen pro Abschnitt (jede nur einmal), Lys mit einer Frage in jedem Abschnitt.
+// Texte: <land>_<abschnitt>_intro / _help / _quizQ / _quizA / _fact und lys_<land>_<abschnitt>_q / _a (in i18n_more.js).
+const Mini = (function () {
+  const GY = 640;                 // Boden (Füsse von Kai)
+  const COINS = 5;
+  let D = null, C = null, S = null, running = false, paused = false, last = 0, raf = 0;
+  const HOOK = { pause: () => { paused = true; releaseAll(); }, resume: () => { paused = false; last = performance.now(); } };
+  const key = k => `${C}_${D.id}_${k}`;
+  const coinId = i => `${C}.${D.id}.${i}`;
+  const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  // ---------- Kai (läuft, springt) ----------
+  function kaiNew(x) { return { x, y: GY, vx: 0, vy: 0, ground: true, face: 1, dist: 0, blink: 0 }; }
+  function kaiFrame(k) {
+    const J = IMG.kai_jump.frames;
+    if (!k.ground) return k.vy < -420 ? J[2] : k.vy < -120 ? J[3] : k.vy < 160 ? J[4] : J[5];
+    if (Math.abs(k.vx) < 30) return IMG.kai_stand.frames[0];
+    const W = IMG.kai_walk.frames; return W[Math.floor(k.dist / 30) % W.length];
+  }
+  function drawKai(k) {
+    ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 34 * (1 - Math.min((GY - k.y) / 500, 0.5)), 7, 0, 0, 7); ctx.fill();
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1;
+    drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
+  }
+  function kaiPhysics(k, dt) {
+    if (!k.ground) { k.vy += 2300 * dt; k.y += k.vy * dt; if (k.y >= GY) { k.y = GY; k.vy = 0; k.ground = true; } }
+    k.dist += Math.abs(k.vx) * dt; k.blink = Math.max(0, k.blink - dt);
+  }
+  function jump(k, v) { if (k.ground) { k.ground = false; k.vy = -(v || 980); SFX.jump(); } }
+  function kaiHit(k, px, py, r) { return px > k.x - 34 - r && px < k.x + 34 + r && py > k.y - 165 - r && py < k.y + r; }
+  function float(text, x, y, color) { S.floats.push({ text, x, y, t: 0, color: color || '#fff' }); }
+  function drawFloats() {
+    ctx.textAlign = 'center'; ctx.font = '700 38px Fredoka, sans-serif';
+    for (const f of S.floats) { ctx.globalAlpha = Math.max(0, 1 - f.t / 1.1); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+    ctx.globalAlpha = 1;
+  }
+  function updFloats(dt) { for (const f of S.floats) { f.t += dt; f.y -= 50 * dt; } S.floats = S.floats.filter(f => f.t < 1.1); }
+  function lysAt(x, y, h) { if (x > -60 && x < VW + 60) Lys.at(`${C}_${D.id}`, x * SC, y * SC, (h || 80) * SC, HOOK); else Lys.hide(); }
+  function timeHud(left) { byId('hudTime').textContent = `⏱ ${Math.max(0, Math.ceil(left))} s`; }
+
+  // =====================================================================
+  // CHASE: Kai läuft über einen Platz und scheucht Tauben auf (Paris)
+  // =====================================================================
+  const chase = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true,
+    setup() {
+      S.kai = kaiNew(VW * 0.25); S.time = D.time || 40; S.birds = [];
+      for (let i = 0; i < 6; i++) S.birds.push(newBird(i, true));
+      S.coins = []; for (let i = 0; i < COINS; i++) S.coins.push({ id: coinId(i), x: 140 + (VW - 280) * (i + 0.5) / COINS + (rnd(i) - 0.5) * 80, y: GY - 250 - rnd(i + 9) * 60 });
+    },
+    update(dt) {
+      const k = S.kai, dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
+      k.vx = dir * 470; if (dir) k.face = dir; k.x = Math.max(40, Math.min(VW - 40, k.x + k.vx * dt)); kaiPhysics(k, dt);
+      for (const b of S.birds) {
+        b.t += dt;
+        if (b.st === 'wait') { if (b.t > b.wait) { b.st = 'land'; b.t = 0; b.x = landX(); b.y = -60; b.face = rnd(b.n + b.t) < 0.5 ? 1 : -1; } continue; }
+        if (b.st === 'land') { b.y += 420 * dt; b.x += b.face * 60 * dt; if (b.y >= GY) { b.y = GY; b.st = 'walk'; b.t = 0; } }
+        else if (b.st === 'walk') {
+          b.x += b.face * 38 * dt; if (b.x < 60 || b.x > VW - 60) b.face *= -1;
+          b.peck = Math.max(0, Math.sin(b.t * 5 + b.n)) > 0.7 ? 1 : 0;
+          if (Math.abs(b.x - k.x) < 75 && k.y > GY - 120) {   // erschreckt!
+            b.st = 'fly'; b.t = 0; b.face = b.x < k.x ? -1 : 1; S.score++; tone(900 + rnd(S.score) * 400, 0.12, 'triangle', 0.08, 1800); float(D.touch || '+1', b.x, b.y - 70, '#ffe28a');
+          }
+        } else if (b.st === 'fly') { b.x += b.face * 330 * dt; b.y -= 380 * dt; if (b.y < -80 || b.x < -80 || b.x > VW + 80) { b.st = 'wait'; b.t = 0; b.wait = 0.4 + rnd(b.n * 7 + S.score) * 1.6; } }
+      }
+      for (const c of S.coins) if (!coinTaken(c.id) && kaiHit(k, c.x, c.y, 18) && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      S.time -= dt; if (S.time <= 0) finish();
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      for (const c of S.coins) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      lysAt(D.lys ? D.lys[0] * VW : VW * 0.62, GY - 2, 80);
+      for (const b of S.birds) if (b.st !== 'wait') {
+        if (D.target) emoji(D.target, b.x, b.y + 6 - (b.st === 'walk' ? Math.abs(Math.sin(b.t * 6)) * 6 : 0), D.targetSize || 70, b.st === 'fly' ? Math.sin(b.t * 20) * 0.3 : 0);
+        else drawPigeon(b.x, b.y, 1.15, b.face, b.st !== 'walk', b.t * 6, b.st === 'walk' ? b.peck : 0);
+      }
+      drawKai(S.kai); drawFloats();
+      timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🐦'} ${S.score}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
+    },
+  };
+  function landX() { let x; for (let i = 0; i < 6; i++) { x = 80 + Math.random() * (VW - 160); if (!S.kai || Math.abs(x - S.kai.x) > 260) break; } return x; }
+  function newBird(n, start) { return { n, st: start ? 'walk' : 'wait', t: rnd(n) * 2, x: start ? landX() : 0, y: GY, face: rnd(n + 3) < 0.5 ? 1 : -1, wait: 1, peck: 0 }; }
+
+  // =====================================================================
+  // CATCH: Dinge fallen herunter, Kai fängt die guten auf (Bäckerei)
+  // =====================================================================
+  const catcher = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true, noAct: true,
+    setup() {
+      S.kai = kaiNew(VW / 2); S.time = D.time || 40; S.items = []; S.spawn = 0.6; S.coinT = 0; S.coinN = 0;
+    },
+    update(dt) {
+      const k = S.kai, dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
+      k.vx = dir * 560; if (dir) k.face = dir; k.x = Math.max(50, Math.min(VW - 50, k.x + k.vx * dt)); kaiPhysics(k, dt);
+      const el = (D.time || 40) - S.time, rate = Math.max(0.42, 0.85 - el * 0.012);
+      S.spawn -= dt; if (S.spawn <= 0) {
+        S.spawn = rate; const bad = Math.random() < (D.badRate || 0.22), list = bad ? D.bad : D.good, it = list[Math.floor(Math.random() * list.length)];
+        S.items.push({ x: 70 + Math.random() * (VW - 140), y: -60, vy: 220 + el * 5 + Math.random() * 80, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 4, it, bad });
+      }
+      const nextCoin = (S.coinN + 0.6) * (D.time || 40) / (COINS + 0.5);
+      if (S.coinN < COINS && el > nextCoin) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.items.push({ x: 90 + Math.random() * (VW - 180), y: -60, vy: 260, rot: 0, vr: 0, coin: id }); }
+      for (const o of S.items) {
+        o.y += o.vy * dt; o.rot += o.vr * dt;
+        if (!o.done && o.y > k.y - 175 && o.y < k.y - 60 && Math.abs(o.x - k.x) < 70) {
+          o.done = true;
+          if (o.coin) { if (takeCoin(o.coin, 1)) float('+1', o.x, o.y - 30, '#ffd34d'); }
+          else if (o.bad) { S.score = Math.max(0, S.score - 2); k.blink = 0.8; SFX.wrong(); float('−2', o.x, o.y - 30, '#ff8a8a'); }
+          else { S.score += o.it.p || 1; tone(1200 + Math.random() * 300, 0.08, 'triangle', 0.08); float('+' + (o.it.p || 1), o.x, o.y - 30, '#bff59a'); }
+        }
+      }
+      S.items = S.items.filter(o => !o.done && o.y < VH + 60);
+      S.time -= dt; if (S.time <= 0) finish();
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      lysAt(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80);
+      drawKai(S.kai);
+      const k = S.kai; ctx.fillStyle = '#b07a3c'; ctx.beginPath(); ctx.ellipse(k.x, k.y - 178, 46, 12, 0, 0, Math.PI); ctx.fill();   // Korb über dem Kopf
+      ctx.strokeStyle = '#8a5a26'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(k.x, k.y - 178, 46, 10, 0, 0, 7); ctx.stroke();
+      for (const o of S.items) {
+        if (o.coin) { drawCoin(o.x, o.y, now, 48, 'coin', o.x); continue; }
+        ctx.save(); if (o.bad && !D.badRaw) ctx.filter = 'brightness(.35) sepia(1)';
+        emoji(o.it.e, o.x, o.y + 32, o.it.s || 62, o.rot); ctx.restore();
+      }
+      drawFloats();
+      timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🧺'} ${S.score}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
+    },
+  };
+
+  // =====================================================================
+  // RUN: Kai läuft von allein, springt über Hindernisse und sammelt Dinge (Lavendelfeld)
+  // =====================================================================
+  const runner = {
+    btn: [{ ic: '⤒', lb: 'btnJump' }, { ic: '⤒', lb: 'btnJump' }], move: false, canvas: true,
+    setup() {
+      const L = D.length || 13000; S.len = L; S.kai = kaiNew(200); S.kai.vx = D.speed || 430; S.obst = []; S.pick = []; S.bees = [];
+      let x = 1100, i = 0;
+      while (x < L - 500) {
+        const r = rnd(i * 3.7);
+        if (r < 0.55) S.obst.push({ x, w: 70, h: 64, kind: i % 3 });
+        else if (r < 0.8 && D.flyer) S.bees.push({ x, y: GY - 215 - rnd(i) * 30, ph: rnd(i) * 6 });
+        for (let j = 0; j < 4; j++) {   // Bogen aus Sammelsachen über dem Hindernis bzw. am Boden
+          const px = x - 150 + j * 100, arc = r < 0.55 ? Math.sin((j + 0.5) / 4 * Math.PI) * 170 : 0;
+          S.pick.push({ x: px, y: GY - 50 - arc });
+        }
+        x += 520 + rnd(i * 1.9) * 380; i++;
+      }
+      S.coins = []; for (let j = 0; j < COINS; j++) { const cx = 1400 + (L - 2200) * (j + 0.5) / COINS; S.coins.push({ id: coinId(j), x: cx, y: GY - 300 }); }
+      S.total = S.pick.length;
+    },
+    update(dt) {
+      const k = S.kai;
+      if (S.done) { k.x += k.vx * dt; k.dist += k.vx * dt; S.doneT += dt; if (S.doneT > 1.2) finish(); return; }
+      if (INPUT.act || INPUT.duck) jump(k, 1020);
+      k.x += k.vx * dt; kaiPhysics(k, dt);
+      for (const o of S.obst) if (!o.hit && Math.abs(o.x - k.x) < o.w / 2 + 20 && k.y > GY - o.h + 6) { o.hit = true; hurt(); }
+      for (const b of S.bees) { const by = b.y + Math.sin(S.t * 3 + b.ph) * 20; if (!b.hit && kaiHit(k, b.x, by, 14)) { b.hit = true; hurt(); } }
+      for (const p of S.pick) if (!p.got && kaiHit(k, p.x, p.y, 16)) { p.got = true; S.score++; tone(1400 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const c of S.coins) if (!coinTaken(c.id) && kaiHit(k, c.x, c.y, 18) && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      S.t += dt;
+      if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
+    },
+    draw(now) {
+      const cam = S.kai.x - VW * 0.25; drawScene(D.scene, cam, now, 0.5);
+      ctx.save(); ctx.translate(-cam, 0);
+      const L = cam - 150, R = cam + VW + 150;
+      for (const o of S.obst) if (o.x > L && o.x < R) drawObstacle(o);
+      for (const p of S.pick) if (!p.got && p.x > L && p.x < R) drawPick(D.pick, p.x, p.y + Math.sin(now / 250 + p.x) * 4);
+      for (const b of S.bees) if (!b.hit && b.x > L && b.x < R) drawBee(b.x, b.y + Math.sin(S.t * 3 + b.ph) * 20, 1.2, now);
+      for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      // Ziel
+      if (S.len > L && S.len < R) { ctx.fillStyle = '#fff'; ctx.fillRect(S.len, GY - 200, 10, 200); emoji('🏁', S.len + 40, GY - 150, 70); }
+      drawKai(S.kai); drawFloats();
+      ctx.restore();
+      lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
+      byId('hudTime').textContent = `${D.icon || '💜'} ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
+    },
+  };
+  function hurt() { const k = S.kai; if (k.blink > 0) return; S.hits++; k.blink = 1.1; SFX.hit(); const l = Math.min(3, S.score); S.score -= l; float(l ? '−' + l : t('ouch'), k.x, k.y - 200, '#ff8a8a'); }
+  function drawObstacle(o) {
+    const art = D.obstacles && IMG[D.obstacles[o.kind % D.obstacles.length]];
+    if (art) { drawSprite(art.frames[0], o.x, GY + 4, false, 1, o.h * 1.25 / art.frames[0].h); return; }
+    const e = (D.obstEmoji || ['🪨', '🌾', '🪵'])[o.kind % (D.obstEmoji || [1, 2, 3]).length];
+    if (o.kind === 1 && !D.obstEmoji) {   // Heuballen gezeichnet
+      ctx.fillStyle = '#e2c25a'; ctx.beginPath(); ctx.roundRect(o.x - o.w / 2, GY - o.h, o.w, o.h, 12); ctx.fill();
+      ctx.strokeStyle = '#b8932f'; ctx.lineWidth = 3; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(o.x - o.w / 2 + 6, GY - o.h + i * o.h / 4); ctx.lineTo(o.x + o.w / 2 - 6, GY - o.h + i * o.h / 4); ctx.stroke(); }
+      return;
+    }
+    emoji(e, o.x, GY + 6, o.h * 1.25);
+  }
+
+  // =====================================================================
+  // PHOTO: Stars laufen über den roten Teppich, Foto machen, wenn einer genau im Sucher ist (Cannes)
+  // =====================================================================
+  const photo = {
+    btn: [{ ic: '📷', lb: 'btnPhoto' }, { ic: '📷', lb: 'btnPhoto' }], move: false, canvas: true, both: true,
+    setup() {
+      S.stars = (D.stars || ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼']).map((e, i) => ({ e, x: -120, i, st: 'wait' }));
+      S.cur = 0; S.gap = 1.2; S.flash = 0; S.best = null; S.shots = []; S.total = S.stars.length * 2;
+      S.coinsShown = []; for (let i = 0; i < COINS; i++) S.coinsShown.push({ id: coinId(i), x: 120 + i * (VW - 240) / (COINS - 1), y: 120 + rnd(i) * 60 });
+    },
+    update(dt) {
+      S.flash = Math.max(0, S.flash - dt * 2.5);
+      S.gap -= dt;
+      const s = S.stars[S.cur];
+      if (!s) { if (S.gap < -1.2) finish(); return; }
+      if (s.st === 'wait' && S.gap <= 0) { s.st = 'walk'; s.x = -110; s.v = 210 + S.cur * 22; s.t = 0; }
+      if (s.st === 'walk') { s.t += dt; const mid = Math.abs(s.x - VW / 2) < 150; s.x += s.v * (mid ? 0.7 : 1) * dt; if (s.x > VW + 120) { s.st = 'gone'; S.cur++; S.gap = 0.5; } }
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      for (const c of S.coinsShown) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 44, 'coin', c.x);
+      const s = S.stars[S.cur];
+      if (s && s.st === 'walk') {
+        const bob = Math.abs(Math.sin(s.t * 6)) * 10, wave = Math.sin(s.t * 4) * 0.15;
+        ctx.save(); const g = ctx.createRadialGradient(s.x, 600, 10, s.x, 600, 160); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - 170, 420, 340, 240); ctx.restore();
+        emoji(s.e, s.x, 615 - bob, D.starSize || 150, wave); if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
+      }
+      if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher und Blitz darüber kommen
+      lysAt(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
+      // Sucher
+      const x1 = VW / 2 - 150, x2 = VW / 2 + 150, y1 = 380, y2 = 660, l = 44;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [[x1, y1, 1, 1], [x2, y1, -1, 1], [x1, y2, 1, -1], [x2, y2, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + sy * l); ctx.lineTo(x, y); ctx.lineTo(x + sx * l, y); ctx.stroke(); });
+      ctx.beginPath(); ctx.arc(VW / 2, (y1 + y2) / 2, 14, 0, 7); ctx.stroke(); ctx.restore();
+      if (S.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${S.flash})`; ctx.fillRect(0, 0, VW, VH); }
+      drawFloats();
+      byId('hudTime').textContent = `📷 ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `★ ${Math.min(S.cur + 1, S.stars.length)} / ${S.stars.length}`;
+      byId('hudProg').style.width = (S.cur / S.stars.length * 100) + '%';
+    },
+    shoot() {
+      if (S.flash > 0.5) return;
+      S.flash = 1; tone(1400, 0.05, 'square', 0.08); setTimeout(() => tone(700, 0.08, 'square', 0.07), 60);
+      const s = S.stars[S.cur]; if (!s || s.st !== 'walk' || s.shot) { float(t('photoMiss'), VW / 2, 330, '#ffb3b3'); return; }
+      const dx = Math.abs(s.x - VW / 2);
+      if (dx < 45) { s.shot = 2; S.score += 2; float(t('photoPerfect'), VW / 2, 330, '#ffe28a'); SFX.star(); S.grabDx = dx; const c = S.coinsShown.find(c => !coinTaken(c.id)); if (c && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d'); }
+      else if (dx < 110) { s.shot = 1; S.score += 1; float(t('photoOk'), VW / 2, 330, '#bff59a'); tone(880, 0.12, 'triangle', 0.1); S.grabDx = dx; }
+      else float(t('photoMiss'), VW / 2, 330, '#ffb3b3');
+    },
+  };
+  function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken (das beste kommt ins Album)
+    if (S.best && S.best.dx <= dx) return;
+    try {
+      const k = DPR * SC, w = 300 * k, h = 280 * k, x = (VW / 2 - 150) * k, y = 380 * k;
+      const o = document.createElement('canvas'); o.width = 400; o.height = 250; const c2 = o.getContext('2d');
+      const sh = w * 250 / 400; c2.drawImage(cv, x, y + (h - sh) / 2, w, sh, 0, 0, 400, 250);
+      S.best = { dx, data: o.toDataURL('image/jpeg', 0.72) };
+    } catch (e) {}
+  }
+
+  // =====================================================================
+  // MEMORY: Karten umdrehen und Paare finden (Côte d'Azur)
+  // =====================================================================
+  const memory = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
+    setup() {
+      const pairs = D.cards.slice(0, 6); S.cards = pairs.concat(pairs).map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+      S.open = []; S.found = 0; S.tries = 0; S.lock = false; S.total = pairs.length;
+      const box = byId('memGrid'); box.innerHTML = S.cards.map((x, i) => `<button class="mcard" data-i="${i}"><span class="back">?</span><span class="front"><b>${x.c.e}</b><i>${esc(t(x.c.n))}</i></span></button>`).join('');
+      box.querySelectorAll('.mcard').forEach(b => b.addEventListener('click', () => flip(+b.dataset.i, b)));
+      box.classList.add('on'); layoutMem();
+    },
+    update() {},
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      ctx.fillStyle = 'rgba(10,20,40,.25)'; ctx.fillRect(0, 0, VW, VH);
+      lysAt(VW - 52, VH - 14, 86);
+      byId('hudTime').textContent = `🃏 ${S.found} / ${S.total}`;
+      byId('hudStars').textContent = `🔁 ${S.tries}`;
+      byId('hudProg').style.width = (S.found / S.total * 100) + '%';
+    },
+  };
+  function flip(i, b) {
+    if (paused || S.lock || S.count > 0 || b.classList.contains('up')) return;
+    b.classList.add('up'); SFX.click(); S.open.push({ i, b });
+    if (S.open.length < 2) return;
+    S.tries++; const [a, c] = S.open; S.open = [];
+    if (S.cards[a.i].c.e === S.cards[c.i].c.e) {
+      S.found++; a.b.classList.add('ok'); c.b.classList.add('ok'); SFX.right(); speak(t(S.cards[a.i].c.n), true);
+      const id = coinId(S.found - 1); if (S.found <= COINS && takeCoin(id, 1)) refreshWallet();
+      if (S.found === S.total) setTimeout(finish, 900);
+    } else { S.lock = true; setTimeout(() => { a.b.classList.remove('up'); c.b.classList.remove('up'); S.lock = false; }, 900); }
+  }
+  function layoutMem() {
+    const box = byId('memGrid'); if (!box.classList.contains('on')) return;
+    const top = 64, side = 12, right = 120, bottom = 10, W = innerWidth - side - right, H = innerHeight - top - bottom, cols = 4, rows = 3, gap = 8;
+    const cw = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) * 0.8);
+    box.style.cssText = `left:${side + (W - (cw * cols + gap * (cols - 1))) / 2}px;top:${top}px;width:${cw * cols + gap * (cols - 1)}px;--cw:${cw}px;--ch:${cw / 0.8}px`;
+  }
+  addEventListener('resize', layoutMem);
+
+  // =====================================================================
+  // Ablauf (für alle Arten gleich)
+  // =====================================================================
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory };
+  let K = null;
+  function loop(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    pollPad();
+    if (!paused) {
+      if (S.count > 0) {
+        const b = Math.ceil(S.count); S.count -= dt; const a = Math.ceil(S.count);
+        if (a !== b) { if (a > 0) { bigMsg(String(a), 700); SFX.count(); } else { bigMsg(t('go'), 800); SFX.go(); } }
+      } else if (!S.over) { K.update(dt); updFloats(dt); }
+    }
+    ctx.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
+    K.draw(now); hudCoins(coinsFound(`${C}.${D.id}.`, COINS), COINS);
+    raf = requestAnimationFrame(loop);
+  }
+  function hudOn(on) {
+    byId('hud').classList.toggle('on', on); byId('pauseBtn').classList.toggle('on', on);
+    byId('movePad').classList.toggle('on', on && !!K.move);
+    byId('actBtn').classList.toggle('on', on && !K.noAct && !K.dom);
+    byId('duckBtn').classList.toggle('on', on && !!K.both && false);
+    if (!on) { hudCoins(); Lys.hide(); byId('memGrid').classList.remove('on'); byId('memGrid').innerHTML = ''; }
+    cv.style.display = on ? 'block' : 'none'; applyTexts();
+  }
+  function bindInput() {
+    setButtons(K.btn[0], K.btn[1]);
+    const act = () => { if (paused || !S || S.count > 0 || S.over) return; if (K.shoot) K.shoot(); else if (K === chase) jump(S.kai, 980); };
+    INPUT.on = { move: !!K.move, noCanvas: !K.canvas, duckDown: act, duckUp: () => {}, actDown: act, actUp: () => {}, pause };
+  }
+  function open(country, def) {
+    C = country; D = def; K = KINDS[def.kind];
+    SCENE_TITLE = (t(C + 'Sections') || [])[COUNTRY_DEF[C].sections.indexOf(def)] || '';
+    show('none'); S = { score: 0, hits: 0, floats: [], count: 3.2, t: 0 }; K.setup();
+    bindInput(); hudOn(true); paused = true; running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    const txt = fill(t(key('intro')));
+    dialog(`<div class="panel"><div class="speaker">${esc(t(C + 'Guide'))}</div><p class="say" style="font-size:18px;margin-top:4px">${esc(txt)}</p>
+      <p class="say" style="font-size:15px;margin-top:10px;opacity:.75">${esc(fill(t(key('help')) || t('help_' + D.kind)))}</p></div>
+      <div class="row"><button class="big" id="dlgGo">${esc(t('go'))}</button><button class="soft" id="dlgBack">${esc(t('back'))}</button></div>`);
+    speak(txt);
+    byId('dlgGo').onclick = () => { audio(); SFX.click(); closeDialog(); paused = false; last = performance.now(); if (K.dom) S.count = 0; };
+    byId('dlgBack').onclick = () => { closeDialog(); stop(); Country.open(C); };
+  }
+  function pause() {
+    if (!running || paused || S.over) return; paused = true; releaseAll();
+    dialog(`<div class="panel"><h2 style="text-shadow:none">${esc(t('pause'))}</h2></div>
+      <div class="row"><button class="big" id="pR">${esc(t('resume'))}</button><button class="soft" id="pS">${esc(t('restart'))}</button><button class="soft" id="pB">${esc(t('toCountry'))}</button></div>`);
+    byId('pR').onclick = () => { closeDialog(); paused = false; last = performance.now(); };
+    byId('pS').onclick = () => { closeDialog(); stop(); open(C, D); };
+    byId('pB').onclick = () => { closeDialog(); stop(); Country.open(C); };
+  }
+  function rating() {
+    if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
+    const max = D.kind === 'run' ? S.total : D.kind === 'photo' ? S.total : null;
+    if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
+    return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
+  }
+  function finish() {
+    if (S.over) return; S.over = true; releaseAll(); Lys.hide();
+    const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
+    const val = mem ? S.tries : S.score, better = mem ? !p.best || val < p.best : !p.best || val > p.best;
+    if (better) p.best = val; p.rating = Math.max(p.rating || 0, r);
+    if (D.kind === 'photo' && S.best) { SAVE.photos = SAVE.photos || {}; SAVE.photos[C + '_' + D.id] = { data: S.best.data }; }
+    store(); SFX.win();
+    setTimeout(() => {
+      running = false; cancelAnimationFrame(raf);
+      const line = mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`;
+      const ph = D.kind === 'photo' && S.best ? `<div class="polaroid"><div style="background-image:url(${S.best.data})"></div></div><p class="say" style="font-size:16px">${esc(fill(t('photoAlbum')))}</p>` : '';
+      dialog(`<div class="panel" style="text-align:center"><h2 style="text-shadow:none">${esc(t('finish'))}</h2>
+        <div class="stars3">${'<b>★</b>'.repeat(r) + '★'.repeat(3 - r)}</div>
+        <p class="say" style="font-size:20px">${esc(line)} ${better ? '· ' + esc(t('newRecord')) : ''}</p>${ph}</div>
+        <div class="row" style="justify-content:center"><button class="big" id="rN">${esc(t('next'))}</button><button class="soft" id="rA">${esc(t('again'))}</button></div>`);
+      speak(`${t('finish')} ${line}`);
+      byId('rA').onclick = () => { closeDialog(); stop(); open(C, D); };
+      byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), 'toCountry', () => { closeDialog(); stop(); Country.open(C); }));
+    }, 700);
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); if (K) hudOn(false); releaseAll(); INPUT.on = {}; }
+  return { open };
+})();

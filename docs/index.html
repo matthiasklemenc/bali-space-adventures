@@ -174,6 +174,29 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 .char .q{min-height:0;font-size:clamp(36px,12vh,80px)}
 #scrChar .row{flex:none;flex-wrap:nowrap}
 @media (max-height:430px){#scrChar .content{gap:8px}#scrChar .topbar h2{font-size:22px}#scrChar .topbar .soft{min-height:36px;padding:5px 14px}.char{padding:4px;border-width:3px;border-radius:14px}.char .nm{font-size:17px;margin-top:2px}.cards .char img{max-height:none}.char .tag{font-size:12px;top:5px}#scrChar .row label{font-size:15px!important}#scrChar input.name{min-height:40px;padding:6px 12px;font-size:17px;width:min(240px,100%)}#scrChar .big{min-height:42px;padding:7px 24px}}
+/* Vorgeschichte */
+#scrStory{background:#06122b;overflow:hidden;padding:0}
+.stbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(24px) brightness(.45);transition:background-image .3s}
+.ststage{position:absolute;inset:0 0 0 0;display:flex;align-items:center;justify-content:center;padding:58px 8px 118px;cursor:pointer}
+.ststage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0}
+.ststage img.in{animation:stin .5s ease forwards}@keyframes stin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.sttop{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:70px;display:flex;align-items:center;gap:10px;z-index:2}
+.stbar{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:0 max(8px,env(safe-area-inset-left));z-index:2}
+.sttext{flex:1;position:relative;padding:12px 44px 12px 16px;min-height:0}.sttext p{font-size:18px;line-height:1.35;margin:0}
+.stnav{flex:none;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+@media (max-height:430px){.ststage{padding:50px 6px 92px}.sttext{padding:8px 40px 8px 12px}.sttext p{font-size:15px;line-height:1.28}.stnav{width:48px;height:48px;font-size:20px}#stSkip{min-height:36px;padding:5px 14px}}
+/* Neue Länder */
+#scrCountry{background-size:cover;background-position:center}#scrCountry .topbar{padding-right:58px}
+/* Memory-Spiel */
+.memgrid{position:fixed;display:none;grid-template-columns:repeat(4,var(--cw));grid-auto-rows:var(--ch);gap:8px;z-index:4}
+.memgrid.on{display:grid}
+.mcard{position:relative;border-radius:14px;padding:0;background:none;perspective:600px;border:0}
+.mcard>span{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .35s;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.mcard .back{background:linear-gradient(135deg,#2a5db0,#5ff2d0);color:#fff;font-size:calc(var(--ch)*.4);font-weight:700;border:3px solid #fff}
+.mcard .front{background:#fffdf7;color:var(--ink);transform:rotateY(180deg);border:3px solid #ffd34d}
+.mcard .front b{font-size:calc(var(--ch)*.42);font-weight:400;line-height:1}.mcard .front i{font-style:normal;font-size:clamp(11px,calc(var(--ch)*.12),18px);font-weight:600;margin-top:4px;text-align:center}
+.mcard.up .back{transform:rotateY(180deg)}.mcard.up .front{transform:rotateY(360deg)}
+.mcard.ok .front{border-color:#5fd38a;background:#effff4}
 </style>
 </head>
 <body>
@@ -197,6 +220,7 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
       <div class="row">
         <button class="big" id="playBtn" data-t="play"></button>
         <button class="soft" id="newBtn" data-t="newGame"></button>
+        <button class="soft" id="storyBtn" data-t="storyBtn"></button>
       </div>
       <div class="row"><a class="soft" id="bookBtn" data-t="book" target="_blank" rel="noopener" style="text-decoration:none;display:none"></a></div>
     </div>
@@ -214,6 +238,18 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
       <input class="name" id="nameIn" maxlength="16" autocomplete="off">
       <button class="big" id="charNext" data-t="next"></button>
     </div>
+  </div>
+</section>
+
+<!-- Vorgeschichte auf Aurora 61 -->
+<section class="screen" id="scrStory">
+  <div class="stbg" id="stBg"></div>
+  <div class="ststage" id="stStage"><img id="stImg" alt=""></div>
+  <div class="sttop"><span class="pill" id="stNum"></span><span class="sp"></span><button class="soft" id="stSkip" data-t="skip"></button></div>
+  <div class="stbar">
+    <button class="stnav" id="stPrev" aria-label="◀">◀</button>
+    <div class="panel sttext"><span class="spk mini tr" id="stSpk" role="button" tabindex="0" aria-label="🔊" data-say="">🔊</span><p class="say" id="stText"></p></div>
+    <button class="stnav" id="stNext" aria-label="▶">▶</button>
   </div>
 </section>
 
@@ -239,6 +275,16 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
   </div>
 </section>
 
+<!-- Neue Länder (Frankreich, ...) – eine Seite für alle -->
+<section class="screen bgimg" id="scrCountry">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="topbar"><button class="soft tbtn" data-go="map"><img class="map-ico" alt=""><span data-t="map"></span></button><h2 class="say" id="cTitle"></h2><span class="sp"></span><span class="pill wal" data-wallet></span><button class="soft tbtn" data-bag><img class="bag-ico" alt=""><span data-t="souvenirs"></span></button><button class="soft tbtn" data-album><img src="assets/sprites/album_closed.webp" alt=""><span data-t="album"></span></button><button class="soft tbtn" data-market><img class="mk-ico" alt=""><span data-t="market"></span></button></div>
+    <div class="pill say" id="cFacts" style="align-self:flex-start;white-space:normal"></div>
+    <div class="tiles" id="cTiles"></div>
+  </div>
+</section>
+
 <!-- Marktplatz bei Marco -->
 <section class="screen" id="scrMarket">
   <canvas id="mktCv"></canvas>
@@ -260,6 +306,8 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
   </div>
   <button class="albnav l" id="albPrev" aria-label="◀">◀</button><button class="albnav r" id="albNext" aria-label="▶">▶</button>
 </section>
+
+<div class="memgrid" id="memGrid"></div>
 
 <!-- Spiel-Anzeigen -->
 <div class="hud" id="hud"><div class="pill" id="hudTime"></div><div class="pill" id="hudStars"></div><div class="pill" id="hudCoins" style="display:none"></div><div class="prog"><i id="hudProg"></i></div></div>
@@ -733,6 +781,530 @@ const TEXT = {
 };
 const VOICE_LANG = { de: 'de-DE', en: 'en-US', es: 'es-MX' };
 
+// ---- i18n_more.js ----
+// ===== Weitere Texte: Vorgeschichte + neue Länder (Deutsch, Englisch, Spanisch) =====
+// Lys-Antworten stammen aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
+Object.assign(TEXT.de, {
+  storyBtn: 'Die Geschichte', skip: 'Überspringen',
+  story1: 'Weit draussen im All, im Sternbild Löwe, liegt ein unsichtbarer Planet: Aurora 61. Dort gibt es viele Bäume, Flüsse und Wasserfälle. Hier wohnt {name} mit Opa Abu.',
+  story2: 'Eines Abends liest Abu {name} aus einem Buch über einen anderen Planeten vor. Dort soll es eine Mauer geben, die so lang ist, dass man ihr Ende nicht sieht. Und eine Pyramide, so riesig, dass 100 Raumschiffe hineinpassen würden!',
+  story3: 'Abu lacht: „Dieser Planet heisst Erde. Du kannst ihn besuchen! Nimm meine Kamera mit.“ – „Danke, Abu! Ich fliege zur Erde und bringe dir ganz viele Fotos mit!“',
+  story4: 'Am nächsten Morgen packt {name} den Rucksack und macht sich auf den Weg zum Weltraumbahnhof.',
+  story5: 'Zu Mittag ist {name} dort. Überall starten und landen Raumschiffe!',
+  story6: '{name} sucht sich eines der Raumschiffe aus …',
+  story7: '… steigt ein, schnallt sich an und startet die Motoren.',
+  story8: 'Und los geht es – ab zum Planeten Erde!',
+  story9: 'Die Erde nennt man auch den blauen Planeten. Wusstest du, dass etwa 71 Prozent der Erde mit Wasser bedeckt sind? Wähle auf der Reisekarte, wohin du zuerst fliegst!',
+  points: 'Punkte', tries: 'Versuche',
+  photoPerfect: 'Super Foto!', photoOk: 'Gutes Foto!', photoMiss: 'Daneben!', photoAlbum: 'Dein bestes Foto kommt ins Fotoalbum für Abu.',
+  food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Hummer', food_fish: 'Fisch', food_cake: 'Törtchen',
+
+  franceGuide: 'Pierre, die Taube',
+  franceFacts: 'Hauptstadt: Paris · Einwohner: etwa 68 Millionen (2024)',
+  franceSections: ['Paris – Eiffelturm', 'Bäckerei', 'Lavendelfelder', "Côte d'Azur", 'Filmfestival Cannes'],
+  france_paris_intro: 'Bonjour, {name}! Ich bin Pierre, eine Pariser Taube. Du bist in Paris gelandet, der Hauptstadt von Frankreich. Hinter uns steht der Eiffelturm – ein sehr hoher Turm aus Eisen. Auf dem Platz picken meine Freunde nach Krümeln. Lauf zu ihnen hin und lass sie hochflattern!',
+  france_paris_help: 'Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Jede Taube, die auffliegt, gibt einen Punkt. Die Münzen in der Luft erreichst du mit einem Sprung. Du hast 40 Sekunden.',
+  france_paris_quizQ: 'Woraus ist der Eiffelturm gebaut?', france_paris_quizA: ['Aus Eisen', 'Aus Holz', 'Aus Glas'],
+  france_paris_fact: 'Paris ist die Hauptstadt von Frankreich. Der Eiffelturm ist ein sehr hoher Turm aus Eisen. Er ist 300 Meter hoch – ungefähr so hoch wie 100 Elefanten, die aufeinander stehen!',
+  lys_france_paris_q: 'Weisst du, wie hoch der Eiffelturm ist?',
+  lys_france_paris_a: 'Der Eiffelturm ist 300 Meter hoch. Das ist ungefähr so hoch wie 100 Elefanten, die aufeinander stehen!',
+  france_bakery_intro: 'Mmmh, riechst du das, {name}? Das ist eine Pariser Bäckerei. Der Bäcker wirft frisches Brot aus dem Ofen – fang so viel du kannst mit deinem Korb! Aber Vorsicht: Die verbrannten, dunklen Brote willst du nicht.',
+  france_bakery_help: 'Mit ◀ ▶ laufen und unter das Brot stellen. Frisches Brot = +1, verbranntes Brot = −2. Fang auch die Münzen! Du hast 40 Sekunden.',
+  france_bakery_quizQ: 'Was ist eine Baguette?', france_bakery_quizA: ['Ein langes Brot aus Frankreich', 'Ein französischer Käse', 'Ein Kuchen mit Erdbeeren'],
+  france_bakery_fact: 'Die Baguette ist ein langes Brot aus Frankreich – wie ein riesiger Zauberstab für Sandwiches und Snacks! Sie hat eine knusprige Kruste und ist innen weich. Perfekt für Sandwiches oder mit Käse.',
+  lys_france_bakery_q: 'Weisst du, was das Wort BAGUETTE bedeutet?',
+  lys_france_bakery_a: 'Das französische Wort „Baguette“ bedeutet „Stab“ oder „Stöckchen“. Das passt perfekt, denn das Brot sieht aus wie ein langer, dünner Stab!',
+  france_valensole_intro: 'Jetzt fliegen wir in den Süden, {name}, in das hübsche Dorf Valensole in der Provence. Schau mal – Lavendelfelder, so weit das Auge reicht! Wie ein lila Meer. Lauf durch die Felder und sammle Lavendelsträusse.',
+  france_valensole_help: 'Kai läuft von allein. Mit „Springen“ (oder Tippen) hüpfst du über Steine, Heuballen und Holz. Pass auf die Bienen auf – unter ihnen bleibst du am Boden! Jeder Zusammenstoss kostet 3 Sträusse.',
+  france_valensole_quizQ: 'Welche Farbe haben die Lavendelfelder?', france_valensole_quizA: ['Lila', 'Gelb', 'Rot'],
+  france_valensole_fact: 'Lavendelfelder bedecken das Land wie ein lila Teppich. Aus Lavendel macht man duftende Öle, Seifen und Parfums – und die Bienen lieben seinen süssen Nektar.',
+  lys_france_valensole_q: 'Weisst du, wofür man Lavendel braucht?',
+  lys_france_valensole_a: 'Aus Lavendel macht man duftende Öle, Seifen und Parfums. Und die Bienen lieben seinen süssen Nektar!',
+  france_riviera_intro: "Willkommen an der Côte d'Azur, {name}! Hier gibt es blaues Meer, Sandstrände und ganz viel Leckeres: Crêpes, Gebäck und frische Meeresfrüchte. Spiel mit mir Memory und finde die Paare!",
+  france_riviera_help: 'Tippe auf zwei Karten. Sind sie gleich, bleiben sie offen. Wenig Versuche = mehr Sterne. Für jedes Paar gibt es eine Münze (bis zu 5).',
+  france_riviera_quizQ: "Welche Stadt liegt an der Côte d'Azur?", france_riviera_quizA: ['Nizza', 'Paris', 'Valensole'],
+  france_riviera_fact: "Die Côte d'Azur heisst auch Französische Riviera. Sie ist berühmt für ihr blaues Meer, Sandstrände, schöne Städte wie Cannes und Nizza – und für leckeres Essen wie Crêpes, Gebäck und frische Meeresfrüchte.",
+  lys_france_riviera_q: "Weisst du, wo die Côte d'Azur liegt?",
+  lys_france_riviera_a: "Die Côte d'Azur liegt an der Südküste von Frankreich, am Meer. Dort liegen die Städte Cannes und Nizza. Nizza spricht man „Nees“ aus.",
+  france_cannes_intro: 'In der Stadt Cannes gibt es heute ein Filmfestival, {name}! Die Stars laufen über den roten Teppich. Mach mit Abus Kamera die schönsten Fotos – drück genau dann, wenn ein Star in der Mitte des Suchers ist!',
+  france_cannes_help: 'Drück auf 📷 (oder tippe aufs Bild), wenn der Star genau in der Mitte ist. Ganz genau = Super Foto (2 Punkte), knapp = Gutes Foto (1 Punkt). Jeder Star läuft nur einmal vorbei. Dein bestes Foto kommt ins Fotoalbum.',
+  france_cannes_quizQ: 'Was gibt es in der Stadt Cannes?', france_cannes_quizA: ['Ein Filmfestival', 'Den Eiffelturm', 'Die Lavendelfelder von Valensole'],
+  france_cannes_fact: 'In der Stadt Cannes organisieren die Menschen ein Filmfestival. Dort laufen die Filmstars über den roten Teppich – und Bali hat dort einen lustigen Zeichentrickfilm geschaut!',
+  lys_france_cannes_q: 'Weisst du, was ein roter Teppich ist?',
+  lys_france_cannes_a: 'Bei einem Filmfestival laufen die Schauspielerinnen und Schauspieler über einen langen roten Teppich zum Kino. Alle Fotografen machen dann Fotos von ihnen.',
+});
+Object.assign(TEXT.en, {
+  storyBtn: 'The story', skip: 'Skip',
+  story1: 'Far out in space, in the constellation of Leo, there is an invisible planet: Aurora 61. It has lots of trees, rivers and waterfalls. This is where {name} lives with Grandpa Abu.',
+  story2: 'One evening Abu reads {name} a book about another planet. There is supposed to be a wall so long that you cannot even see the end of it. And a pyramid so huge that 100 spaceships would fit inside!',
+  story3: 'Abu laughs: “This planet is called Earth. You can visit it! Take my camera with you.” – “Thank you, Abu! I will fly to Earth and bring you back lots of photos!”',
+  story4: 'The next morning {name} packs a backpack and sets off for the space station.',
+  story5: '{name} arrives there by midday. Spaceships are taking off and landing everywhere!',
+  story6: '{name} chooses one of the spaceships …',
+  story7: '… climbs in, buckles up and starts the engines.',
+  story8: 'And off we go – to Planet Earth!',
+  story9: 'Earth is also called the Blue Planet. Did you know that about 71 percent of the Earth is covered with water? Choose on the travel map where you want to fly first!',
+  points: 'Points', tries: 'Tries',
+  photoPerfect: 'Super photo!', photoOk: 'Good photo!', photoMiss: 'Missed!', photoAlbum: 'Your best photo goes into the photo album for Abu.',
+  food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Lobster', food_fish: 'Fish', food_cake: 'Pastry',
+
+  franceGuide: 'Pierre the pigeon',
+  franceFacts: 'Capital: Paris · Population: about 68 million (2024)',
+  franceSections: ['Paris – Eiffel Tower', 'Bakery', 'Lavender fields', "Côte d'Azur", 'Cannes film festival'],
+  france_paris_intro: 'Bonjour, {name}! I am Pierre, a pigeon from Paris. You have landed in Paris, the capital of France. Behind us is the Eiffel Tower – a very high tower made of iron. My friends are pecking for crumbs on the square. Run over to them and make them flutter up!',
+  france_paris_help: 'Walk with ◀ ▶ and hop with “Jump”. Every pigeon that flies up gives you a point. Jump to reach the coins in the air. You have 40 seconds.',
+  france_paris_quizQ: 'What is the Eiffel Tower made of?', france_paris_quizA: ['Iron', 'Wood', 'Glass'],
+  france_paris_fact: 'Paris is the capital of France. The Eiffel Tower is a very high tower made of iron. It is 300 metres (984 feet) high – about as high as 100 elephants standing on each other!',
+  lys_france_paris_q: 'Do you know how tall the Eiffel Tower is?',
+  lys_france_paris_a: 'The Eiffel Tower is 300 metres (984 feet) high. That is about the height of 100 elephants standing on each other!',
+  france_bakery_intro: 'Mmmh, can you smell that, {name}? This is a bakery in Paris. The baker is throwing fresh bread out of the oven – catch as much as you can with your basket! But careful: you do not want the burnt, dark ones.',
+  france_bakery_help: 'Walk with ◀ ▶ and stand under the bread. Fresh bread = +1, burnt bread = −2. Catch the coins too! You have 40 seconds.',
+  france_bakery_quizQ: 'What is a baguette?', france_bakery_quizA: ['A long bread from France', 'A French cheese', 'A strawberry cake'],
+  france_bakery_fact: 'The baguette is a long bread from France – like a giant magic wand for sandwiches and snacks! It has a crispy crust and is soft inside. Perfect for sandwiches or with cheese.',
+  lys_france_bakery_q: 'Do you know what the word BAGUETTE means?',
+  lys_france_bakery_a: 'The word “baguette” means “wand” or “stick” in French. That fits perfectly, because it looks like a long, skinny stick of bread!',
+  france_valensole_intro: 'Now we fly south, {name}, to the charming village of Valensole in Provence. Look – lavender fields as far as the eye can see! Like a purple sea. Run through the fields and collect bunches of lavender.',
+  france_valensole_help: 'Kai runs by himself. Press “Jump” (or tap) to hop over stones, hay bales and logs. Watch out for the bees – stay on the ground under them! Every bump costs 3 bunches.',
+  france_valensole_quizQ: 'What colour are the lavender fields?', france_valensole_quizA: ['Purple', 'Yellow', 'Red'],
+  france_valensole_fact: 'Lavender fields cover the countryside like a purple carpet. People use lavender to make fragrant oils, soaps and perfumes – and bees love its sweet nectar.',
+  lys_france_valensole_q: 'Do you know what lavender is used for?',
+  lys_france_valensole_a: 'People use lavender to make fragrant oils, soaps and perfumes. And bees love its sweet nectar!',
+  france_riviera_intro: "Welcome to the Côte d'Azur, {name}! There is blue sea, sandy beaches and lots of yummy food: crêpes, pastries and fresh seafood. Play memory with me and find the pairs!",
+  france_riviera_help: 'Tap two cards. If they match, they stay open. Fewer tries = more stars. Every pair gives you a coin (up to 5).',
+  france_riviera_quizQ: "Which city is on the Côte d'Azur?", france_riviera_quizA: ['Nice', 'Paris', 'Valensole'],
+  france_riviera_fact: "The Côte d'Azur is also called the French Riviera. It is famous for its blue sea, sandy beaches, glamorous cities like Cannes and Nice – and yummy food like crêpes, pastries and fresh seafood.",
+  lys_france_riviera_q: "Do you know where the Côte d'Azur is?",
+  lys_france_riviera_a: "The Côte d'Azur is on the southern coast of France, by the sea. The cities of Cannes and Nice are there. You say Nice like “Nees”.",
+  france_cannes_intro: 'Today there is a film festival in the city of Cannes, {name}! The stars are walking along the red carpet. Take the best photos with Abu’s camera – press just when a star is in the middle of the viewfinder!',
+  france_cannes_help: 'Press 📷 (or tap the picture) when the star is exactly in the middle. Spot on = super photo (2 points), close = good photo (1 point). Every star walks past only once. Your best photo goes into the photo album.',
+  france_cannes_quizQ: 'What is there in the city of Cannes?', france_cannes_quizA: ['A film festival', 'The Eiffel Tower', 'The lavender fields of Valensole'],
+  france_cannes_fact: 'In the city of Cannes the people organize a film festival. Film stars walk along the red carpet there – and Bali watched a funny cartoon movie!',
+  lys_france_cannes_q: 'Do you know what a red carpet is?',
+  lys_france_cannes_a: 'At a film festival the actors walk along a long red carpet to the cinema. All the photographers then take pictures of them.',
+});
+Object.assign(TEXT.es, {
+  storyBtn: 'La historia', skip: 'Saltar',
+  story1: 'Muy lejos en el espacio, en la constelación de Leo, hay un planeta invisible: Aurora 61. Tiene muchos árboles, ríos y cascadas. Aquí vive {name} con el abuelo Abu.',
+  story2: 'Una noche Abu le lee a {name} un libro sobre otro planeta. Dicen que allí hay una muralla tan larga que no se ve su final. ¡Y una pirámide tan enorme que cabrían 100 naves espaciales dentro!',
+  story3: 'Abu se ríe: «Ese planeta se llama Tierra. ¡Puedes visitarlo! Llévate mi cámara.» – «¡Gracias, Abu! Volaré a la Tierra y te traeré muchísimas fotos.»',
+  story4: 'A la mañana siguiente {name} prepara la mochila y se pone en camino hacia la estación espacial.',
+  story5: 'A mediodía {name} llega allí. ¡Por todas partes despegan y aterrizan naves espaciales!',
+  story6: '{name} elige una de las naves espaciales …',
+  story7: '… sube, se abrocha el cinturón y enciende los motores.',
+  story8: '¡Y nos vamos al planeta Tierra!',
+  story9: 'A la Tierra también la llaman el planeta azul. ¿Sabías que cerca del 71 por ciento de la Tierra está cubierta de agua? ¡Elige en el mapa de viaje a dónde quieres volar primero!',
+  points: 'Puntos', tries: 'Intentos',
+  photoPerfect: '¡Foto genial!', photoOk: '¡Buena foto!', photoMiss: '¡Fallaste!', photoAlbum: 'Tu mejor foto va al álbum de fotos para Abu.',
+  food_crepe: 'Crepa', food_croissant: 'Cruasán', food_baguette: 'Baguette', food_lobster: 'Langosta', food_fish: 'Pescado', food_cake: 'Pastelito',
+
+  franceGuide: 'Pierre, la paloma',
+  franceFacts: 'Capital: París · Habitantes: unos 68 millones (2024)',
+  franceSections: ['París – Torre Eiffel', 'Panadería', 'Campos de lavanda', 'Costa Azul', 'Festival de Cannes'],
+  france_paris_intro: '¡Bonjour, {name}! Soy Pierre, una paloma de París. Aterrizaste en París, la capital de Francia. Detrás de nosotros está la Torre Eiffel, una torre muy alta hecha de hierro. Mis amigas están picoteando migas en la plaza. ¡Corre hacia ellas y hazlas volar!',
+  france_paris_help: 'Camina con ◀ ▶ y salta con «Saltar». Cada paloma que vuela te da un punto. Salta para alcanzar las monedas en el aire. Tienes 40 segundos.',
+  france_paris_quizQ: '¿De qué está hecha la Torre Eiffel?', france_paris_quizA: ['De hierro', 'De madera', 'De vidrio'],
+  france_paris_fact: 'París es la capital de Francia. La Torre Eiffel es una torre muy alta hecha de hierro. Mide 300 metros: ¡más o menos lo mismo que 100 elefantes uno encima del otro!',
+  lys_france_paris_q: '¿Sabes qué tan alta es la Torre Eiffel?',
+  lys_france_paris_a: 'La Torre Eiffel mide 300 metros. ¡Es más o menos la altura de 100 elefantes parados uno encima del otro!',
+  france_bakery_intro: 'Mmmh, ¿hueles eso, {name}? Es una panadería de París. El panadero lanza pan recién hecho desde el horno: ¡atrapa todo lo que puedas con tu canasta! Pero cuidado: no quieres los panes quemados y oscuros.',
+  france_bakery_help: 'Camina con ◀ ▶ y ponte debajo del pan. Pan fresco = +1, pan quemado = −2. ¡Atrapa también las monedas! Tienes 40 segundos.',
+  france_bakery_quizQ: '¿Qué es una baguette?', france_bakery_quizA: ['Un pan largo de Francia', 'Un queso francés', 'Un pastel de fresa'],
+  france_bakery_fact: 'La baguette es un pan largo de Francia: ¡como una varita mágica gigante para sándwiches y bocadillos! Tiene una corteza crujiente y es suave por dentro. Perfecta para sándwiches o con queso.',
+  lys_france_bakery_q: '¿Sabes qué significa la palabra BAGUETTE?',
+  lys_france_bakery_a: 'En francés, «baguette» significa «varita» o «palito». ¡Le queda perfecto, porque parece un palo de pan largo y delgado!',
+  france_valensole_intro: 'Ahora volamos al sur, {name}, al bonito pueblo de Valensole en la Provenza. Mira: ¡campos de lavanda hasta donde alcanza la vista! Como un mar morado. Corre por los campos y recoge ramos de lavanda.',
+  france_valensole_help: 'Kai corre solo. Pulsa «Saltar» (o toca la pantalla) para saltar piedras, pacas de paja y troncos. ¡Cuidado con las abejas: debajo de ellas quédate en el suelo! Cada choque cuesta 3 ramos.',
+  france_valensole_quizQ: '¿De qué color son los campos de lavanda?', france_valensole_quizA: ['Morados', 'Amarillos', 'Rojos'],
+  france_valensole_fact: 'Los campos de lavanda cubren el paisaje como una alfombra morada. Con la lavanda se hacen aceites aromáticos, jabones y perfumes, y a las abejas les encanta su dulce néctar.',
+  lys_france_valensole_q: '¿Sabes para qué se usa la lavanda?',
+  lys_france_valensole_a: 'Con la lavanda se hacen aceites aromáticos, jabones y perfumes. ¡Y a las abejas les encanta su dulce néctar!',
+  france_riviera_intro: '¡Bienvenido a la Costa Azul, {name}! Hay mar azul, playas de arena y muchas cosas ricas: crepas, pasteles y mariscos frescos. ¡Juega memoria conmigo y encuentra los pares!',
+  france_riviera_help: 'Toca dos cartas. Si son iguales, se quedan abiertas. Menos intentos = más estrellas. Cada par te da una moneda (hasta 5).',
+  france_riviera_quizQ: '¿Qué ciudad está en la Costa Azul?', france_riviera_quizA: ['Niza', 'París', 'Valensole'],
+  france_riviera_fact: 'La Costa Azul también se llama Riviera Francesa. Es famosa por su mar azul, sus playas de arena, ciudades elegantes como Cannes y Niza, y comida rica como crepas, pasteles y mariscos frescos.',
+  lys_france_riviera_q: '¿Sabes dónde está la Costa Azul?',
+  lys_france_riviera_a: 'La Costa Azul está en la costa sur de Francia, junto al mar. Allí están las ciudades de Cannes y Niza (en francés: Nice, se dice «Nis»).',
+  france_cannes_intro: '¡Hoy hay un festival de cine en la ciudad de Cannes, {name}! Las estrellas caminan por la alfombra roja. Toma las mejores fotos con la cámara de Abu: ¡pulsa justo cuando una estrella esté en el centro del visor!',
+  france_cannes_help: 'Pulsa 📷 (o toca la imagen) cuando la estrella esté justo en el centro. Exacto = foto genial (2 puntos), cerca = buena foto (1 punto). Cada estrella pasa solo una vez. Tu mejor foto va al álbum.',
+  france_cannes_quizQ: '¿Qué hay en la ciudad de Cannes?', france_cannes_quizA: ['Un festival de cine', 'La Torre Eiffel', 'Los campos de lavanda de Valensole'],
+  france_cannes_fact: 'En la ciudad de Cannes la gente organiza un festival de cine. Allí las estrellas de cine caminan por la alfombra roja, ¡y Bali vio una película de dibujos animados muy divertida!',
+  lys_france_cannes_q: '¿Sabes qué es una alfombra roja?',
+  lys_france_cannes_a: 'En un festival de cine, las actrices y los actores caminan por una larga alfombra roja hasta el cine. Todos los fotógrafos les toman fotos.',
+});
+
+// ---- i18n_more2.js ----
+// ===== Texte: Schweiz, Italien, Ägypten, Indien (Deutsch, Englisch, Spanisch) =====
+// Lys-Antworten aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
+Object.assign(TEXT.de, {
+  help_run: '{name} läuft von allein. Mit „Springen“ (oder Tippen) hüpfst du über Hindernisse. Sammle so viel du kannst! Jeder Zusammenstoss kostet 3 Punkte.',
+  help_catch: 'Mit ◀ ▶ laufen und unter die fallenden Dinge stellen. Gute Sachen = +1, falsche Sachen = −2. Fang auch die Münzen! Du hast 40 Sekunden.',
+  help_chase: 'Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Lauf zu jedem Ziel hin – das gibt einen Punkt. Die Münzen in der Luft erreichst du mit einem Sprung. Du hast 40 Sekunden.',
+  help_memory: 'Tippe auf zwei Karten. Sind sie gleich, bleiben sie offen. Wenig Versuche = mehr Sterne. Für jedes Paar gibt es eine Münze (bis zu 5).',
+  help_photo: 'Drück auf 📷 (oder tippe aufs Bild), wenn das Tier genau in der Mitte ist. Ganz genau = Super Foto, knapp = Gutes Foto. Dein bestes Foto kommt ins Fotoalbum.',
+  it_cheese: 'Käse', it_chocolate: 'Schokolade', it_watch: 'Uhr', it_cow: 'Kuh', it_knife: 'Taschenmesser', it_train: 'Zug',
+  it_pizza: 'Pizza', it_pasta: 'Pasta', it_gelato: 'Gelato', it_espresso: 'Espresso', it_gondola: 'Gondel', it_colosseum: 'Kolosseum',
+  it_camel: 'Kamel', it_snake: 'Schlange', it_vase: 'Krug', it_cat: 'Katze', it_palm: 'Palme', it_crown: 'Krone',
+  it_chili: 'Chili', it_curry: 'Curry', it_mango: 'Mango', it_rice: 'Reis', it_garlic: 'Knoblauch', it_naan: 'Naan-Brot',
+
+  switzerlandGuide: 'Bruno, der Bernhardiner', switzerlandFacts: 'Hauptstadt: Bern · Einwohner: etwa 9 Millionen (2024)',
+  switzerlandSections: ['Bern – Souvenirladen', 'Uetliberg', 'Bernhardiner', 'Käsefondue', 'Matterhorn'],
+  switzerland_bern_intro: 'Grüezi, {name}! Ich bin Bruno, ein Bernhardiner. Willkommen in Bern, der Hauptstadt der Schweiz! In diesem Souvenirladen gibt es Käse, Schokolade, Uhren und Taschenmesser. Spiel Memory mit mir!',
+  switzerland_bern_quizQ: 'Wie heisst die Hauptstadt der Schweiz?', switzerland_bern_quizA: ['Bern', 'Zürich', 'Matterhorn'],
+  switzerland_bern_fact: 'Das Schweizer Taschenmesser ist ein kleines Werkzeug mit Klingen, Schraubenziehern, einer kleinen Säge und anderen Werkzeugen – alles in einem einzigen Messer!',
+  lys_switzerland_bern_q: 'Weisst du, welche vier Landessprachen die Schweiz hat?',
+  lys_switzerland_bern_a: 'Die Schweiz hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.',
+  switzerland_uetliberg_intro: '{name}, wir sind mit dem Zug nach Zürich gefahren. Jetzt wandern wir auf den Uetliberg – von oben sieht man die ganze Stadt! Sammle unterwegs Blumen.',
+  switzerland_uetliberg_quizQ: 'Womit fährt Bali nach Zürich?', switzerland_uetliberg_quizA: ['Mit dem Zug', 'Mit dem Schiff', 'Mit dem Kamel'],
+  switzerland_uetliberg_fact: 'Die Schweiz hat ungefähr 7000 Seen, und die Alpen machen fast 60 Prozent des Landes aus. Ausserdem hat die Schweiz den längsten Tunnel der Welt!',
+  lys_switzerland_uetliberg_q: 'Weisst du, was man vom Uetliberg aus sieht?',
+  lys_switzerland_uetliberg_a: 'Vom Uetliberg aus hat man eine wunderschöne Aussicht auf die Stadt Zürich und den Zürichsee.',
+  switzerland_stbernard_intro: 'Oh nein, {name}! Ein paar Wanderer frieren im Schnee. Wir Bernhardiner helfen Menschen in den Bergen. Lauf zu jedem frierenden Wanderer und wärm ihn auf!',
+  switzerland_stbernard_quizQ: 'Wofür ist der Bernhardiner bekannt?', switzerland_stbernard_quizA: ['Er rettet Reisende in den Alpen', 'Er hütet Schafe am Meer', 'Er zieht Schlitten in Norwegen'],
+  switzerland_stbernard_fact: 'Der Bernhardiner ist ein grosser, sehr freundlicher Hund. Früher hat er Reisenden geholfen, die sich in den Schweizer Alpen verirrt hatten.',
+  lys_switzerland_stbernard_q: 'Weisst du, was der Bernhardiner in seinem kleinen Holzfass trägt?',
+  lys_switzerland_stbernard_a: 'Mönche in den Schweizer Alpen haben Bernhardiner gezüchtet, um verirrte Reisende zu retten. Auf vielen Bildern trägt der Hund ein kleines Holzfass um den Hals. Was darin war, weiss man nicht genau – die Idee mit dem Fass kommt wahrscheinlich von einem alten Gemälde.',
+  switzerland_fondue_intro: 'Nach der langen Wanderung hast du bestimmt Hunger, {name}! In der Schweiz isst man gern Käsefondue. Fang Käse, Brot und Kartoffeln für den Fonduetopf – aber keine Schuhe und Socken!',
+  switzerland_fondue_quizQ: 'Was isst man beim Käsefondue?', switzerland_fondue_quizA: ['Geschmolzenen Käse mit Brot', 'Eis mit Schokolade', 'Fisch mit Reis'],
+  switzerland_fondue_fact: 'Käse ist in der Schweiz sehr beliebt. Berühmt ist die Schweiz auch für ihre leckere Schokolade und für Uhren.',
+  lys_switzerland_fondue_q: 'Weisst du, was ein Käsefondue ist?',
+  lys_switzerland_fondue_a: 'Beim Käsefondue wird Käse in einem Topf geschmolzen. Dann tunkt man Brotstückchen mit einer langen Gabel hinein. Mmmh – das schmeckt super!',
+  switzerland_matterhorn_intro: 'Schau, {name} – das Matterhorn! Auf der Wiese davor laufen Tiere vorbei. Mach mit Abus Kamera die schönsten Fotos!',
+  switzerland_matterhorn_quizQ: 'Welcher berühmte Berg steht in der Schweiz?', switzerland_matterhorn_quizA: ['Das Matterhorn', 'Der Ätna', 'Der Uluru'],
+  switzerland_matterhorn_fact: 'Die Schweiz ist ein kleines, wunderschönes Land in Europa – mit schneebedeckten Bergen wie dem Matterhorn. Übrigens: Das Rote Kreuz hat seinen Ursprung in der Schweiz.',
+  lys_switzerland_matterhorn_q: 'Weisst du, wie hoch das Matterhorn ist?',
+  lys_switzerland_matterhorn_a: 'Das Matterhorn ist 4478 Meter hoch.',
+
+  italyGuide: 'Gino, der Gondoliere', italyFacts: 'Hauptstadt: Rom · Einwohner: etwa 59 Millionen (2024)',
+  italySections: ['Venedig', 'Markusplatz', 'Pizza in Rom', 'Kolosseum', 'Ätna'],
+  italy_venice_intro: 'Ciao, {name}! Ich bin Gino, ein Gondoliere. Willkommen in Venedig! Hier gibt es statt Strassen Kanäle aus Wasser und ganz viele Brücken. Lauf über die Brücken und sammle Gelato – das italienische Eis!',
+  italy_venice_quizQ: 'Was gibt es in Venedig statt Strassen?', italy_venice_quizA: ['Kanäle aus Wasser', 'Autobahnen', 'Sanddünen'],
+  italy_venice_fact: 'Venedig ist wie ein riesiges Labyrinth aus Wasserstrassen. Brücken verbinden die kleinen Inseln. Auf den Gassen spielen Musiker und Künstler malen schöne Bilder.',
+  lys_italy_venice_q: 'Weisst du, was ein Gondoliere ist?',
+  lys_italy_venice_a: 'Ein Gondoliere ist ein Mann, der eine Gondel lenkt. Die Gondel ist ein altes Ruderboot aus Venedig, das durch die Kanäle fährt.',
+  italy_sanmarco_intro: 'Das ist der Markusplatz, {name}! Hier flattern überall Tauben herum. Lauf zu ihnen und lass sie hochfliegen!',
+  italy_sanmarco_quizQ: 'Welche Vögel flattern auf dem Markusplatz?', italy_sanmarco_quizA: ['Tauben', 'Pinguine', 'Papageien'],
+  italy_sanmarco_fact: 'Auf dem Markusplatz in Venedig flattern viele Tauben. Bali ist auf den Glockenturm gestiegen und hat die Stadt aus der Vogelperspektive gesehen.',
+  lys_italy_sanmarco_q: 'Weisst du, wo man in Venedig die ganze Stadt von oben sieht?',
+  lys_italy_sanmarco_a: 'Vom Glockenturm am Markusplatz! Von dort oben sieht man Venedig wie ein Vogel.',
+  italy_pizza_intro: 'Jetzt sind wir in Rom, der Hauptstadt von Italien, {name}. Wir backen eine Pizza! Fang Tomaten, Käse, Pilze und Oliven – aber keine Schuhe und Socken!',
+  italy_pizza_quizQ: 'In welcher Stadt isst Bali eine Pizza?', italy_pizza_quizA: ['In Rom', 'In Paris', 'In Kairo'],
+  italy_pizza_fact: 'Zum italienischen Essen gehören Pasta, Gelato und Espresso – alles mit frischen Zutaten.',
+  lys_italy_pizza_q: 'Weisst du, woraus eine Pizza gemacht wird?',
+  lys_italy_pizza_a: 'Eine Pizza hat einen Boden aus Teig, Tomatensauce, Käse und Beläge, zum Beispiel Pilze oder Oliven.',
+  italy_rome_intro: 'Vor uns steht das Kolosseum, {name}! Hier ist ein Memory mit Sachen aus Italien. Findest du alle Paare?',
+  italy_rome_quizQ: 'Wie heisst die Hauptstadt von Italien?', italy_rome_quizA: ['Rom', 'Venedig', 'Sizilien'],
+  italy_rome_fact: 'Leonardo da Vinci war ein genialer italienischer Künstler, Wissenschaftler und Erfinder. Sein berühmtes Bild, die Mona Lisa, ist bekannt für ihr geheimnisvolles Lächeln. Er hat auch Flugmaschinen erfunden!',
+  lys_italy_rome_q: 'Weisst du, was das Kolosseum ist?',
+  lys_italy_rome_a: 'Das Kolosseum ist ein riesiges, altes Stadion in Rom. Dort haben die alten Römer spannende Kämpfe von Gladiatoren angeschaut – wie eine uralte Sport-Arena.',
+  italy_etna_intro: 'Wir fliegen nach Sizilien, {name}, zur grössten Insel Italiens. Dort steht ein Vulkan: der Ätna! Mach Fotos von den Tieren, die vorbeilaufen.',
+  italy_etna_quizQ: 'Wo steht der Vulkan Ätna?', italy_etna_quizA: ['Auf Sizilien', 'In Venedig', 'In Rom'],
+  italy_etna_fact: 'Der Ätna bricht oft aus – mit glühender Lava und Aschewolken. Die Menschen finden ihn seit Hunderten von Jahren faszinierend.',
+  lys_italy_etna_q: 'Weisst du, wie hoch der Ätna ist?',
+  lys_italy_etna_a: 'Der Ätna ist 3329 Meter hoch. Er ist der höchste und aktivste Vulkan Europas und liegt an der Ostküste von Sizilien.',
+
+  egyptGuide: 'Amira, die Katze', egyptFacts: 'Hauptstadt: Kairo · Einwohner: etwa 107 Millionen (2024)',
+  egyptSections: ['Kamelritt', 'In der Pyramide', 'Sphinx', 'Nil', 'Tal der Könige'],
+  egypt_camel_intro: 'Marhaba, {name}! Ich bin Amira, eine ägyptische Katze. Du bist in Kairo gelandet, der Hauptstadt von Ägypten. Steig aufs Kamel – wir reiten zu den Pyramiden von Gizeh! Sammle unterwegs Edelsteine.',
+  egypt_camel_quizQ: 'Wie heisst die Hauptstadt von Ägypten?', egypt_camel_quizA: ['Kairo', 'Luxor', 'Gizeh'],
+  egypt_camel_fact: 'Bali ist auf einem Kamel zu den Pyramiden von Gizeh geritten. Die grosse Pyramide wurde als Grab für den Pharao Cheops gebaut.',
+  lys_egypt_camel_q: 'Weisst du, wie gross die Stadt Kairo ist?',
+  lys_egypt_camel_a: 'Kairo ist eine der grössten Städte in Afrika. Dort leben über 9,5 Millionen Menschen.',
+  egypt_pyramid_intro: 'Psst, {name} – wir sind in der grossen Pyramide! Hier gibt es Kammern und Gänge. Finde die Paare auf den alten Steintafeln!',
+  egypt_pyramid_quizQ: 'Wie heisst eine Kammer in der grossen Pyramide?', egypt_pyramid_quizA: ['Königskammer', 'Turnhalle', 'Küche'],
+  egypt_pyramid_fact: 'In der grossen Pyramide von Gizeh gibt es Kammern und Gänge. Eine heisst Königskammer, eine andere Königinnenkammer.',
+  lys_egypt_pyramid_q: 'Weisst du, was eine Mumie ist?',
+  lys_egypt_pyramid_a: 'Eine Mumie ist ein Körper von einem Menschen oder Tier, der gut erhalten und in Stoff eingewickelt ist. Man hat Mumien in alten ägyptischen Gräbern gefunden. Die Mumie von Pharao Cheops hat man aber nie gefunden.',
+  egypt_sphinx_intro: 'Das ist die Sphinx, {name}! Im Sand krabbeln kleine Käfer herum. Lauf zu ihnen hin und zähle sie!',
+  egypt_sphinx_quizQ: 'Welchen Körper hat die Sphinx?', egypt_sphinx_quizA: ['Den Körper eines Löwen', 'Den Körper eines Elefanten', 'Den Körper eines Kamels'],
+  egypt_sphinx_fact: 'Die Sphinx soll die Pyramiden bewachen. Sie steht für Stärke, Weisheit und Geheimnis.',
+  lys_egypt_sphinx_q: 'Weisst du, was die Sphinx ist?',
+  lys_egypt_sphinx_a: 'Die Sphinx ist eine riesige Statue in Gizeh. Sie hat den Körper eines Löwen und den Kopf eines Pharaos. Sie ist über 4500 Jahre alt!',
+  egypt_nile_intro: 'Wir fahren mit dem Boot auf dem Nil, {name}! Fang die Fische – aber nicht die Krokodile und Skorpione!',
+  egypt_nile_quizQ: 'Wofür brauchen die Menschen den Nil?', egypt_nile_quizA: ['Zum Trinken und für Boote', 'Zum Skifahren', 'Für gar nichts'],
+  egypt_nile_fact: 'Der Nil gibt Pflanzen und Tieren Wasser. Die Menschen trinken sein Wasser und fahren mit Booten darauf.',
+  lys_egypt_nile_q: 'Weisst du, welcher Fluss durch Ägypten fliesst?',
+  lys_egypt_nile_a: 'Der Nil! Er ist einer der längsten Flüsse der Welt und fliesst durch ganz Ägypten.',
+  egypt_kings_intro: 'Willkommen im Tal der Könige bei Luxor, {name}! Mach mit Abus Kamera Fotos von den Tieren der Wüste.',
+  egypt_kings_quizQ: 'Wer wurde im Tal der Könige begraben?', egypt_kings_quizA: ['Könige und Königinnen', 'Piraten', 'Ritter'],
+  egypt_kings_fact: 'Im Tal der Könige wurden vor langer Zeit Könige und Königinnen begraben. In den Gräbern gibt es schöne Malereien und Schätze. Anubis ist ein alter ägyptischer Gott.',
+  lys_egypt_kings_q: 'Weisst du, was das Zeichen ☥ bedeutet?',
+  lys_egypt_kings_a: 'Das ist das Anch. Man nennt es auch „Schlüssel des Lebens“ oder „Schlüssel des Nils“. Im alten Ägypten bedeutete es ewiges Leben.',
+
+  indiaGuide: 'Raja, der Elefant', indiaFacts: 'Hauptstadt: Neu-Delhi · Einwohner: über 1,4 Milliarden (2024)',
+  indiaSections: ['Holi-Fest', 'Chandni Chowk', 'Schlangenbeschwörer', 'Butter Chicken', 'Taj Mahal'],
+  india_holi_intro: 'Namaste, {name}! Ich bin Raja, ein Elefant. Du kommst genau richtig zum Holi-Fest – dem Fest der Farben! Fang die bunten Farben – aber keine scharfen Chilis!',
+  india_holi_quizQ: 'Was wirft man beim Holi-Fest?', india_holi_quizA: ['Buntes Farbpulver', 'Schneebälle', 'Steine'],
+  india_holi_fact: 'Beim Holi-Fest spielen, lachen und jagen sich die Menschen mit buntem Pulver und Wasser. Sie tanzen zu fröhlicher Musik und begrüssen den Frühling.',
+  lys_india_holi_q: 'Weisst du, was Holi ist?',
+  lys_india_holi_a: 'Holi ist das Fest der Farben in Indien. Die Menschen werfen buntes Farbpulver, tanzen und feiern den Frühlingsanfang.',
+  india_market_intro: 'Das ist der Markt Chandni Chowk in Delhi, {name}! Hier gibt es bunte Stoffe und Gewürze. Spiel Memory mit mir!',
+  india_market_quizQ: 'Wie heisst der berühmte Markt in Delhi?', india_market_quizA: ['Chandni Chowk', 'Markusplatz', 'Bryggen'],
+  india_market_fact: 'Indische Gewürze sind wie eine Schatzkiste voller Geschmack! Sie machen das Essen lecker und bunt – vom feurigen Rot der Chilis bis zum goldenen Gelb von Kurkuma.',
+  lys_india_market_q: 'Weisst du, was ein Sari ist?',
+  lys_india_market_a: 'Ein Sari ist ein traditionelles Kleid der Frauen in Indien. Es ist ein langes Stück Stoff, 4,5 bis 8 Meter lang, das schön um den Körper gewickelt wird. Man trägt es oft bei Festen und Hochzeiten.',
+  india_snake_intro: 'Hörst du die Musik, {name}? Ein Schlangenbeschwörer spielt auf seiner Flöte. Die Schlangen tanzen! Lauf zu jeder Schlange und spiel ihr ein Lied.',
+  india_snake_quizQ: 'Wie heisst die Flöte des Schlangenbeschwörers?', india_snake_quizA: ['Pungi', 'Didgeridoo', 'Alphorn'],
+  india_snake_fact: 'Neu-Delhi ist die Hauptstadt von Indien. Dort leben über 11 Millionen Menschen.',
+  lys_india_snake_q: 'Weisst du, was ein Schlangenbeschwörer ist?',
+  lys_india_snake_a: 'Ein Schlangenbeschwörer zeigt Kunststücke mit Schlangen. Er spielt Musik, um sie zu beruhigen. Seine besondere Flöte heisst Pungi.',
+  india_butter_intro: 'Jetzt kochen wir Butter Chicken, {name}! Fang Hühnchen, Tomaten, Butter, Zwiebeln und Reis – aber keine Schuhe und Socken!',
+  india_butter_quizQ: 'Womit isst man Butter Chicken oft?', india_butter_quizA: ['Mit Reis oder Naan-Brot', 'Mit Schokolade', 'Mit Eis'],
+  india_butter_fact: 'Butter Chicken ist ein leckeres indisches Gericht: Hühnchen in einer cremigen Tomatensauce mit Butter. Es ist mild und schmeckt mit Reis oder Naan-Brot.',
+  lys_india_butter_q: 'Weisst du, was Butter Chicken ist?',
+  lys_india_butter_a: 'Butter Chicken ist Hühnchen, das in einer cremigen Tomatensauce mit Butter gekocht wird. Es ist mild und man isst es oft mit Reis oder Naan-Brot.',
+  india_tajmahal_intro: 'Wow, {name} – der Taj Mahal! Im Garten davor laufen Tiere vorbei. Mach die schönsten Fotos für Abu!',
+  india_tajmahal_quizQ: 'Woraus ist der Taj Mahal gebaut?', india_tajmahal_quizA: ['Aus weissem Marmor', 'Aus Holz', 'Aus Eisen'],
+  india_tajmahal_fact: 'Der Taj Mahal ist berühmt für seine Schönheit und ist ein Zeichen der Liebe.',
+  lys_india_tajmahal_q: 'Weisst du, warum der Taj Mahal gebaut wurde?',
+  lys_india_tajmahal_a: 'Der Taj Mahal ist ein wunderschönes Gebäude aus weissem Marmor. Ein König hat es für seine geliebte Königin bauen lassen – darum ist es ein Zeichen der Liebe.',
+});
+Object.assign(TEXT.en, {
+  help_run: '{name} runs by himself. Press “Jump” (or tap) to hop over obstacles. Collect as much as you can! Every bump costs 3 points.',
+  help_catch: 'Walk with ◀ ▶ and stand under the falling things. Good things = +1, wrong things = −2. Catch the coins too! You have 40 seconds.',
+  help_chase: 'Walk with ◀ ▶ and hop with “Jump”. Run to every target – that gives a point. Jump to reach the coins in the air. You have 40 seconds.',
+  help_memory: 'Tap two cards. If they match, they stay open. Fewer tries = more stars. Every pair gives you a coin (up to 5).',
+  help_photo: 'Press 📷 (or tap the picture) when the animal is exactly in the middle. Spot on = super photo, close = good photo. Your best photo goes into the photo album.',
+  it_cheese: 'Cheese', it_chocolate: 'Chocolate', it_watch: 'Watch', it_cow: 'Cow', it_knife: 'Swiss knife', it_train: 'Train',
+  it_pizza: 'Pizza', it_pasta: 'Pasta', it_gelato: 'Gelato', it_espresso: 'Espresso', it_gondola: 'Gondola', it_colosseum: 'Colosseum',
+  it_camel: 'Camel', it_snake: 'Snake', it_vase: 'Jar', it_cat: 'Cat', it_palm: 'Palm tree', it_crown: 'Crown',
+  it_chili: 'Chili', it_curry: 'Curry', it_mango: 'Mango', it_rice: 'Rice', it_garlic: 'Garlic', it_naan: 'Naan bread',
+
+  switzerlandGuide: 'Bruno the St. Bernard', switzerlandFacts: 'Capital: Bern · Population: about 9 million (2024)',
+  switzerlandSections: ['Bern – souvenir shop', 'Uetliberg', 'St. Bernard', 'Cheese fondue', 'Matterhorn'],
+  switzerland_bern_intro: 'Grüezi, {name}! I am Bruno, a St. Bernard. Welcome to Bern, the capital of Switzerland! This souvenir shop has cheese, chocolate, watches and Swiss knives. Play memory with me!',
+  switzerland_bern_quizQ: 'What is the capital of Switzerland?', switzerland_bern_quizA: ['Bern', 'Zürich', 'Matterhorn'],
+  switzerland_bern_fact: 'The Swiss knife is a small multi-tool with blades, screwdrivers, a small saw and other tools – all inside one knife!',
+  lys_switzerland_bern_q: 'Do you know the four official languages of Switzerland?',
+  lys_switzerland_bern_a: 'Switzerland has four official languages: German, French, Italian and Romansh.',
+  switzerland_uetliberg_intro: '{name}, we took the train to Zürich. Now we hike up the Uetliberg – from the top you can see the whole city! Collect flowers on the way.',
+  switzerland_uetliberg_quizQ: 'How does Bali travel to Zürich?', switzerland_uetliberg_quizA: ['By train', 'By ship', 'By camel'],
+  switzerland_uetliberg_fact: 'Switzerland has about 7000 lakes, and the Alps make up almost 60 percent of the country. Switzerland also has the longest tunnel in the world!',
+  lys_switzerland_uetliberg_q: 'Do you know what you can see from the Uetliberg?',
+  lys_switzerland_uetliberg_a: 'From the Uetliberg you have a beautiful view of the city of Zürich and Lake Zürich.',
+  switzerland_stbernard_intro: 'Oh no, {name}! Some hikers are freezing in the snow. We St. Bernards help people in the mountains. Run to every freezing hiker and warm them up!',
+  switzerland_stbernard_quizQ: 'What is the St. Bernard known for?', switzerland_stbernard_quizA: ['Rescuing travellers in the Alps', 'Herding sheep by the sea', 'Pulling sleds in Norway'],
+  switzerland_stbernard_fact: 'The St. Bernard is a large, very friendly dog. In the past it helped travellers who got lost in the Swiss Alps.',
+  lys_switzerland_stbernard_q: 'Do you know what the St. Bernard is carrying in his small wooden barrel?',
+  lys_switzerland_stbernard_a: 'Monks in the Swiss Alps bred St. Bernards to rescue lost travellers. In many pictures the dog carries a small wooden barrel around its neck. Nobody knows exactly what was inside – the barrel idea probably comes from an old painting.',
+  switzerland_fondue_intro: 'After the long hike you must be hungry, {name}! In Switzerland people love cheese fondue. Catch cheese, bread and potatoes for the fondue pot – but no shoes or socks!',
+  switzerland_fondue_quizQ: 'What do you eat at a cheese fondue?', switzerland_fondue_quizA: ['Melted cheese with bread', 'Ice cream with chocolate', 'Fish with rice'],
+  switzerland_fondue_fact: 'Cheese is very popular in Switzerland. Switzerland is also famous for delicious chocolate and watches.',
+  lys_switzerland_fondue_q: 'Do you know what a cheese fondue is?',
+  lys_switzerland_fondue_a: 'For a cheese fondue, cheese is melted in a pot. Then you dip little pieces of bread into it with a long fork. Mmmh – it tastes great!',
+  switzerland_matterhorn_intro: 'Look, {name} – the Matterhorn! Animals are walking across the meadow in front of it. Take the best photos with Abu’s camera!',
+  switzerland_matterhorn_quizQ: 'Which famous mountain is in Switzerland?', switzerland_matterhorn_quizA: ['The Matterhorn', 'Mount Etna', 'Uluru'],
+  switzerland_matterhorn_fact: 'Switzerland is a very small, beautiful country in Europe with snowy mountains like the Matterhorn. By the way: the Red Cross has its origins in Switzerland.',
+  lys_switzerland_matterhorn_q: 'Do you know how high the Matterhorn is?',
+  lys_switzerland_matterhorn_a: 'The Matterhorn is 4,478 metres (14,692 feet) high.',
+
+  italyGuide: 'Gino the gondolier', italyFacts: 'Capital: Rome · Population: about 59 million (2024)',
+  italySections: ['Venice', "St. Mark's Square", 'Pizza in Rome', 'Colosseum', 'Mount Etna'],
+  italy_venice_intro: 'Ciao, {name}! I am Gino, a gondolier. Welcome to Venice! Instead of roads there are canals of water and lots of bridges. Run over the bridges and collect gelato – Italian ice cream!',
+  italy_venice_quizQ: 'What does Venice have instead of roads?', italy_venice_quizA: ['Canals of water', 'Motorways', 'Sand dunes'],
+  italy_venice_fact: 'Venice is like a giant maze of streets made of water, with bridges connecting tiny islands. Musicians play in the streets and artists paint beautiful pictures.',
+  lys_italy_venice_q: 'Do you know what a gondolier is?',
+  lys_italy_venice_a: 'A gondolier is a person who steers a gondola, a traditional Venetian rowing boat that glides through the canals.',
+  italy_sanmarco_intro: "This is St. Mark's Square, {name}! Pigeons are fluttering around everywhere. Run to them and make them fly up!",
+  italy_sanmarco_quizQ: "Which birds flutter around St. Mark's Square?", italy_sanmarco_quizA: ['Pigeons', 'Penguins', 'Parrots'],
+  italy_sanmarco_fact: "Lots of pigeons flutter around St. Mark's Square in Venice. Bali climbed to the top of the bell tower for a bird's-eye view of the city.",
+  lys_italy_sanmarco_q: 'Do you know where you can see all of Venice from above?',
+  lys_italy_sanmarco_a: "From the bell tower on St. Mark's Square! From up there you see Venice like a bird.",
+  italy_pizza_intro: 'Now we are in Rome, the capital of Italy, {name}. Let’s bake a pizza! Catch tomatoes, cheese, mushrooms and olives – but no shoes or socks!',
+  italy_pizza_quizQ: 'In which city does Bali eat a pizza?', italy_pizza_quizA: ['In Rome', 'In Paris', 'In Cairo'],
+  italy_pizza_fact: 'Italian food includes pasta, gelato and espresso – all made with fresh ingredients.',
+  lys_italy_pizza_q: 'Do you know what a pizza is made of?',
+  lys_italy_pizza_a: 'A pizza has a dough base, tomato sauce, cheese and toppings, for example mushrooms or olives.',
+  italy_rome_intro: 'In front of us is the Colosseum, {name}! Here is a memory game with things from Italy. Can you find all the pairs?',
+  italy_rome_quizQ: 'What is the capital of Italy?', italy_rome_quizA: ['Rome', 'Venice', 'Sicily'],
+  italy_rome_fact: 'Leonardo da Vinci was a brilliant Italian artist, scientist and inventor. His famous painting, the Mona Lisa, is known for her mysterious smile. He also designed flying machines!',
+  lys_italy_rome_q: 'Do you know what the Colosseum is?',
+  lys_italy_rome_a: 'The Colosseum is a huge, old stadium in Rome where ancient Romans watched exciting shows like gladiator fights – like a giant, ancient sports arena.',
+  italy_etna_intro: 'We fly to Sicily, {name}, the largest island of Italy. There is a volcano there: Mount Etna! Take photos of the animals walking by.',
+  italy_etna_quizQ: 'Where is Mount Etna?', italy_etna_quizA: ['On Sicily', 'In Venice', 'In Rome'],
+  italy_etna_fact: 'Mount Etna erupts often, with glowing lava flows and ash clouds. People have been fascinated by it for centuries.',
+  lys_italy_etna_q: 'Do you know how high Mount Etna is?',
+  lys_italy_etna_a: 'Mount Etna is 3,329 metres (around 10,900 feet) high. It is Europe’s tallest and most active volcano, on the east coast of Sicily.',
+
+  egyptGuide: 'Amira the cat', egyptFacts: 'Capital: Cairo · Population: about 107 million (2024)',
+  egyptSections: ['Camel ride', 'Inside the pyramid', 'Sphinx', 'River Nile', 'Valley of the Kings'],
+  egypt_camel_intro: 'Marhaba, {name}! I am Amira, an Egyptian cat. You have landed in Cairo, the capital of Egypt. Get on the camel – we are riding to the pyramids of Giza! Collect gems on the way.',
+  egypt_camel_quizQ: 'What is the capital of Egypt?', egypt_camel_quizA: ['Cairo', 'Luxor', 'Giza'],
+  egypt_camel_fact: 'Bali rode a camel to the pyramids of Giza. The Great Pyramid was built as a tomb for the Pharaoh Khufu.',
+  lys_egypt_camel_q: 'Do you know how big the city of Cairo is?',
+  lys_egypt_camel_a: 'Cairo is one of the largest cities in Africa, with over 9.5 million people.',
+  egypt_pyramid_intro: 'Psst, {name} – we are inside the Great Pyramid! There are chambers and passages. Find the pairs on the old stone tablets!',
+  egypt_pyramid_quizQ: 'What is one of the chambers in the Great Pyramid called?', egypt_pyramid_quizA: ['The King’s Chamber', 'The gym', 'The kitchen'],
+  egypt_pyramid_fact: 'Inside the Great Pyramid of Giza there are chambers and passages to explore. One is called the King’s Chamber and another one the Queen’s Chamber.',
+  lys_egypt_pyramid_q: 'Do you know what a mummy is?',
+  lys_egypt_pyramid_a: 'A mummy is a preserved human or animal body, often wrapped in cloth, found in ancient Egyptian tombs. But the mummy of Pharaoh Khufu has never been found.',
+  egypt_sphinx_intro: 'This is the Sphinx, {name}! Little beetles are crawling around in the sand. Run to them and count them!',
+  egypt_sphinx_quizQ: 'What body does the Sphinx have?', egypt_sphinx_quizA: ['The body of a lion', 'The body of an elephant', 'The body of a camel'],
+  egypt_sphinx_fact: 'The Sphinx is believed to guard the pyramids. It stands for strength, wisdom and mystery.',
+  lys_egypt_sphinx_q: 'Do you know what the Sphinx is?',
+  lys_egypt_sphinx_a: 'The Sphinx is a giant statue in Giza with the body of a lion and the head of a pharaoh. It is over 4,500 years old!',
+  egypt_nile_intro: 'We are taking a boat on the River Nile, {name}! Catch the fish – but not the crocodiles and scorpions!',
+  egypt_nile_quizQ: 'What do people use the Nile for?', egypt_nile_quizA: ['For drinking and for boats', 'For skiing', 'For nothing'],
+  egypt_nile_fact: 'The Nile gives water to plants and animals. People use it for drinking and for sailing boats.',
+  lys_egypt_nile_q: 'Do you know which river flows through Egypt?',
+  lys_egypt_nile_a: 'The Nile! It is one of the longest rivers in the world and flows through all of Egypt.',
+  egypt_kings_intro: 'Welcome to the Valley of the Kings near Luxor, {name}! Take photos of the desert animals with Abu’s camera.',
+  egypt_kings_quizQ: 'Who was buried in the Valley of the Kings?', egypt_kings_quizA: ['Kings and queens', 'Pirates', 'Knights'],
+  egypt_kings_fact: 'Long ago, kings and queens were buried in the Valley of the Kings. Inside the tombs there are beautiful paintings and treasures. Anubis is an ancient Egyptian god.',
+  lys_egypt_kings_q: 'Do you know what the symbol ☥ means?',
+  lys_egypt_kings_a: 'That is the ankh, also called the “key of life” or “key of the Nile”. In ancient Egypt it stood for eternal life.',
+
+  indiaGuide: 'Raja the elephant', indiaFacts: 'Capital: New Delhi · Population: over 1.4 billion (2024)',
+  indiaSections: ['Holi festival', 'Chandni Chowk', 'Snake charmer', 'Butter chicken', 'Taj Mahal'],
+  india_holi_intro: 'Namaste, {name}! I am Raja, an elephant. You are just in time for the Holi festival – the festival of colours! Catch the colours – but no hot chillies!',
+  india_holi_quizQ: 'What do people throw at the Holi festival?', india_holi_quizA: ['Coloured powder', 'Snowballs', 'Stones'],
+  india_holi_fact: 'At Holi people play, laugh and chase each other with coloured powders and water. They dance to lively music and welcome the spring.',
+  lys_india_holi_q: 'Do you know what Holi is?',
+  lys_india_holi_a: 'Holi is the festival of colours in India. People throw coloured powder, dance and celebrate the arrival of spring.',
+  india_market_intro: 'This is the Chandni Chowk market in Delhi, {name}! There are colourful fabrics and spices. Play memory with me!',
+  india_market_quizQ: 'What is the famous market in Delhi called?', india_market_quizA: ['Chandni Chowk', "St. Mark's Square", 'Bryggen'],
+  india_market_fact: 'Indian spices are like a treasure chest of flavours! They make food yummy and colourful, from the fiery red of chilli to the golden glow of turmeric.',
+  lys_india_market_q: 'Do you know what a sari is?',
+  lys_india_market_a: 'A sari is a traditional dress worn by women in India. It is a long piece of fabric, about 4.5 to 8 metres long, draped around the body. It is often worn at festivals and weddings.',
+  india_snake_intro: 'Can you hear the music, {name}? A snake charmer is playing his flute. The snakes are dancing! Run to every snake and play it a song.',
+  india_snake_quizQ: 'What is the snake charmer’s flute called?', india_snake_quizA: ['Pungi', 'Didgeridoo', 'Alphorn'],
+  india_snake_fact: 'New Delhi is the capital of India and has over 11 million people.',
+  lys_india_snake_q: 'Do you know what a snake charmer is?',
+  lys_india_snake_a: 'A snake charmer performs with snakes, playing music to calm them. His special flute is called a pungi.',
+  india_butter_intro: 'Now we are cooking butter chicken, {name}! Catch chicken, tomatoes, butter, onions and rice – but no shoes or socks!',
+  india_butter_quizQ: 'What is butter chicken often eaten with?', india_butter_quizA: ['Rice or naan bread', 'Chocolate', 'Ice cream'],
+  india_butter_fact: 'Butter chicken is a tasty Indian dish with chicken cooked in a creamy, buttery tomato sauce. It is mild and served with rice or naan bread.',
+  lys_india_butter_q: 'Do you know what butter chicken is?',
+  lys_india_butter_a: 'Butter chicken is chicken cooked in a creamy, buttery tomato sauce. It is mild and often served with rice or naan bread.',
+  india_tajmahal_intro: 'Wow, {name} – the Taj Mahal! Animals are walking through the garden in front of it. Take the best photos for Abu!',
+  india_tajmahal_quizQ: 'What is the Taj Mahal made of?', india_tajmahal_quizA: ['White marble', 'Wood', 'Iron'],
+  india_tajmahal_fact: 'The Taj Mahal is famous for its beauty and is a symbol of love.',
+  lys_india_tajmahal_q: 'Do you know why the Taj Mahal was built?',
+  lys_india_tajmahal_a: 'The Taj Mahal is a stunning white marble building. A king built it for his beloved queen – that is why it is a symbol of love.',
+});
+Object.assign(TEXT.es, {
+  help_run: '{name} corre solo. Pulsa «Saltar» (o toca la pantalla) para saltar los obstáculos. ¡Recoge todo lo que puedas! Cada choque cuesta 3 puntos.',
+  help_catch: 'Camina con ◀ ▶ y ponte debajo de lo que cae. Cosas buenas = +1, cosas equivocadas = −2. ¡Atrapa también las monedas! Tienes 40 segundos.',
+  help_chase: 'Camina con ◀ ▶ y salta con «Saltar». Corre hacia cada objetivo: eso te da un punto. Salta para alcanzar las monedas en el aire. Tienes 40 segundos.',
+  help_memory: 'Toca dos cartas. Si son iguales, se quedan abiertas. Menos intentos = más estrellas. Cada par te da una moneda (hasta 5).',
+  help_photo: 'Pulsa 📷 (o toca la imagen) cuando el animal esté justo en el centro. Exacto = foto genial, cerca = buena foto. Tu mejor foto va al álbum.',
+  it_cheese: 'Queso', it_chocolate: 'Chocolate', it_watch: 'Reloj', it_cow: 'Vaca', it_knife: 'Navaja suiza', it_train: 'Tren',
+  it_pizza: 'Pizza', it_pasta: 'Pasta', it_gelato: 'Gelato', it_espresso: 'Espresso', it_gondola: 'Góndola', it_colosseum: 'Coliseo',
+  it_camel: 'Camello', it_snake: 'Serpiente', it_vase: 'Jarrón', it_cat: 'Gato', it_palm: 'Palmera', it_crown: 'Corona',
+  it_chili: 'Chile', it_curry: 'Curry', it_mango: 'Mango', it_rice: 'Arroz', it_garlic: 'Ajo', it_naan: 'Pan naan',
+
+  switzerlandGuide: 'Bruno, el San Bernardo', switzerlandFacts: 'Capital: Berna · Habitantes: unos 9 millones (2024)',
+  switzerlandSections: ['Berna – tienda', 'Uetliberg', 'San Bernardo', 'Fondue de queso', 'Matterhorn'],
+  switzerland_bern_intro: '¡Grüezi, {name}! Soy Bruno, un San Bernardo. ¡Bienvenido a Berna, la capital de Suiza! En esta tienda de recuerdos hay queso, chocolate, relojes y navajas suizas. ¡Juega memoria conmigo!',
+  switzerland_bern_quizQ: '¿Cuál es la capital de Suiza?', switzerland_bern_quizA: ['Berna', 'Zúrich', 'Matterhorn'],
+  switzerland_bern_fact: 'La navaja suiza es una pequeña herramienta con cuchillas, destornilladores, una sierra pequeña y otras herramientas: ¡todo dentro de una sola navaja!',
+  lys_switzerland_bern_q: '¿Sabes cuáles son los cuatro idiomas oficiales de Suiza?',
+  lys_switzerland_bern_a: 'Suiza tiene cuatro idiomas oficiales: alemán, francés, italiano y romanche.',
+  switzerland_uetliberg_intro: '{name}, viajamos en tren a Zúrich. Ahora subimos a pie al Uetliberg: ¡desde arriba se ve toda la ciudad! Recoge flores por el camino.',
+  switzerland_uetliberg_quizQ: '¿En qué viaja Bali a Zúrich?', switzerland_uetliberg_quizA: ['En tren', 'En barco', 'En camello'],
+  switzerland_uetliberg_fact: 'Suiza tiene unos 7000 lagos, y los Alpes ocupan casi el 60 por ciento del país. ¡Además, Suiza tiene el túnel más largo del mundo!',
+  lys_switzerland_uetliberg_q: '¿Sabes qué se ve desde el Uetliberg?',
+  lys_switzerland_uetliberg_a: 'Desde el Uetliberg hay una vista preciosa de la ciudad de Zúrich y del lago de Zúrich.',
+  switzerland_stbernard_intro: '¡Oh no, {name}! Unos excursionistas se están congelando en la nieve. Los San Bernardo ayudamos a la gente en las montañas. ¡Corre hacia cada excursionista y dale calor!',
+  switzerland_stbernard_quizQ: '¿Por qué es famoso el San Bernardo?', switzerland_stbernard_quizA: ['Rescata viajeros en los Alpes', 'Cuida ovejas junto al mar', 'Tira trineos en Noruega'],
+  switzerland_stbernard_fact: 'El San Bernardo es un perro grande y muy amable. Antes ayudaba a los viajeros que se perdían en los Alpes suizos.',
+  lys_switzerland_stbernard_q: '¿Sabes qué lleva el San Bernardo en su pequeño barril de madera?',
+  lys_switzerland_stbernard_a: 'Los monjes de los Alpes suizos criaban perros San Bernardo para rescatar a viajeros perdidos. En muchas imágenes el perro lleva un barrilito de madera al cuello. Nadie sabe exactamente qué había dentro: la idea del barril probablemente viene de una pintura antigua.',
+  switzerland_fondue_intro: 'Después de la caminata seguro tienes hambre, {name}. En Suiza a la gente le encanta el fondue de queso. Atrapa queso, pan y papas para la olla, ¡pero no zapatos ni calcetines!',
+  switzerland_fondue_quizQ: '¿Qué se come en un fondue de queso?', switzerland_fondue_quizA: ['Queso derretido con pan', 'Helado con chocolate', 'Pescado con arroz'],
+  switzerland_fondue_fact: 'El queso es muy popular en Suiza. Suiza también es famosa por su delicioso chocolate y sus relojes.',
+  lys_switzerland_fondue_q: '¿Sabes qué es un fondue de queso?',
+  lys_switzerland_fondue_a: 'Para el fondue se derrite queso en una olla. Luego se mojan trocitos de pan con un tenedor largo. Mmmh, ¡sabe delicioso!',
+  switzerland_matterhorn_intro: '¡Mira, {name}, el Matterhorn! Por la pradera de enfrente pasan animales. ¡Toma las mejores fotos con la cámara de Abu!',
+  switzerland_matterhorn_quizQ: '¿Qué montaña famosa está en Suiza?', switzerland_matterhorn_quizA: ['El Matterhorn', 'El Etna', 'El Uluru'],
+  switzerland_matterhorn_fact: 'Suiza es un país muy pequeño y hermoso de Europa, con montañas nevadas como el Matterhorn. Por cierto: la Cruz Roja nació en Suiza.',
+  lys_switzerland_matterhorn_q: '¿Sabes qué tan alto es el Matterhorn?',
+  lys_switzerland_matterhorn_a: 'El Matterhorn mide 4478 metros.',
+
+  italyGuide: 'Gino, el gondolero', italyFacts: 'Capital: Roma · Habitantes: unos 59 millones (2024)',
+  italySections: ['Venecia', 'Plaza San Marcos', 'Pizza en Roma', 'Coliseo', 'Etna'],
+  italy_venice_intro: '¡Ciao, {name}! Soy Gino, un gondolero. ¡Bienvenido a Venecia! En lugar de calles hay canales de agua y muchísimos puentes. ¡Corre por los puentes y recoge gelato, el helado italiano!',
+  italy_venice_quizQ: '¿Qué hay en Venecia en lugar de calles?', italy_venice_quizA: ['Canales de agua', 'Autopistas', 'Dunas de arena'],
+  italy_venice_fact: 'Venecia es como un laberinto gigante de calles de agua, con puentes que unen pequeñas islas. En las calles tocan músicos y los artistas pintan cuadros bonitos.',
+  lys_italy_venice_q: '¿Sabes qué es un gondolero?',
+  lys_italy_venice_a: 'Un gondolero es la persona que conduce una góndola, un bote de remos tradicional de Venecia que navega por los canales.',
+  italy_sanmarco_intro: '¡Esta es la Plaza San Marcos, {name}! Hay palomas revoloteando por todas partes. ¡Corre hacia ellas y hazlas volar!',
+  italy_sanmarco_quizQ: '¿Qué aves revolotean en la Plaza San Marcos?', italy_sanmarco_quizA: ['Palomas', 'Pingüinos', 'Loros'],
+  italy_sanmarco_fact: 'En la Plaza San Marcos de Venecia revolotean muchas palomas. Bali subió al campanario para ver la ciudad a vista de pájaro.',
+  lys_italy_sanmarco_q: '¿Sabes desde dónde se ve toda Venecia desde arriba?',
+  lys_italy_sanmarco_a: '¡Desde el campanario de la Plaza San Marcos! Desde allí arriba se ve Venecia como un pájaro.',
+  italy_pizza_intro: 'Ahora estamos en Roma, la capital de Italia, {name}. ¡Vamos a hacer una pizza! Atrapa tomates, queso, champiñones y aceitunas, ¡pero no zapatos ni calcetines!',
+  italy_pizza_quizQ: '¿En qué ciudad come Bali una pizza?', italy_pizza_quizA: ['En Roma', 'En París', 'En El Cairo'],
+  italy_pizza_fact: 'La comida italiana incluye pasta, gelato y espresso, todo con ingredientes frescos.',
+  lys_italy_pizza_q: '¿Sabes de qué está hecha una pizza?',
+  lys_italy_pizza_a: 'Una pizza tiene una base de masa, salsa de tomate, queso e ingredientes encima, por ejemplo champiñones o aceitunas.',
+  italy_rome_intro: 'Delante de nosotros está el Coliseo, {name}. Aquí hay un juego de memoria con cosas de Italia. ¿Encuentras todos los pares?',
+  italy_rome_quizQ: '¿Cuál es la capital de Italia?', italy_rome_quizA: ['Roma', 'Venecia', 'Sicilia'],
+  italy_rome_fact: 'Leonardo da Vinci fue un genial artista, científico e inventor italiano. Su famosa pintura, la Mona Lisa, es conocida por su sonrisa misteriosa. ¡También diseñó máquinas voladoras!',
+  lys_italy_rome_q: '¿Sabes qué es el Coliseo?',
+  lys_italy_rome_a: 'El Coliseo es un estadio enorme y antiguo en Roma, donde los antiguos romanos veían espectáculos emocionantes como peleas de gladiadores. Es como una arena deportiva gigante y antiquísima.',
+  italy_etna_intro: 'Volamos a Sicilia, {name}, la isla más grande de Italia. Allí hay un volcán: ¡el Etna! Toma fotos de los animales que pasan.',
+  italy_etna_quizQ: '¿Dónde está el volcán Etna?', italy_etna_quizA: ['En Sicilia', 'En Venecia', 'En Roma'],
+  italy_etna_fact: 'El Etna entra en erupción a menudo, con ríos de lava y nubes de ceniza. A la gente le fascina desde hace siglos.',
+  lys_italy_etna_q: '¿Sabes qué tan alto es el Etna?',
+  lys_italy_etna_a: 'El Etna mide 3329 metros. Es el volcán más alto y más activo de Europa y está en la costa este de Sicilia.',
+
+  egyptGuide: 'Amira, la gata', egyptFacts: 'Capital: El Cairo · Habitantes: unos 107 millones (2024)',
+  egyptSections: ['Paseo en camello', 'En la pirámide', 'Esfinge', 'Río Nilo', 'Valle de los Reyes'],
+  egypt_camel_intro: '¡Marhaba, {name}! Soy Amira, una gata egipcia. Aterrizaste en El Cairo, la capital de Egipto. ¡Súbete al camello: vamos a las pirámides de Guiza! Recoge piedras preciosas por el camino.',
+  egypt_camel_quizQ: '¿Cuál es la capital de Egipto?', egypt_camel_quizA: ['El Cairo', 'Luxor', 'Guiza'],
+  egypt_camel_fact: 'Bali fue en camello a las pirámides de Guiza. La Gran Pirámide se construyó como tumba para el faraón Keops.',
+  lys_egypt_camel_q: '¿Sabes qué tan grande es la ciudad de El Cairo?',
+  lys_egypt_camel_a: 'El Cairo es una de las ciudades más grandes de África, con más de 9,5 millones de personas.',
+  egypt_pyramid_intro: 'Psst, {name}: ¡estamos dentro de la Gran Pirámide! Hay cámaras y pasadizos. ¡Encuentra los pares en las antiguas tablas de piedra!',
+  egypt_pyramid_quizQ: '¿Cómo se llama una de las cámaras de la Gran Pirámide?', egypt_pyramid_quizA: ['Cámara del Rey', 'Gimnasio', 'Cocina'],
+  egypt_pyramid_fact: 'Dentro de la Gran Pirámide de Guiza hay cámaras y pasadizos. Una se llama Cámara del Rey y otra Cámara de la Reina.',
+  lys_egypt_pyramid_q: '¿Sabes qué es una momia?',
+  lys_egypt_pyramid_a: 'Una momia es el cuerpo conservado de una persona o un animal, muchas veces envuelto en tela, que se encontró en antiguas tumbas egipcias. Pero la momia del faraón Keops nunca se ha encontrado.',
+  egypt_sphinx_intro: '¡Esta es la Esfinge, {name}! Por la arena caminan escarabajos pequeños. ¡Corre hacia ellos y cuéntalos!',
+  egypt_sphinx_quizQ: '¿Qué cuerpo tiene la Esfinge?', egypt_sphinx_quizA: ['El cuerpo de un león', 'El cuerpo de un elefante', 'El cuerpo de un camello'],
+  egypt_sphinx_fact: 'Se cree que la Esfinge cuida las pirámides. Representa la fuerza, la sabiduría y el misterio.',
+  lys_egypt_sphinx_q: '¿Sabes qué es la Esfinge?',
+  lys_egypt_sphinx_a: 'La Esfinge es una estatua gigante en Guiza con cuerpo de león y cabeza de faraón. ¡Tiene más de 4500 años!',
+  egypt_nile_intro: '¡Vamos en barco por el río Nilo, {name}! Atrapa los peces, ¡pero no los cocodrilos ni los escorpiones!',
+  egypt_nile_quizQ: '¿Para qué usa la gente el Nilo?', egypt_nile_quizA: ['Para beber y para los barcos', 'Para esquiar', 'Para nada'],
+  egypt_nile_fact: 'El Nilo da agua a las plantas y a los animales. La gente bebe su agua y navega en barcos por él.',
+  lys_egypt_nile_q: '¿Sabes qué río pasa por Egipto?',
+  lys_egypt_nile_a: '¡El Nilo! Es uno de los ríos más largos del mundo y atraviesa todo Egipto.',
+  egypt_kings_intro: '¡Bienvenido al Valle de los Reyes, cerca de Luxor, {name}! Toma fotos de los animales del desierto con la cámara de Abu.',
+  egypt_kings_quizQ: '¿Quién fue enterrado en el Valle de los Reyes?', egypt_kings_quizA: ['Reyes y reinas', 'Piratas', 'Caballeros'],
+  egypt_kings_fact: 'Hace mucho tiempo, en el Valle de los Reyes enterraron a reyes y reinas. Dentro de las tumbas hay pinturas preciosas y tesoros. Anubis es un antiguo dios egipcio.',
+  lys_egypt_kings_q: '¿Sabes qué significa el símbolo ☥?',
+  lys_egypt_kings_a: 'Es el anj, también llamado «llave de la vida» o «llave del Nilo». En el antiguo Egipto significaba la vida eterna.',
+
+  indiaGuide: 'Raja, el elefante', indiaFacts: 'Capital: Nueva Delhi · Habitantes: más de 1400 millones (2024)',
+  indiaSections: ['Fiesta de Holi', 'Chandni Chowk', 'Encantador de serpientes', 'Pollo a la mantequilla', 'Taj Mahal'],
+  india_holi_intro: '¡Namaste, {name}! Soy Raja, un elefante. Llegaste justo a tiempo para la fiesta de Holi, ¡la fiesta de los colores! Atrapa los colores, ¡pero no los chiles picantes!',
+  india_holi_quizQ: '¿Qué se lanza en la fiesta de Holi?', india_holi_quizA: ['Polvos de colores', 'Bolas de nieve', 'Piedras'],
+  india_holi_fact: 'En Holi la gente juega, ríe y se persigue con polvos de colores y agua. Bailan con música alegre y dan la bienvenida a la primavera.',
+  lys_india_holi_q: '¿Sabes qué es Holi?',
+  lys_india_holi_a: 'Holi es la fiesta de los colores en la India. La gente lanza polvos de colores, baila y celebra la llegada de la primavera.',
+  india_market_intro: '¡Este es el mercado Chandni Chowk en Delhi, {name}! Hay telas y especias de colores. ¡Juega memoria conmigo!',
+  india_market_quizQ: '¿Cómo se llama el famoso mercado de Delhi?', india_market_quizA: ['Chandni Chowk', 'Plaza San Marcos', 'Bryggen'],
+  india_market_fact: '¡Las especias de la India son como un cofre del tesoro lleno de sabores! Hacen la comida rica y colorida, desde el rojo ardiente del chile hasta el dorado de la cúrcuma.',
+  lys_india_market_q: '¿Sabes qué es un sari?',
+  lys_india_market_a: 'Un sari es un vestido tradicional de las mujeres en la India. Es una tela larga, de 4,5 a 8 metros, que se envuelve elegantemente alrededor del cuerpo. Se usa en fiestas y bodas.',
+  india_snake_intro: '¿Oyes la música, {name}? Un encantador de serpientes toca su flauta. ¡Las serpientes bailan! Corre hacia cada serpiente y tócale una canción.',
+  india_snake_quizQ: '¿Cómo se llama la flauta del encantador de serpientes?', india_snake_quizA: ['Pungi', 'Didgeridoo', 'Cuerno alpino'],
+  india_snake_fact: 'Nueva Delhi es la capital de la India y tiene más de 11 millones de habitantes.',
+  lys_india_snake_q: '¿Sabes qué es un encantador de serpientes?',
+  lys_india_snake_a: 'Un encantador de serpientes hace espectáculos con serpientes y toca música para calmarlas. Su flauta especial se llama pungi.',
+  india_butter_intro: '¡Ahora cocinamos pollo a la mantequilla, {name}! Atrapa pollo, tomates, mantequilla, cebollas y arroz, ¡pero no zapatos ni calcetines!',
+  india_butter_quizQ: '¿Con qué se come a menudo el pollo a la mantequilla?', india_butter_quizA: ['Con arroz o pan naan', 'Con chocolate', 'Con helado'],
+  india_butter_fact: 'El pollo a la mantequilla (butter chicken) es un plato indio muy rico: pollo cocinado en una salsa cremosa de tomate y mantequilla. Es suave y se sirve con arroz o pan naan.',
+  lys_india_butter_q: '¿Sabes qué es el pollo a la mantequilla?',
+  lys_india_butter_a: 'Es pollo cocinado en una salsa cremosa de tomate y mantequilla. Es suave y se come con arroz o pan naan.',
+  india_tajmahal_intro: '¡Guau, {name}, el Taj Mahal! Por el jardín de enfrente pasan animales. ¡Toma las mejores fotos para Abu!',
+  india_tajmahal_quizQ: '¿De qué está hecho el Taj Mahal?', india_tajmahal_quizA: ['De mármol blanco', 'De madera', 'De hierro'],
+  india_tajmahal_fact: 'El Taj Mahal es famoso por su belleza y es un símbolo del amor.',
+  lys_india_tajmahal_q: '¿Sabes por qué se construyó el Taj Mahal?',
+  lys_india_tajmahal_a: 'El Taj Mahal es un edificio precioso de mármol blanco. Un rey lo mandó construir para su amada reina; por eso es un símbolo del amor.',
+});
+
 // ---- core.js ----
 // ===== Grundlagen: Speichern, Sprache, Vorlesen, Töne, Bilder, Eingabe, Zeichenfläche =====
 const BOOK_URL = ''; // Amazon-Link zum Buch hier eintragen, dann erscheint der Knopf "Das Buch zum Spiel"
@@ -979,7 +1551,7 @@ function show(id) {
   if (id === 'scrChar') renderChars();
   if (id === 'scrMap') renderMap();
   if (id === 'scrNorway') renderNorway();
-  if (id === 'scrMap' || id === 'scrNorway') refreshWallet();
+  if (id === 'scrMap' || id === 'scrNorway' || id === 'scrCountry') refreshWallet();
 }
 const GO = { title: 'scrTitle', map: 'scrMap', char: 'scrChar', norway: 'scrNorway' };
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { SFX.click(); show(GO[b.dataset.go]); }));
@@ -1033,7 +1605,8 @@ function renderChars() {
   applyTexts(byId('scrChar'));
 }
 byId('charNext').addEventListener('click', () => {
-  SFX.click(); SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store(); show('scrMap');
+  SFX.click(); SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store();
+  if (!SAVE.storySeen) Story.open(() => show('scrMap')); else show('scrMap');
 });
 
 // ---------- Reisekarte ----------
@@ -1057,17 +1630,18 @@ function highlight(i, on) {
 }
 function chooseCountry(i) {
   if (shipFlying) return;
-  speak(t('countries')[i] + (i ? '. ' + t('locked') : ''));
-  if (i !== 0) { SFX.wrong(); highlight(i, true); setTimeout(() => highlight(i, false), 900); return; }
+  const open = countryOpen(COUNTRY_IDS[i]);
+  speak(t('countries')[i] + (open ? '' : '. ' + t('locked')));
+  if (!open) { SFX.wrong(); highlight(i, true); setTimeout(() => highlight(i, false), 900); return; }
   SFX.click(); highlight(i, true); shipFlying = true;
   const same = SAVE.mapPos === i; SAVE.mapPos = i; store();
   placeShip(i, true); tone(220, 1.2, 'sine', 0.05, 660);
-  setTimeout(() => { shipFlying = false; highlight(i, false); show('scrNorway'); }, same ? 350 : 1450);
+  setTimeout(() => { shipFlying = false; highlight(i, false); if (i === 0) show('scrNorway'); else Country.open(COUNTRY_IDS[i]); }, same ? 350 : 1450);
 }
 function renderMap() {
   const names = t('countries');
   const tiles = COUNTRY_IDS.map((id, i) => {
-    const open = i === 0; const st = open ? sectionStars('norway') : 0;
+    const open = countryOpen(id); const st = open ? sectionStars(id) : 0;
     return `<button class="tile ${open ? '' : 'lock'}" data-i="${i}"><img src="assets/countries/${id}.jpg" alt=""><span class="num">${i + 1}</span>
       ${st ? `<span class="st">★ ${st}</span>` : ''}<span class="lbl">${esc(names[i])}</span></button>`;
   });
@@ -2587,6 +3161,729 @@ const AuroraFlight = (function () {
   return { intro };
 })();
 
+// ---- scenes.js ----
+// ===== Hintergründe und Platzhalter-Figuren für die neuen Länder =====
+// Jeder Hintergrund hat einen Namen (z. B. "fr_paris"). Liegt ein Bild docs/assets/bg/<name>.jpg vor, wird das Bild benutzt
+// (abwechselnd normal/gespiegelt aneinandergehängt, damit keine Naht entsteht). Fehlt es, wird ein einfacher Platzhalter gezeichnet.
+// Figuren genauso: gibt es ein Sprite (tools/sprites.json, z. B. "pigeon"), wird es benutzt, sonst ein gezeichneter Platzhalter.
+const BG_IMG = {};
+let SCENE_TITLE = '';   // Name des Abschnitts (für den Platzhalter-Hinweis unten links)
+function bgImage(name) {
+  if (!(name in BG_IMG)) { const i = new Image(); i.onerror = () => { i.bad = true; }; i.src = 'assets/bg/' + name + '.jpg'; BG_IMG[name] = i; }
+  const i = BG_IMG[name]; return i.complete && !i.bad && i.naturalWidth ? i : null;
+}
+function drawBgImage(img, camX, par) {
+  const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc, off = camX * par;
+  let n = Math.floor(off / tw);
+  for (let x = n * tw - off; x < VW; x += tw, n++) {
+    if (n % 2) { ctx.save(); ctx.translate(Math.floor(x) + Math.ceil(tw), 0); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, Math.ceil(tw) + 1, VH); ctx.restore(); }
+    else ctx.drawImage(img, Math.floor(x), 0, Math.ceil(tw) + 1, VH);
+  }
+}
+// Hintergrund zeichnen: camX = Kamera (für seitliches Scrollen), par = wie schnell der Hintergrund mitläuft
+function drawScene(name, camX, now, par) {
+  const img = bgImage(name);
+  if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par); return; }
+  (SCENE[name] || SCENE._generic)(camX || 0, now, name);
+}
+function emoji(ch, x, y, size, rot, alpha) {   // Emoji als Platzhalter-Figur (unten in der Mitte = x/y)
+  ctx.save(); if (alpha !== undefined) ctx.globalAlpha = alpha;
+  ctx.translate(x, y - size / 2); if (rot) ctx.rotate(rot);
+  ctx.font = `${size}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, 0, size * 0.06);
+  ctx.restore();
+}
+function sky(top, bottom, h) { const g = ctx.createLinearGradient(0, 0, 0, h || VH); g.addColorStop(0, top); g.addColorStop(1, bottom); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, h || VH); }
+function clouds(camX, par, y, color) {
+  ctx.fillStyle = color || 'rgba(255,255,255,.85)';
+  for (let i = -1; i < VW / 330 + 2; i++) {
+    const wx = Math.floor((camX * par) / 330) + i, x = wx * 330 - camX * par + (Math.sin(wx * 7.3) * 80), yy = y + Math.sin(wx * 3.1) * 30;
+    ctx.beginPath(); ctx.ellipse(x, yy, 70, 24, 0, 0, 7); ctx.ellipse(x + 40, yy - 14, 46, 26, 0, 0, 7); ctx.ellipse(x - 38, yy - 6, 38, 20, 0, 0, 7); ctx.fill();
+  }
+}
+function hills(camX, par, base, amp, color, seed) {   // sanfte Hügel, endlos
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, VH);
+  for (let x = 0; x <= VW + 20; x += 20) { const w = (x + camX * par) / 260 + (seed || 0); ctx.lineTo(x, base - Math.sin(w) * amp - Math.sin(w * 2.3 + 1) * amp * 0.4); }
+  ctx.lineTo(VW, VH); ctx.closePath(); ctx.fill();
+}
+function label(text) {   // kleiner Hinweis unten links: hier fehlt noch das echte Bild
+  ctx.save(); ctx.font = '600 15px Fredoka, sans-serif'; ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.textAlign = 'left';
+  ctx.fillText('Platzhalter: ' + text, 14, VH - 12); ctx.restore();
+}
+function eiffel(x, base, h, color) {   // Eiffelturm aus Linien
+  const w = h * 0.36; ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(2, h / 90); ctx.lineJoin = 'round';
+  const lvl = [0, 0.3, 0.55, 0.9];
+  const half = f => w / 2 * Math.pow(1 - f, 1.9) + h * 0.012;
+  ctx.beginPath(); ctx.moveTo(x - w / 2, base); ctx.quadraticCurveTo(x - half(0.3) * 1.1, base - h * 0.25, x - half(0.55), base - h * 0.55); ctx.lineTo(x - half(0.9), base - h * 0.92); ctx.lineTo(x, base - h);
+  ctx.lineTo(x + half(0.9), base - h * 0.92); ctx.lineTo(x + half(0.55), base - h * 0.55); ctx.quadraticCurveTo(x + half(0.3) * 1.1, base - h * 0.25, x + w / 2, base); ctx.stroke();
+  for (const f of lvl.slice(1, 3)) { ctx.fillRect(x - half(f) - 6, base - h * f - 6, (half(f) + 6) * 2, 10); }
+  ctx.beginPath(); ctx.arc(x, base - h * 0.02, w * 0.22, Math.PI, 0); ctx.stroke();   // Bogen unten
+  for (let f = 0.04; f < 0.88; f += 0.05) { ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(x - half(f), base - h * f); ctx.lineTo(x + half(f + 0.05), base - h * (f + 0.05)); ctx.moveTo(x + half(f), base - h * f); ctx.lineTo(x - half(f + 0.05), base - h * (f + 0.05)); ctx.stroke(); }
+  ctx.restore();
+}
+const SCENE = {
+  // Paris: Platz vor dem Eiffelturm
+  fr_paris(camX, now) {
+    sky('#7ec8f5', '#d8efff', 560); clouds(camX, 0.1, 110);
+    ctx.fillStyle = '#b9c9d8'; for (let i = 0; i < 14; i++) { const x = i * 100 - 20, h = 120 + (i * 37 % 90); ctx.fillRect(x, 520 - h, 86, h); }
+    eiffel(VW * 0.5, 560, 470, '#6b4f3a');
+    ctx.fillStyle = '#5f9e4f'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(i * 160 + 40, 540, 70, 44, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#e4d2b0'; ctx.fillRect(0, 560, VW, VH - 560);
+    ctx.fillStyle = 'rgba(160,130,90,.25)'; for (let x = 0; x < VW; x += 90) ctx.fillRect(x, 560, 2, VH - 560);
+    label('Paris – Eiffelturm');
+  },
+  // Bäckerei innen
+  fr_bakery(camX, now) {
+    sky('#f6e2c4', '#f0d0a8');
+    ctx.fillStyle = '#e8c79c'; for (let y = 0; y < 440; y += 40) for (let x = (y / 40 % 2) * 30; x < VW; x += 60) ctx.fillRect(x, y, 56, 36);
+    ctx.fillStyle = '#9b5a34'; ctx.fillRect(0, 170, VW, 16); ctx.fillRect(0, 300, VW, 16);
+    for (let x = 40; x < VW; x += 120) { emoji(['🥖', '🥐', '🍞', '🥨'][(x / 120 | 0) % 4], x, 168, 46); emoji(['🥐', '🍞', '🥖', '🧁'][(x / 120 | 0) % 4], x + 50, 298, 44); }
+    ctx.fillStyle = '#7a3e22'; ctx.fillRect(0, 560, VW, VH - 560); ctx.fillStyle = '#a65a32'; ctx.fillRect(0, 560, VW, 14);
+    const ox = VW / 2; ctx.fillStyle = '#6e6e6e'; ctx.beginPath(); ctx.roundRect(ox - 160, 330, 320, 230, 30); ctx.fill();
+    ctx.fillStyle = '#2b1a12'; ctx.beginPath(); ctx.ellipse(ox, 470, 110, 70, 0, Math.PI, 0); ctx.fill();
+    const glow = 0.6 + 0.4 * Math.sin(now / 300); ctx.fillStyle = `rgba(255,${120 + 60 * glow | 0},40,${0.7})`; ctx.beginPath(); ctx.ellipse(ox, 470, 80, 40, 0, Math.PI, 0); ctx.fill();
+    label('Bäckerei in Paris');
+  },
+  // Valensole: Lavendelfelder (scrollt)
+  fr_lavender(camX, now) {
+    sky('#5aa9f0', '#cfe9ff', 420); clouds(camX, 0.08, 90);
+    hills(camX, 0.12, 330, 40, '#8fa7d6', 1); hills(camX, 0.22, 380, 30, '#7fb36a', 4);
+    ctx.fillStyle = '#e8d36a'; ctx.fillRect(0, 395, VW, 40);
+    for (let r = 0; r < 9; r++) {   // Lavendelreihen von hinten nach vorne
+      const y = 430 + r * r * 4.2 + r * 10, th = 8 + r * 4, par = 0.35 + r * 0.09;
+      ctx.fillStyle = r % 2 ? '#7b4fb8' : '#9466d1'; ctx.fillRect(0, y, VW, th + 10);
+      ctx.fillStyle = '#5d8f45'; ctx.fillRect(0, y + th + 6, VW, 4);
+      ctx.fillStyle = 'rgba(200,170,255,.5)'; const st = 26 + r * 8, o = (camX * par) % st;
+      for (let x = -o; x < VW; x += st) { ctx.beginPath(); ctx.ellipse(x, y + 4, st * 0.3, th * 0.45, 0, 0, 7); ctx.fill(); }
+    }
+    ctx.fillStyle = '#c8a77a'; ctx.fillRect(0, 640, VW, 80);
+    label('Lavendelfelder von Valensole');
+  },
+  // Côte d'Azur: Hafen mit Meer
+  fr_riviera(camX, now) {
+    sky('#3ea0f0', '#bfe6ff', 380); clouds(camX, 0.1, 80);
+    ctx.fillStyle = '#9bb7cf'; ctx.beginPath(); ctx.moveTo(0, 330); for (let x = 0; x <= VW; x += 40) ctx.lineTo(x, 300 - Math.sin(x / 140) * 40 - Math.sin(x / 61) * 12); ctx.lineTo(VW, 380); ctx.lineTo(0, 380); ctx.fill();
+    const cols = ['#f4c48a', '#f19b7a', '#f7e0a0', '#e9b4c0', '#f6d39a'];
+    for (let i = 0; i < 16; i++) { const x = i * 84, h = 90 + (i * 53 % 60); ctx.fillStyle = cols[i % 5]; ctx.fillRect(x, 380 - h, 80, h); ctx.fillStyle = '#c2573b'; ctx.fillRect(x - 3, 380 - h - 10, 86, 12); ctx.fillStyle = 'rgba(60,90,120,.55)'; for (let w = 0; w < 3; w++) ctx.fillRect(x + 10 + w * 24, 380 - h + 20, 12, 18); }
+    const g = ctx.createLinearGradient(0, 380, 0, VH); g.addColorStop(0, '#1f8fd6'); g.addColorStop(1, '#0d5c9e'); ctx.fillStyle = g; ctx.fillRect(0, 380, VW, VH - 380);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; for (let y = 410; y < VH; y += 38) { ctx.beginPath(); for (let x = 0; x <= VW; x += 30) ctx.lineTo(x, y + Math.sin(x / 50 + now / 600 + y) * 4); ctx.stroke(); }
+    emoji('⛵', VW * 0.18, 470 + Math.sin(now / 800) * 4, 90); emoji('🚤', VW * 0.8, 520 + Math.sin(now / 700) * 4, 80);
+    label("Côte d'Azur");
+  },
+  // Cannes: roter Teppich vor dem Festivalpalast
+  fr_cannes(camX, now) {
+    sky('#1c2a5a', '#5b4a8a', 420);
+    for (let i = 0; i < 40; i++) { const x = (i * 137) % VW, y = (i * 59) % 300; ctx.fillStyle = `rgba(255,255,255,${0.3 + 0.3 * Math.sin(now / 400 + i)})`; ctx.fillRect(x, y, 3, 3); }
+    ctx.fillStyle = '#f1ece2'; ctx.fillRect(VW * 0.15, 150, VW * 0.7, 300); ctx.fillStyle = '#d9d0bd'; for (let i = 0; i < 8; i++) ctx.fillRect(VW * 0.18 + i * VW * 0.085, 200, 20, 250);
+    ctx.fillStyle = '#123'; ctx.fillRect(VW * 0.3, 165, VW * 0.4, 30); ctx.fillStyle = '#ffd34d'; ctx.font = '700 24px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('★ FESTIVAL ★', VW / 2, 188);
+    ctx.fillStyle = '#c0182a'; ctx.beginPath(); ctx.moveTo(0, 560); ctx.lineTo(VW, 560); ctx.lineTo(VW, 650); ctx.lineTo(0, 650); ctx.fill();
+    ctx.fillStyle = '#e0283b'; ctx.fillRect(0, 560, VW, 8);
+    ctx.fillStyle = '#c9a23a'; for (let x = 20; x < VW; x += 110) { ctx.fillRect(x, 470, 8, 90); } ctx.strokeStyle = '#8b1a1a'; ctx.lineWidth = 6; ctx.beginPath(); for (let x = 24; x < VW; x += 110) { ctx.moveTo(x, 490); ctx.quadraticCurveTo(x + 55, 520, x + 110, 490); } ctx.stroke();
+    for (let i = 0; i < 14; i++) { const x = i * 96 + 30, y = 470 + (i % 2) * 8; ctx.fillStyle = ['#ffcc99', '#d9a066', '#8d5524', '#f1c27d'][i % 4]; ctx.beginPath(); ctx.arc(x, y - 30, 22, 0, 7); ctx.fill(); ctx.fillStyle = ['#345', '#634', '#264', '#446'][i % 4]; ctx.fillRect(x - 26, y - 10, 52, 60);
+      if (Math.sin(now / 170 + i * 1.7) > 0.96) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(x + 18, y - 40, 16, 0, 7); ctx.fill(); } }
+    ctx.fillStyle = '#2a2335'; ctx.fillRect(0, 650, VW, VH - 650);
+    label('Filmfestival Cannes');
+  },
+  // Allgemeiner Platzhalter (Farben je nach Land)
+  _generic(camX, now, name) {
+    const P = SCENE_PAL[name] || ['#7ec8f5', '#d8efff', '#8fbf6a', '#c9b37e', ''];
+    sky(P[0], P[1], 520); clouds(camX, 0.1, 110);
+    hills(camX, 0.15, 420, 50, P[2], 2); hills(camX, 0.3, 500, 30, shade(P[2], -20), 5);
+    ctx.fillStyle = P[3]; ctx.fillRect(0, 560, VW, VH - 560);
+    if (P[4]) { const s = 230; for (let i = -1; i < 3; i++) { const x = ((i * 700 - camX * 0.2) % 2100 + 2100) % 2100 - 300; emoji(P[4], x, 520, s); } }
+    label(SCENE_TITLE || name);
+  },
+};
+const SCENE_PAL = {
+  ch_bern: ['#9fd4ff', '#e6f5ff', '#6fae5a', '#c7b08a', '🏰'], ch_hike: ['#79c0f7', '#dff1ff', '#5f9e4f', '#8fbf6a', '🏔️'],
+  ch_snow: ['#a9cdf0', '#eef6ff', '#ffffff', '#f4f8ff', '🏔️'], ch_fondue: ['#6b3d24', '#a5673e', '#5a2f1a', '#7a4a2c', '🫕'],
+  ch_matterhorn: ['#5fb0f5', '#d9efff', '#7fb36a', '#8fc46e', '🏔️'],
+  it_venice: ['#7cc4f5', '#e5f4ff', '#e7b57d', '#d9c6a0', '🛶'], it_sanmarco: ['#8fcdf7', '#eef8ff', '#e5c79a', '#e8dcc2', '⛪'],
+  it_pizza: ['#f3d7a8', '#e9bd82', '#a0522d', '#8b4513', '🍕'], it_rome: ['#7fc4f2', '#e6f3ff', '#d8a868', '#cfae7f', '🏛️'],
+  it_etna: ['#79b8ee', '#ffd9b0', '#7a8a5a', '#9aa86c', '🌋'],
+  eg_desert: ['#f8c06a', '#ffe6b5', '#e2a856', '#f0cb84', '🐪'], eg_pyramid: ['#4a3420', '#7a5a34', '#6b4a28', '#5a3e22', '🏺'],
+  eg_sphinx: ['#f9c36d', '#ffe8bd', '#e5ae5c', '#efcb85', '🦁'], eg_nile: ['#7cc3f0', '#e6f5ff', '#7ab35a', '#2b82c4', '⛵'],
+  eg_kings: ['#f5b25a', '#ffe1ad', '#c98a45', '#e7bf7d', '⛰️'],
+  in_holi: ['#ffd1e8', '#fff4c2', '#f08ac0', '#f5c06a', '🎉'], in_market: ['#f6b26b', '#ffe0b0', '#d9534f', '#c9905a', '🏮'],
+  in_street: ['#f4c27a', '#ffe7c0', '#c9824a', '#d9a86c', '🧺'], in_kitchen: ['#f3c58e', '#ffe2b8', '#b5652f', '#8a4b22', '🍛'],
+  in_taj: ['#8fcff7', '#eaf7ff', '#5f9e4f', '#e9e2d0', '🕌'],
+};   // Farben + Wahrzeichen für den allgemeinen Platzhalter: [Himmel oben, Himmel unten, Hügel, Boden, Emoji]
+function shade(hex, d) { const n = parseInt(hex.slice(1), 16), c = v => Math.max(0, Math.min(255, v + d)); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => c(v).toString(16).padStart(2, '0')).join(''); }
+
+// ---------- Platzhalter-Figuren ----------
+// Taube (Paris): face = 1 schaut nach rechts, flap = Flügelschlag (0..1), peck = Kopf unten (0..1)
+function drawPigeon(x, y, s, face, flying, flap, peck) {
+  const a = IMG.pigeon; if (a) { const fr = a.frames[flying ? 1 + Math.floor(flap * 3) % (a.frames.length - 1) : 0]; drawSprite(fr, x, y, face < 0, 1, s * 70 / fr.h); return; }
+  ctx.save(); ctx.translate(x, y); ctx.scale(face * s, s);
+  ctx.fillStyle = 'rgba(0,0,0,.15)'; if (!flying) { ctx.beginPath(); ctx.ellipse(0, 0, 22, 5, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#c96'; ctx.fillRect(-4, -12, 3, 12); ctx.fillRect(4, -12, 3, 12);
+  ctx.fillStyle = '#8b93a6'; ctx.beginPath(); ctx.ellipse(0, -26, 24, 16, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#6f7891'; ctx.beginPath(); ctx.moveTo(-18, -30); ctx.lineTo(-38, -24); ctx.lineTo(-20, -18); ctx.fill();
+  const hy = -42 + peck * 22, hx = 18 + peck * 6;
+  ctx.fillStyle = '#5f8f8a'; ctx.beginPath(); ctx.ellipse(12 + peck * 4, -34 + peck * 10, 9, 10, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#7d869d'; ctx.beginPath(); ctx.arc(hx, hy, 10, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f0b04a'; ctx.beginPath(); ctx.moveTo(hx + 8, hy - 2); ctx.lineTo(hx + 17, hy + 1); ctx.lineTo(hx + 8, hy + 3); ctx.fill();
+  ctx.fillStyle = '#f60'; ctx.beginPath(); ctx.arc(hx + 3, hy - 3, 2.6, 0, 7); ctx.fill();
+  if (flying) { const w = Math.sin(flap * Math.PI * 2) * 26; ctx.fillStyle = '#a3abbe'; ctx.beginPath(); ctx.moveTo(-6, -30); ctx.lineTo(-22, -30 - 26 - w); ctx.lineTo(10, -32); ctx.fill(); }
+  else { ctx.fillStyle = '#a3abbe'; ctx.beginPath(); ctx.ellipse(-2, -26, 14, 8, 0.2, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+// Biene (Valensole)
+function drawBee(x, y, s, now) {
+  if (IMG.bee) { drawSprite(IMG.bee.frames[Math.floor(now / 60) % IMG.bee.frames.length], x, y + 30 * s, false, 1, s); return; }
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const w = Math.sin(now / 30) * 0.5 + 0.5; ctx.fillStyle = 'rgba(220,240,255,.8)';
+  ctx.beginPath(); ctx.ellipse(-4, -18 - w * 6, 10, 16, -0.4, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(8, -18 - w * 6, 10, 16, 0.4, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f5c518'; ctx.beginPath(); ctx.ellipse(0, 0, 24, 16, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#222'; ctx.fillRect(-10, -15, 6, 30); ctx.fillRect(4, -15, 6, 30);
+  ctx.beginPath(); ctx.arc(-24, 0, 9, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-27, -3, 3, 0, 7); ctx.fill();
+  ctx.restore();
+}
+// Sammelsache beim Laufen: "lavender" = gezeichneter Lavendelstrauss, sonst ein Emoji
+function drawPick(kind, x, y) {
+  if (IMG[kind]) { drawSprite(IMG[kind].frames[0], x, y + 24, false, 1, 50 / IMG[kind].frames[0].h); return; }
+  if (kind !== 'lavender') { emoji(kind || '⭐', x, y + 22, 44); return; }
+  ctx.save(); ctx.translate(x, y); ctx.scale(1.6, 1.6); ctx.translate(-x, -y - 8); ctx.strokeStyle = '#4f8a3a'; ctx.lineWidth = 3;
+  for (const a of [-0.25, 0, 0.25]) { ctx.beginPath(); ctx.moveTo(x, y + 22); ctx.lineTo(x + Math.sin(a) * 34, y - 18); ctx.stroke(); }
+  for (const a of [-0.25, 0, 0.25]) for (let i = 0; i < 6; i++) { const t = i / 6, px = x + Math.sin(a) * (34 * (0.45 + t * 0.6)), py = y + 22 - 34 * (0.45 + t * 0.6) - 2;
+    ctx.fillStyle = i % 2 ? '#8e5bd6' : '#a678ea'; ctx.beginPath(); ctx.ellipse(px, py, 4.5, 6, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#e9d2ff'; ctx.fillRect(x - 6, y + 10, 12, 6); ctx.restore();
+}
+
+// ---- mini.js ----
+// ===== Minispiele für alle neuen Länder (ein Baukasten, über COUNTRY_DEF in countries.js eingestellt) =====
+// Arten: chase (Tauben verscheuchen), catch (Dinge auffangen), run (Laufen + Springen), memory (Paare finden), photo (Foto im richtigen Moment)
+// Jeder Abschnitt: Einleitung -> 3-2-1 -> Spiel -> Ergebnis mit Sternen -> Quiz -> "Schon gewusst?" -> zurück zur Länderseite.
+// 5 Münzen pro Abschnitt (jede nur einmal), Lys mit einer Frage in jedem Abschnitt.
+// Texte: <land>_<abschnitt>_intro / _help / _quizQ / _quizA / _fact und lys_<land>_<abschnitt>_q / _a (in i18n_more.js).
+const Mini = (function () {
+  const GY = 640;                 // Boden (Füsse von Kai)
+  const COINS = 5;
+  let D = null, C = null, S = null, running = false, paused = false, last = 0, raf = 0;
+  const HOOK = { pause: () => { paused = true; releaseAll(); }, resume: () => { paused = false; last = performance.now(); } };
+  const key = k => `${C}_${D.id}_${k}`;
+  const coinId = i => `${C}.${D.id}.${i}`;
+  const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  // ---------- Kai (läuft, springt) ----------
+  function kaiNew(x) { return { x, y: GY, vx: 0, vy: 0, ground: true, face: 1, dist: 0, blink: 0 }; }
+  function kaiFrame(k) {
+    const J = IMG.kai_jump.frames;
+    if (!k.ground) return k.vy < -420 ? J[2] : k.vy < -120 ? J[3] : k.vy < 160 ? J[4] : J[5];
+    if (Math.abs(k.vx) < 30) return IMG.kai_stand.frames[0];
+    const W = IMG.kai_walk.frames; return W[Math.floor(k.dist / 30) % W.length];
+  }
+  function drawKai(k) {
+    ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 34 * (1 - Math.min((GY - k.y) / 500, 0.5)), 7, 0, 0, 7); ctx.fill();
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1;
+    drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
+  }
+  function kaiPhysics(k, dt) {
+    if (!k.ground) { k.vy += 2300 * dt; k.y += k.vy * dt; if (k.y >= GY) { k.y = GY; k.vy = 0; k.ground = true; } }
+    k.dist += Math.abs(k.vx) * dt; k.blink = Math.max(0, k.blink - dt);
+  }
+  function jump(k, v) { if (k.ground) { k.ground = false; k.vy = -(v || 980); SFX.jump(); } }
+  function kaiHit(k, px, py, r) { return px > k.x - 34 - r && px < k.x + 34 + r && py > k.y - 165 - r && py < k.y + r; }
+  function float(text, x, y, color) { S.floats.push({ text, x, y, t: 0, color: color || '#fff' }); }
+  function drawFloats() {
+    ctx.textAlign = 'center'; ctx.font = '700 38px Fredoka, sans-serif';
+    for (const f of S.floats) { ctx.globalAlpha = Math.max(0, 1 - f.t / 1.1); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+    ctx.globalAlpha = 1;
+  }
+  function updFloats(dt) { for (const f of S.floats) { f.t += dt; f.y -= 50 * dt; } S.floats = S.floats.filter(f => f.t < 1.1); }
+  function lysAt(x, y, h) { if (x > -60 && x < VW + 60) Lys.at(`${C}_${D.id}`, x * SC, y * SC, (h || 80) * SC, HOOK); else Lys.hide(); }
+  function timeHud(left) { byId('hudTime').textContent = `⏱ ${Math.max(0, Math.ceil(left))} s`; }
+
+  // =====================================================================
+  // CHASE: Kai läuft über einen Platz und scheucht Tauben auf (Paris)
+  // =====================================================================
+  const chase = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true,
+    setup() {
+      S.kai = kaiNew(VW * 0.25); S.time = D.time || 40; S.birds = [];
+      for (let i = 0; i < 6; i++) S.birds.push(newBird(i, true));
+      S.coins = []; for (let i = 0; i < COINS; i++) S.coins.push({ id: coinId(i), x: 140 + (VW - 280) * (i + 0.5) / COINS + (rnd(i) - 0.5) * 80, y: GY - 250 - rnd(i + 9) * 60 });
+    },
+    update(dt) {
+      const k = S.kai, dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
+      k.vx = dir * 470; if (dir) k.face = dir; k.x = Math.max(40, Math.min(VW - 40, k.x + k.vx * dt)); kaiPhysics(k, dt);
+      for (const b of S.birds) {
+        b.t += dt;
+        if (b.st === 'wait') { if (b.t > b.wait) { b.st = 'land'; b.t = 0; b.x = landX(); b.y = -60; b.face = rnd(b.n + b.t) < 0.5 ? 1 : -1; } continue; }
+        if (b.st === 'land') { b.y += 420 * dt; b.x += b.face * 60 * dt; if (b.y >= GY) { b.y = GY; b.st = 'walk'; b.t = 0; } }
+        else if (b.st === 'walk') {
+          b.x += b.face * 38 * dt; if (b.x < 60 || b.x > VW - 60) b.face *= -1;
+          b.peck = Math.max(0, Math.sin(b.t * 5 + b.n)) > 0.7 ? 1 : 0;
+          if (Math.abs(b.x - k.x) < 75 && k.y > GY - 120) {   // erschreckt!
+            b.st = 'fly'; b.t = 0; b.face = b.x < k.x ? -1 : 1; S.score++; tone(900 + rnd(S.score) * 400, 0.12, 'triangle', 0.08, 1800); float(D.touch || '+1', b.x, b.y - 70, '#ffe28a');
+          }
+        } else if (b.st === 'fly') { b.x += b.face * 330 * dt; b.y -= 380 * dt; if (b.y < -80 || b.x < -80 || b.x > VW + 80) { b.st = 'wait'; b.t = 0; b.wait = 0.4 + rnd(b.n * 7 + S.score) * 1.6; } }
+      }
+      for (const c of S.coins) if (!coinTaken(c.id) && kaiHit(k, c.x, c.y, 18) && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      S.time -= dt; if (S.time <= 0) finish();
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      for (const c of S.coins) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      lysAt(D.lys ? D.lys[0] * VW : VW * 0.62, GY - 2, 80);
+      for (const b of S.birds) if (b.st !== 'wait') {
+        if (D.target) emoji(D.target, b.x, b.y + 6 - (b.st === 'walk' ? Math.abs(Math.sin(b.t * 6)) * 6 : 0), D.targetSize || 70, b.st === 'fly' ? Math.sin(b.t * 20) * 0.3 : 0);
+        else drawPigeon(b.x, b.y, 1.15, b.face, b.st !== 'walk', b.t * 6, b.st === 'walk' ? b.peck : 0);
+      }
+      drawKai(S.kai); drawFloats();
+      timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🐦'} ${S.score}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
+    },
+  };
+  function landX() { let x; for (let i = 0; i < 6; i++) { x = 80 + Math.random() * (VW - 160); if (!S.kai || Math.abs(x - S.kai.x) > 260) break; } return x; }
+  function newBird(n, start) { return { n, st: start ? 'walk' : 'wait', t: rnd(n) * 2, x: start ? landX() : 0, y: GY, face: rnd(n + 3) < 0.5 ? 1 : -1, wait: 1, peck: 0 }; }
+
+  // =====================================================================
+  // CATCH: Dinge fallen herunter, Kai fängt die guten auf (Bäckerei)
+  // =====================================================================
+  const catcher = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true, noAct: true,
+    setup() {
+      S.kai = kaiNew(VW / 2); S.time = D.time || 40; S.items = []; S.spawn = 0.6; S.coinT = 0; S.coinN = 0;
+    },
+    update(dt) {
+      const k = S.kai, dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
+      k.vx = dir * 560; if (dir) k.face = dir; k.x = Math.max(50, Math.min(VW - 50, k.x + k.vx * dt)); kaiPhysics(k, dt);
+      const el = (D.time || 40) - S.time, rate = Math.max(0.42, 0.85 - el * 0.012);
+      S.spawn -= dt; if (S.spawn <= 0) {
+        S.spawn = rate; const bad = Math.random() < (D.badRate || 0.22), list = bad ? D.bad : D.good, it = list[Math.floor(Math.random() * list.length)];
+        S.items.push({ x: 70 + Math.random() * (VW - 140), y: -60, vy: 220 + el * 5 + Math.random() * 80, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 4, it, bad });
+      }
+      const nextCoin = (S.coinN + 0.6) * (D.time || 40) / (COINS + 0.5);
+      if (S.coinN < COINS && el > nextCoin) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.items.push({ x: 90 + Math.random() * (VW - 180), y: -60, vy: 260, rot: 0, vr: 0, coin: id }); }
+      for (const o of S.items) {
+        o.y += o.vy * dt; o.rot += o.vr * dt;
+        if (!o.done && o.y > k.y - 175 && o.y < k.y - 60 && Math.abs(o.x - k.x) < 70) {
+          o.done = true;
+          if (o.coin) { if (takeCoin(o.coin, 1)) float('+1', o.x, o.y - 30, '#ffd34d'); }
+          else if (o.bad) { S.score = Math.max(0, S.score - 2); k.blink = 0.8; SFX.wrong(); float('−2', o.x, o.y - 30, '#ff8a8a'); }
+          else { S.score += o.it.p || 1; tone(1200 + Math.random() * 300, 0.08, 'triangle', 0.08); float('+' + (o.it.p || 1), o.x, o.y - 30, '#bff59a'); }
+        }
+      }
+      S.items = S.items.filter(o => !o.done && o.y < VH + 60);
+      S.time -= dt; if (S.time <= 0) finish();
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      lysAt(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80);
+      drawKai(S.kai);
+      const k = S.kai; ctx.fillStyle = '#b07a3c'; ctx.beginPath(); ctx.ellipse(k.x, k.y - 178, 46, 12, 0, 0, Math.PI); ctx.fill();   // Korb über dem Kopf
+      ctx.strokeStyle = '#8a5a26'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(k.x, k.y - 178, 46, 10, 0, 0, 7); ctx.stroke();
+      for (const o of S.items) {
+        if (o.coin) { drawCoin(o.x, o.y, now, 48, 'coin', o.x); continue; }
+        ctx.save(); if (o.bad && !D.badRaw) ctx.filter = 'brightness(.35) sepia(1)';
+        emoji(o.it.e, o.x, o.y + 32, o.it.s || 62, o.rot); ctx.restore();
+      }
+      drawFloats();
+      timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🧺'} ${S.score}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
+    },
+  };
+
+  // =====================================================================
+  // RUN: Kai läuft von allein, springt über Hindernisse und sammelt Dinge (Lavendelfeld)
+  // =====================================================================
+  const runner = {
+    btn: [{ ic: '⤒', lb: 'btnJump' }, { ic: '⤒', lb: 'btnJump' }], move: false, canvas: true,
+    setup() {
+      const L = D.length || 13000; S.len = L; S.kai = kaiNew(200); S.kai.vx = D.speed || 430; S.obst = []; S.pick = []; S.bees = [];
+      let x = 1100, i = 0;
+      while (x < L - 500) {
+        const r = rnd(i * 3.7);
+        if (r < 0.55) S.obst.push({ x, w: 70, h: 64, kind: i % 3 });
+        else if (r < 0.8 && D.flyer) S.bees.push({ x, y: GY - 215 - rnd(i) * 30, ph: rnd(i) * 6 });
+        for (let j = 0; j < 4; j++) {   // Bogen aus Sammelsachen über dem Hindernis bzw. am Boden
+          const px = x - 150 + j * 100, arc = r < 0.55 ? Math.sin((j + 0.5) / 4 * Math.PI) * 170 : 0;
+          S.pick.push({ x: px, y: GY - 50 - arc });
+        }
+        x += 520 + rnd(i * 1.9) * 380; i++;
+      }
+      S.coins = []; for (let j = 0; j < COINS; j++) { const cx = 1400 + (L - 2200) * (j + 0.5) / COINS; S.coins.push({ id: coinId(j), x: cx, y: GY - 300 }); }
+      S.total = S.pick.length;
+    },
+    update(dt) {
+      const k = S.kai;
+      if (S.done) { k.x += k.vx * dt; k.dist += k.vx * dt; S.doneT += dt; if (S.doneT > 1.2) finish(); return; }
+      if (INPUT.act || INPUT.duck) jump(k, 1020);
+      k.x += k.vx * dt; kaiPhysics(k, dt);
+      for (const o of S.obst) if (!o.hit && Math.abs(o.x - k.x) < o.w / 2 + 20 && k.y > GY - o.h + 6) { o.hit = true; hurt(); }
+      for (const b of S.bees) { const by = b.y + Math.sin(S.t * 3 + b.ph) * 20; if (!b.hit && kaiHit(k, b.x, by, 14)) { b.hit = true; hurt(); } }
+      for (const p of S.pick) if (!p.got && kaiHit(k, p.x, p.y, 16)) { p.got = true; S.score++; tone(1400 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const c of S.coins) if (!coinTaken(c.id) && kaiHit(k, c.x, c.y, 18) && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      S.t += dt;
+      if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
+    },
+    draw(now) {
+      const cam = S.kai.x - VW * 0.25; drawScene(D.scene, cam, now, 0.5);
+      ctx.save(); ctx.translate(-cam, 0);
+      const L = cam - 150, R = cam + VW + 150;
+      for (const o of S.obst) if (o.x > L && o.x < R) drawObstacle(o);
+      for (const p of S.pick) if (!p.got && p.x > L && p.x < R) drawPick(D.pick, p.x, p.y + Math.sin(now / 250 + p.x) * 4);
+      for (const b of S.bees) if (!b.hit && b.x > L && b.x < R) drawBee(b.x, b.y + Math.sin(S.t * 3 + b.ph) * 20, 1.2, now);
+      for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      // Ziel
+      if (S.len > L && S.len < R) { ctx.fillStyle = '#fff'; ctx.fillRect(S.len, GY - 200, 10, 200); emoji('🏁', S.len + 40, GY - 150, 70); }
+      drawKai(S.kai); drawFloats();
+      ctx.restore();
+      lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
+      byId('hudTime').textContent = `${D.icon || '💜'} ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
+    },
+  };
+  function hurt() { const k = S.kai; if (k.blink > 0) return; S.hits++; k.blink = 1.1; SFX.hit(); const l = Math.min(3, S.score); S.score -= l; float(l ? '−' + l : t('ouch'), k.x, k.y - 200, '#ff8a8a'); }
+  function drawObstacle(o) {
+    const art = D.obstacles && IMG[D.obstacles[o.kind % D.obstacles.length]];
+    if (art) { drawSprite(art.frames[0], o.x, GY + 4, false, 1, o.h * 1.25 / art.frames[0].h); return; }
+    const e = (D.obstEmoji || ['🪨', '🌾', '🪵'])[o.kind % (D.obstEmoji || [1, 2, 3]).length];
+    if (o.kind === 1 && !D.obstEmoji) {   // Heuballen gezeichnet
+      ctx.fillStyle = '#e2c25a'; ctx.beginPath(); ctx.roundRect(o.x - o.w / 2, GY - o.h, o.w, o.h, 12); ctx.fill();
+      ctx.strokeStyle = '#b8932f'; ctx.lineWidth = 3; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(o.x - o.w / 2 + 6, GY - o.h + i * o.h / 4); ctx.lineTo(o.x + o.w / 2 - 6, GY - o.h + i * o.h / 4); ctx.stroke(); }
+      return;
+    }
+    emoji(e, o.x, GY + 6, o.h * 1.25);
+  }
+
+  // =====================================================================
+  // PHOTO: Stars laufen über den roten Teppich, Foto machen, wenn einer genau im Sucher ist (Cannes)
+  // =====================================================================
+  const photo = {
+    btn: [{ ic: '📷', lb: 'btnPhoto' }, { ic: '📷', lb: 'btnPhoto' }], move: false, canvas: true, both: true,
+    setup() {
+      S.stars = (D.stars || ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼']).map((e, i) => ({ e, x: -120, i, st: 'wait' }));
+      S.cur = 0; S.gap = 1.2; S.flash = 0; S.best = null; S.shots = []; S.total = S.stars.length * 2;
+      S.coinsShown = []; for (let i = 0; i < COINS; i++) S.coinsShown.push({ id: coinId(i), x: 120 + i * (VW - 240) / (COINS - 1), y: 120 + rnd(i) * 60 });
+    },
+    update(dt) {
+      S.flash = Math.max(0, S.flash - dt * 2.5);
+      S.gap -= dt;
+      const s = S.stars[S.cur];
+      if (!s) { if (S.gap < -1.2) finish(); return; }
+      if (s.st === 'wait' && S.gap <= 0) { s.st = 'walk'; s.x = -110; s.v = 210 + S.cur * 22; s.t = 0; }
+      if (s.st === 'walk') { s.t += dt; const mid = Math.abs(s.x - VW / 2) < 150; s.x += s.v * (mid ? 0.7 : 1) * dt; if (s.x > VW + 120) { s.st = 'gone'; S.cur++; S.gap = 0.5; } }
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      for (const c of S.coinsShown) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 44, 'coin', c.x);
+      const s = S.stars[S.cur];
+      if (s && s.st === 'walk') {
+        const bob = Math.abs(Math.sin(s.t * 6)) * 10, wave = Math.sin(s.t * 4) * 0.15;
+        ctx.save(); const g = ctx.createRadialGradient(s.x, 600, 10, s.x, 600, 160); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - 170, 420, 340, 240); ctx.restore();
+        emoji(s.e, s.x, 615 - bob, D.starSize || 150, wave); if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
+      }
+      if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher und Blitz darüber kommen
+      lysAt(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
+      // Sucher
+      const x1 = VW / 2 - 150, x2 = VW / 2 + 150, y1 = 380, y2 = 660, l = 44;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [[x1, y1, 1, 1], [x2, y1, -1, 1], [x1, y2, 1, -1], [x2, y2, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + sy * l); ctx.lineTo(x, y); ctx.lineTo(x + sx * l, y); ctx.stroke(); });
+      ctx.beginPath(); ctx.arc(VW / 2, (y1 + y2) / 2, 14, 0, 7); ctx.stroke(); ctx.restore();
+      if (S.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${S.flash})`; ctx.fillRect(0, 0, VW, VH); }
+      drawFloats();
+      byId('hudTime').textContent = `📷 ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `★ ${Math.min(S.cur + 1, S.stars.length)} / ${S.stars.length}`;
+      byId('hudProg').style.width = (S.cur / S.stars.length * 100) + '%';
+    },
+    shoot() {
+      if (S.flash > 0.5) return;
+      S.flash = 1; tone(1400, 0.05, 'square', 0.08); setTimeout(() => tone(700, 0.08, 'square', 0.07), 60);
+      const s = S.stars[S.cur]; if (!s || s.st !== 'walk' || s.shot) { float(t('photoMiss'), VW / 2, 330, '#ffb3b3'); return; }
+      const dx = Math.abs(s.x - VW / 2);
+      if (dx < 45) { s.shot = 2; S.score += 2; float(t('photoPerfect'), VW / 2, 330, '#ffe28a'); SFX.star(); S.grabDx = dx; const c = S.coinsShown.find(c => !coinTaken(c.id)); if (c && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d'); }
+      else if (dx < 110) { s.shot = 1; S.score += 1; float(t('photoOk'), VW / 2, 330, '#bff59a'); tone(880, 0.12, 'triangle', 0.1); S.grabDx = dx; }
+      else float(t('photoMiss'), VW / 2, 330, '#ffb3b3');
+    },
+  };
+  function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken (das beste kommt ins Album)
+    if (S.best && S.best.dx <= dx) return;
+    try {
+      const k = DPR * SC, w = 300 * k, h = 280 * k, x = (VW / 2 - 150) * k, y = 380 * k;
+      const o = document.createElement('canvas'); o.width = 400; o.height = 250; const c2 = o.getContext('2d');
+      const sh = w * 250 / 400; c2.drawImage(cv, x, y + (h - sh) / 2, w, sh, 0, 0, 400, 250);
+      S.best = { dx, data: o.toDataURL('image/jpeg', 0.72) };
+    } catch (e) {}
+  }
+
+  // =====================================================================
+  // MEMORY: Karten umdrehen und Paare finden (Côte d'Azur)
+  // =====================================================================
+  const memory = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
+    setup() {
+      const pairs = D.cards.slice(0, 6); S.cards = pairs.concat(pairs).map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+      S.open = []; S.found = 0; S.tries = 0; S.lock = false; S.total = pairs.length;
+      const box = byId('memGrid'); box.innerHTML = S.cards.map((x, i) => `<button class="mcard" data-i="${i}"><span class="back">?</span><span class="front"><b>${x.c.e}</b><i>${esc(t(x.c.n))}</i></span></button>`).join('');
+      box.querySelectorAll('.mcard').forEach(b => b.addEventListener('click', () => flip(+b.dataset.i, b)));
+      box.classList.add('on'); layoutMem();
+    },
+    update() {},
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      ctx.fillStyle = 'rgba(10,20,40,.25)'; ctx.fillRect(0, 0, VW, VH);
+      lysAt(VW - 52, VH - 14, 86);
+      byId('hudTime').textContent = `🃏 ${S.found} / ${S.total}`;
+      byId('hudStars').textContent = `🔁 ${S.tries}`;
+      byId('hudProg').style.width = (S.found / S.total * 100) + '%';
+    },
+  };
+  function flip(i, b) {
+    if (paused || S.lock || S.count > 0 || b.classList.contains('up')) return;
+    b.classList.add('up'); SFX.click(); S.open.push({ i, b });
+    if (S.open.length < 2) return;
+    S.tries++; const [a, c] = S.open; S.open = [];
+    if (S.cards[a.i].c.e === S.cards[c.i].c.e) {
+      S.found++; a.b.classList.add('ok'); c.b.classList.add('ok'); SFX.right(); speak(t(S.cards[a.i].c.n), true);
+      const id = coinId(S.found - 1); if (S.found <= COINS && takeCoin(id, 1)) refreshWallet();
+      if (S.found === S.total) setTimeout(finish, 900);
+    } else { S.lock = true; setTimeout(() => { a.b.classList.remove('up'); c.b.classList.remove('up'); S.lock = false; }, 900); }
+  }
+  function layoutMem() {
+    const box = byId('memGrid'); if (!box.classList.contains('on')) return;
+    const top = 64, side = 12, right = 120, bottom = 10, W = innerWidth - side - right, H = innerHeight - top - bottom, cols = 4, rows = 3, gap = 8;
+    const cw = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) * 0.8);
+    box.style.cssText = `left:${side + (W - (cw * cols + gap * (cols - 1))) / 2}px;top:${top}px;width:${cw * cols + gap * (cols - 1)}px;--cw:${cw}px;--ch:${cw / 0.8}px`;
+  }
+  addEventListener('resize', layoutMem);
+
+  // =====================================================================
+  // Ablauf (für alle Arten gleich)
+  // =====================================================================
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory };
+  let K = null;
+  function loop(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    pollPad();
+    if (!paused) {
+      if (S.count > 0) {
+        const b = Math.ceil(S.count); S.count -= dt; const a = Math.ceil(S.count);
+        if (a !== b) { if (a > 0) { bigMsg(String(a), 700); SFX.count(); } else { bigMsg(t('go'), 800); SFX.go(); } }
+      } else if (!S.over) { K.update(dt); updFloats(dt); }
+    }
+    ctx.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
+    K.draw(now); hudCoins(coinsFound(`${C}.${D.id}.`, COINS), COINS);
+    raf = requestAnimationFrame(loop);
+  }
+  function hudOn(on) {
+    byId('hud').classList.toggle('on', on); byId('pauseBtn').classList.toggle('on', on);
+    byId('movePad').classList.toggle('on', on && !!K.move);
+    byId('actBtn').classList.toggle('on', on && !K.noAct && !K.dom);
+    byId('duckBtn').classList.toggle('on', on && !!K.both && false);
+    if (!on) { hudCoins(); Lys.hide(); byId('memGrid').classList.remove('on'); byId('memGrid').innerHTML = ''; }
+    cv.style.display = on ? 'block' : 'none'; applyTexts();
+  }
+  function bindInput() {
+    setButtons(K.btn[0], K.btn[1]);
+    const act = () => { if (paused || !S || S.count > 0 || S.over) return; if (K.shoot) K.shoot(); else if (K === chase) jump(S.kai, 980); };
+    INPUT.on = { move: !!K.move, noCanvas: !K.canvas, duckDown: act, duckUp: () => {}, actDown: act, actUp: () => {}, pause };
+  }
+  function open(country, def) {
+    C = country; D = def; K = KINDS[def.kind];
+    SCENE_TITLE = (t(C + 'Sections') || [])[COUNTRY_DEF[C].sections.indexOf(def)] || '';
+    show('none'); S = { score: 0, hits: 0, floats: [], count: 3.2, t: 0 }; K.setup();
+    bindInput(); hudOn(true); paused = true; running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    const txt = fill(t(key('intro')));
+    dialog(`<div class="panel"><div class="speaker">${esc(t(C + 'Guide'))}</div><p class="say" style="font-size:18px;margin-top:4px">${esc(txt)}</p>
+      <p class="say" style="font-size:15px;margin-top:10px;opacity:.75">${esc(fill(t(key('help')) || t('help_' + D.kind)))}</p></div>
+      <div class="row"><button class="big" id="dlgGo">${esc(t('go'))}</button><button class="soft" id="dlgBack">${esc(t('back'))}</button></div>`);
+    speak(txt);
+    byId('dlgGo').onclick = () => { audio(); SFX.click(); closeDialog(); paused = false; last = performance.now(); if (K.dom) S.count = 0; };
+    byId('dlgBack').onclick = () => { closeDialog(); stop(); Country.open(C); };
+  }
+  function pause() {
+    if (!running || paused || S.over) return; paused = true; releaseAll();
+    dialog(`<div class="panel"><h2 style="text-shadow:none">${esc(t('pause'))}</h2></div>
+      <div class="row"><button class="big" id="pR">${esc(t('resume'))}</button><button class="soft" id="pS">${esc(t('restart'))}</button><button class="soft" id="pB">${esc(t('toCountry'))}</button></div>`);
+    byId('pR').onclick = () => { closeDialog(); paused = false; last = performance.now(); };
+    byId('pS').onclick = () => { closeDialog(); stop(); open(C, D); };
+    byId('pB').onclick = () => { closeDialog(); stop(); Country.open(C); };
+  }
+  function rating() {
+    if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
+    const max = D.kind === 'run' ? S.total : D.kind === 'photo' ? S.total : null;
+    if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
+    return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
+  }
+  function finish() {
+    if (S.over) return; S.over = true; releaseAll(); Lys.hide();
+    const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
+    const val = mem ? S.tries : S.score, better = mem ? !p.best || val < p.best : !p.best || val > p.best;
+    if (better) p.best = val; p.rating = Math.max(p.rating || 0, r);
+    if (D.kind === 'photo' && S.best) { SAVE.photos = SAVE.photos || {}; SAVE.photos[C + '_' + D.id] = { data: S.best.data }; }
+    store(); SFX.win();
+    setTimeout(() => {
+      running = false; cancelAnimationFrame(raf);
+      const line = mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`;
+      const ph = D.kind === 'photo' && S.best ? `<div class="polaroid"><div style="background-image:url(${S.best.data})"></div></div><p class="say" style="font-size:16px">${esc(fill(t('photoAlbum')))}</p>` : '';
+      dialog(`<div class="panel" style="text-align:center"><h2 style="text-shadow:none">${esc(t('finish'))}</h2>
+        <div class="stars3">${'<b>★</b>'.repeat(r) + '★'.repeat(3 - r)}</div>
+        <p class="say" style="font-size:20px">${esc(line)} ${better ? '· ' + esc(t('newRecord')) : ''}</p>${ph}</div>
+        <div class="row" style="justify-content:center"><button class="big" id="rN">${esc(t('next'))}</button><button class="soft" id="rA">${esc(t('again'))}</button></div>`);
+      speak(`${t('finish')} ${line}`);
+      byId('rA').onclick = () => { closeDialog(); stop(); open(C, D); };
+      byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), 'toCountry', () => { closeDialog(); stop(); Country.open(C); }));
+    }, 700);
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); if (K) hudOn(false); releaseAll(); INPUT.on = {}; }
+  return { open };
+})();
+
+// ---- countries.js ----
+// ===== Neue Länder: Einstellungen der 5 Abschnitte + allgemeine Länderseite =====
+// Norwegen hat eigene Programme (oslo.js, boat.js, troll.js, sled.js, aurora.js). Alle weiteren Länder laufen über
+// den Baukasten in mini.js. Pro Abschnitt: id, kind (chase/catch/run/memory/photo), scene (Hintergrund, scenes.js) + Einstellungen.
+// Bilder kommen später: docs/assets/bg/<scene>.jpg und Sprites in tools/sprites.json – solange sie fehlen, sieht man Platzhalter.
+// photo = welcher Abschnitt das Foto fürs Fotoalbum macht.
+const COUNTRY_DEF = {
+  france: {
+    photo: 'cannes',
+    sections: [
+      { id: 'paris', kind: 'chase', scene: 'fr_paris', time: 40, r: [12, 20], icon: '🐦', lys: [0.62] },
+      { id: 'bakery', kind: 'catch', scene: 'fr_bakery', time: 40, r: [16, 26], icon: '🥖', lys: [0.9],
+        good: [{ e: '🥖' }, { e: '🥐' }, { e: '🍞' }, { e: '🥨' }], bad: [{ e: '🥖' }, { e: '🥐' }], badRate: 0.22 },
+      { id: 'valensole', kind: 'run', scene: 'fr_lavender', length: 13000, speed: 440, pick: 'lavender', icon: '💜', flyer: true, lys: [640],
+        obstEmoji: ['🪨', '🌾', '🪵'] },
+      { id: 'riviera', kind: 'memory', scene: 'fr_riviera',
+        cards: [{ e: '🥞', n: 'food_crepe' }, { e: '🥐', n: 'food_croissant' }, { e: '🥖', n: 'food_baguette' }, { e: '🦞', n: 'food_lobster' }, { e: '🐟', n: 'food_fish' }, { e: '🍰', n: 'food_cake' }] },
+      { id: 'cannes', kind: 'photo', scene: 'fr_cannes', stars: ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'], shades: true, lys: [0.07] },
+    ],
+  },
+  switzerland: {
+    photo: 'matterhorn',
+    sections: [
+      { id: 'bern', kind: 'memory', scene: 'ch_bern',
+        cards: [{ e: '🧀', n: 'it_cheese' }, { e: '🍫', n: 'it_chocolate' }, { e: '⌚', n: 'it_watch' }, { e: '🐄', n: 'it_cow' }, { e: '🔪', n: 'it_knife' }, { e: '🚂', n: 'it_train' }] },
+      { id: 'uetliberg', kind: 'run', scene: 'ch_hike', length: 13000, speed: 430, pick: '🌼', icon: '🌼', flyer: false, lys: [640], obstEmoji: ['🪨', '🪵', '🐄'] },
+      { id: 'stbernard', kind: 'chase', scene: 'ch_snow', time: 40, r: [10, 18], icon: '❤️', target: '🥶', touch: '❤️', targetSize: 64, lys: [0.85] },
+      { id: 'fondue', kind: 'catch', scene: 'ch_fondue', time: 40, r: [16, 26], icon: '🧀', lys: [0.9], badRaw: true,
+        good: [{ e: '🧀' }, { e: '🍞' }, { e: '🥔' }, { e: '🍫' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🐄', '🐐', '🐕', '🦌', '🐑', '🐿️'], lys: [0.07] },
+    ],
+  },
+  italy: {
+    photo: 'etna',
+    sections: [
+      { id: 'venice', kind: 'run', scene: 'it_venice', length: 13000, speed: 440, pick: '🍦', icon: '🍦', flyer: true, lys: [640], obstEmoji: ['🧳', '🪣', '📦'] },
+      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [12, 20], icon: '🐦', lys: [0.85] },
+      { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 40, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
+        good: [{ e: '🍅' }, { e: '🧀' }, { e: '🍄' }, { e: '🫒' }, { e: '🌿' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'rome', kind: 'memory', scene: 'it_rome',
+        cards: [{ e: '🍕', n: 'it_pizza' }, { e: '🍝', n: 'it_pasta' }, { e: '🍦', n: 'it_gelato' }, { e: '☕', n: 'it_espresso' }, { e: '🛶', n: 'it_gondola' }, { e: '🏛️', n: 'it_colosseum' }] },
+      { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦅', '🐐', '🦎', '🐕', '🐈', '🦊'], lys: [0.07] },
+    ],
+  },
+  egypt: {
+    photo: 'kings',
+    sections: [
+      { id: 'camel', kind: 'run', scene: 'eg_desert', length: 13000, speed: 440, pick: '💎', icon: '💎', flyer: true, lys: [640], obstEmoji: ['🪨', '🏺', '🌵'] },
+      { id: 'pyramid', kind: 'memory', scene: 'eg_pyramid',
+        cards: [{ e: '🐪', n: 'it_camel' }, { e: '🐍', n: 'it_snake' }, { e: '🏺', n: 'it_vase' }, { e: '🐈', n: 'it_cat' }, { e: '🌴', n: 'it_palm' }, { e: '👑', n: 'it_crown' }] },
+      { id: 'sphinx', kind: 'chase', scene: 'eg_sphinx', time: 40, r: [12, 20], icon: '🪲', target: '🪲', touch: '+1', targetSize: 54, lys: [0.85] },
+      { id: 'nile', kind: 'catch', scene: 'eg_nile', time: 40, r: [16, 26], icon: '🐟', lys: [0.9], badRaw: true,
+        good: [{ e: '🐟' }, { e: '🐠' }, { e: '🌴' }], bad: [{ e: '🐊' }, { e: '🦂' }], badRate: 0.22 },
+      { id: 'kings', kind: 'photo', scene: 'eg_kings', stars: ['🐪', '🦅', '🐈', '🐍', '🦂', '🐫'], lys: [0.07] },
+    ],
+  },
+  india: {
+    photo: 'tajmahal',
+    sections: [
+      { id: 'holi', kind: 'catch', scene: 'in_holi', time: 40, r: [16, 26], icon: '🎨', lys: [0.9], badRaw: true,
+        good: [{ e: '🔴' }, { e: '🟡' }, { e: '🟢' }, { e: '🔵' }, { e: '🟣' }, { e: '🟠' }], bad: [{ e: '🌶️' }], badRate: 0.18 },
+      { id: 'market', kind: 'memory', scene: 'in_market',
+        cards: [{ e: '🌶️', n: 'it_chili' }, { e: '🍛', n: 'it_curry' }, { e: '🥭', n: 'it_mango' }, { e: '🍚', n: 'it_rice' }, { e: '🧄', n: 'it_garlic' }, { e: '🫓', n: 'it_naan' }] },
+      { id: 'snake', kind: 'chase', scene: 'in_street', time: 40, r: [12, 20], icon: '🐍', target: '🐍', touch: '🎵', targetSize: 60, lys: [0.85] },
+      { id: 'butter', kind: 'catch', scene: 'in_kitchen', time: 40, r: [16, 26], icon: '🍗', lys: [0.9], badRaw: true,
+        good: [{ e: '🍗' }, { e: '🍅' }, { e: '🧈' }, { e: '🧅' }, { e: '🍚' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'tajmahal', kind: 'photo', scene: 'in_taj', stars: ['🦚', '🐘', '🐒', '🐅', '🐄', '🦜'], lys: [0.07] },
+    ],
+  },
+};
+// Welche Länder auf der Reisekarte offen sind (Reihenfolge wie COUNTRY_IDS). Norwegen + alle mit Einstellungen oben.
+function countryOpen(id) { return id === 'norway' || !!COUNTRY_DEF[id]; }
+
+// ---------- Länderseite (für alle neuen Länder gleich) ----------
+const Country = (function () {
+  let cur = null;
+  function open(id) {
+    cur = id; const i = COUNTRY_IDS.indexOf(id), def = COUNTRY_DEF[id];
+    const sc = byId('scrCountry'); sc.style.backgroundImage = `url(assets/bg/${id}_title.jpg), url(assets/countries/${id}.jpg)`;
+    show('scrCountry');
+    byId('cTitle').textContent = t('countries')[i];
+    byId('cFacts').textContent = t(id + 'Facts');
+    const names = t(id + 'Sections');
+    byId('cTiles').innerHTML = def.sections.map((s, n) => {
+      const p = (SAVE.progress[id] || {})[s.id] || {};
+      const sub = p.best !== undefined ? (s.kind === 'memory' ? `🔁 ${p.best}` : `${t('points')}: ${p.best}`) : '';
+      return `<button class="tile sect" data-n="${n}"><span class="num">${n + 1}</span>
+        ${p.rating ? `<span class="st">${'★'.repeat(p.rating)}</span>` : ''}
+        <span class="t">${esc(names[n])}</span><span class="s">${esc(sub)}</span></button>`;
+    }).join('');
+    byId('cTiles').querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
+      const n = +b.dataset.n; speak(names[n]); SFX.click(); Mini.open(id, def.sections[n]);
+    }));
+    applyTexts(sc); refreshWallet();
+  }
+  return { open, get cur() { return cur; } };
+})();
+
+// ---- story.js ----
+// ===== Vorgeschichte auf Aurora 61 (Bildergeschichte wie im Buch) =====
+// Kommt einmal nach der Figurenwahl (SAVE.storySeen) und jederzeit über den Knopf "Geschichte" auf dem Startbildschirm.
+// Bilder: docs/assets/story/s1..s9 (Ausschnitte aus dem Buch, Seiten "Aurora 61" und "Welcome back", Raumschiff vom Cover).
+// Texte: story1..story9 in i18n_more.js. Antippen / Leertaste / ▶ = weiter, ◀ = zurück, "Überspringen" = direkt zur Reisekarte.
+const Story = (function () {
+  const PAGES = ['s1_aurora', 's2_read', 's3_camera', 's4_station', 's5_city', 's6_ships', 's7_cockpit', 's8_fly', 's9_earth'];
+  let i = 0, onEnd = null, on = false;
+  const pre = {};
+  function preload(n) { if (n < PAGES.length && !pre[n]) pre[n] = loadImage('assets/story/' + PAGES[n] + '.jpg'); }
+  function render() {
+    const src = 'assets/story/' + PAGES[i] + '.jpg', txt = fill(t('story' + (i + 1)));
+    byId('stImg').src = src; byId('stBg').style.backgroundImage = `url(${src})`;
+    byId('stText').textContent = txt; byId('stSpk').dataset.say = txt;
+    byId('stNum').textContent = `${i + 1} / ${PAGES.length}`;
+    byId('stPrev').style.visibility = i > 0 ? 'visible' : 'hidden';
+    byId('stNext').textContent = i < PAGES.length - 1 ? '▶' : '🚀';
+    byId('stImg').classList.remove('in'); void byId('stImg').offsetWidth; byId('stImg').classList.add('in');
+    preload(i + 1); speak(txt);
+  }
+  function go(d) {
+    if (!on) return;
+    if (i + d >= PAGES.length) { end(); return; }
+    if (i + d < 0) return;
+    i += d; SFX.click(); render();
+  }
+  function end() {
+    if (!on) return; on = false; stopSpeak();
+    SAVE.storySeen = true; store();
+    tone(220, 1.2, 'sine', 0.05, 880);
+    const f = onEnd; onEnd = null; (f || (() => show('scrMap')))();
+  }
+  function open(then) {
+    onEnd = then || null; i = 0; on = true; preload(0); preload(1);
+    show('scrStory'); applyTexts(byId('scrStory')); render();
+  }
+  byId('stNext').addEventListener('click', e => { e.stopPropagation(); go(1); });
+  byId('stPrev').addEventListener('click', e => { e.stopPropagation(); go(-1); });
+  byId('stSkip').addEventListener('click', e => { e.stopPropagation(); SFX.click(); end(); });
+  byId('stSpk').addEventListener('click', e => { e.stopPropagation(); audio(); speak(byId('stSpk').dataset.say, true); });
+  let sx = null, swiped = false;   // Wischen nach links = weiter, nach rechts = zurück; Antippen = weiter
+  byId('stStage').addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+  byId('stStage').addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 60) { swiped = true; go(e.clientX < sx ? 1 : -1); } sx = null; });
+  byId('stStage').addEventListener('click', () => { if (swiped) { swiped = false; return; } go(1); });
+  addEventListener('keydown', e => {
+    if (!on) return;
+    if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); go(1); }
+    else if (e.code === 'ArrowLeft') go(-1); else if (e.code === 'Escape') end();
+  });
+  byId('storyBtn').addEventListener('click', () => { audio(); SFX.click(); open(() => show('scrTitle')); });
+  return { open };
+})();
+
 // ---- market.js ----
 // ===== Marktplatz bei Marco (für alle Länder gleich) + Souvenirs =====
 // Kai verkauft hier seine Sammelsachen und bekommt Münzen. Gekauft wird in den Souvenirläden der Länder.
@@ -2756,7 +4053,13 @@ const Album = (function () {
   const SPREADS = Math.ceil(COUNTRY_IDS.length / 2);
 
   function photoOf(i) {
-    const p = PHOTOS[COUNTRY_IDS[i]]; if (!p) return null;
+    const id = COUNTRY_IDS[i], p = PHOTOS[id];
+    if (!p) {   // neue Länder: Foto aus dem Foto-Abschnitt, als kleines Bild im Spielstand gespeichert (SAVE.photos.<land>_<abschnitt>.data)
+      const def = typeof COUNTRY_DEF !== 'undefined' && COUNTRY_DEF[id]; if (!def || !def.photo) return null;
+      const s = SAVE.photos && SAVE.photos[id + '_' + def.photo]; if (!s || !s.data) return null;
+      if (!photoImg[s.data]) photoImg[s.data] = loadImage(s.data);
+      return { img: photoImg[s.data], b: 0.6, cam: 0.5, full: true };
+    }
     const s = SAVE.photos && SAVE.photos[p.key]; if (!s) return null;
     if (!photoImg[p.img]) photoImg[p.img] = loadImage(p.img);
     return { img: photoImg[p.img], b: s.b || 1, cam: s.cam === undefined ? 0.5 : s.cam };
@@ -2797,8 +4100,8 @@ const Album = (function () {
     c2.fillRect(-PW / 2 - B, -PH / 2 - B, PW + B * 2, PH + B * 2);
     c2.shadowColor = 'transparent';
     if (ph && ph.img.complete && ph.img.naturalWidth) {
-      const iw = ph.img.naturalWidth, ih = ph.img.naturalHeight, sh = ih * 0.92, sw = sh * PW / PH;
-      const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * ph.cam)), sy = ih * 0.02;
+      const iw = ph.img.naturalWidth, ih = ph.img.naturalHeight, sh = ph.full ? Math.min(ih, iw * PH / PW) : ih * 0.92, sw = sh * PW / PH;
+      const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * ph.cam)), sy = ph.full ? (ih - sh) / 2 : ih * 0.02;
       if ('filter' in c2) c2.filter = `brightness(${(0.9 + ph.b * 0.25).toFixed(2)}) saturate(1.15)`;
       c2.drawImage(ph.img, sx, sy, sw, sh, -PW / 2, -PH / 2, PW, PH);
       if ('filter' in c2) c2.filter = 'none';

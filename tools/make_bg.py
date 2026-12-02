@@ -14,12 +14,41 @@ BG = {
     'markt': 'Bunter Marktplatz mit Schatzstand.png',
     'nordlicht': 'Magische Polarlichter über dem Winterfjord.png',
     'fjord': 'Norwegischer Fjord mit Wasserfällen und roten Häusern 01.png',   # Bergen: Bootsfahrt (Kachel ohne Nahtstelle)
-    'bergwald': ('Verschneite Berglandschaft mit Tannen.png', 345),   # Trollwald: links bis Mitte der grossen Tanne weg -> Spiel hängt das Bild abwechselnd normal/gespiegelt an (keine Naht)
+    'bergwald': ('Verschneite Berglandschaft mit Tannen.png', 345),
+    # Neue Länder (Platzhalter im Spiel, bis das Bild da ist) – Dateiname im Ordner "backgrounds" = <name>.png, siehe GRAFIKEN_PROMPTS.md
+    'fr_paris': 'fr_paris.png',
+    'fr_bakery': 'fr_bakery.png',
+    'fr_lavender': 'fr_lavender.png',
+    'fr_riviera': 'fr_riviera.png',
+    'fr_cannes': 'fr_cannes.png',
+    'ch_bern': 'ch_bern.png',
+    'ch_hike': 'ch_hike.png',
+    'ch_snow': 'ch_snow.png',
+    'ch_fondue': 'ch_fondue.png',
+    'ch_matterhorn': 'ch_matterhorn.png',
+    'it_venice': 'it_venice.png',
+    'it_sanmarco': 'it_sanmarco.png',
+    'it_pizza': 'it_pizza.png',
+    'it_rome': 'it_rome.png',
+    'it_etna': 'it_etna.png',
+    'eg_desert': 'eg_desert.png',
+    'eg_pyramid': 'eg_pyramid.png',
+    'eg_sphinx': 'eg_sphinx.png',
+    'eg_nile': 'eg_nile.png',
+    'eg_kings': 'eg_kings.png',
+    'in_holi': 'in_holi.png',
+    'in_market': 'in_market.png',
+    'in_street': 'in_street.png',
+    'in_kitchen': 'in_kitchen.png',
+    'in_taj': 'in_taj.png',   # Trollwald: links bis Mitte der grossen Tanne weg -> Spiel hängt das Bild abwechselnd normal/gespiegelt an (keine Naht)
 }
 SRC = sys.argv[1]; ONLY = sys.argv[2:]
 for name, fn in BG.items():
     if ONLY and name not in ONLY: continue
     fn, cut = fn if isinstance(fn, tuple) else (fn, 0)
+    if not os.path.exists(os.path.join(SRC, fn)):
+        if ONLY: print(name, 'FEHLT:', fn)
+        continue
     im = Image.open(os.path.join(SRC, fn)).convert('RGB')
     if cut: im = im.crop((cut, 0, im.width, im.height))
     out = os.path.join(OUT, name + '.jpg')
