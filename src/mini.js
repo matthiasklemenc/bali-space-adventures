@@ -9,6 +9,7 @@ const Mini = (function () {
   let D = null, C = null, S = null, running = false, paused = false, last = 0, raf = 0;
   const HOOK = { pause: () => { paused = true; releaseAll(); }, resume: () => { paused = false; last = performance.now(); } };
   const key = k => `${C}_${D.id}_${k}`;
+  const toLand = () => (t('toLands') || [])[COUNTRY_IDS.indexOf(C)] || t('toCountry');   // „Zu Frankreich“, „Zur Schweiz“ …
   const coinId = i => `${C}.${D.id}.${i}`;
   const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -572,7 +573,7 @@ const Mini = (function () {
   function pause() {
     if (!running || paused || S.over) return; paused = true; releaseAll();
     dialog(`<div class="panel"><h2 style="text-shadow:none">${esc(t('pause'))}</h2></div>
-      <div class="row"><button class="big" id="pR">${esc(t('resume'))}</button><button class="soft" id="pS">${esc(t('restart'))}</button><button class="soft" id="pB">${esc(t('toCountry'))}</button></div>`);
+      <div class="row"><button class="big" id="pR">${esc(t('resume'))}</button><button class="soft" id="pS">${esc(t('restart'))}</button><button class="soft" id="pB">${esc(toLand())}</button></div>`);
     byId('pR').onclick = () => { closeDialog(); paused = false; last = performance.now(); };
     byId('pS').onclick = () => { closeDialog(); stop(); open(C, D); };
     byId('pB').onclick = () => { closeDialog(); stop(); Country.open(C); };
@@ -600,7 +601,7 @@ const Mini = (function () {
         <div class="row" style="justify-content:center"><button class="big" id="rN">${esc(t('next'))}</button><button class="soft" id="rA">${esc(t('again'))}</button></div>`);
       speak(`${t('finish')} ${line}`);
       byId('rA').onclick = () => { closeDialog(); stop(); open(C, D); };
-      byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), 'toCountry', () => { closeDialog(); stop(); Country.open(C); }));
+      byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), { txt: toLand() }, () => { closeDialog(); stop(); Country.open(C); }));
     }, 700);
   }
   function stop() { running = false; cancelAnimationFrame(raf); if (K) hudOn(false); releaseAll(); INPUT.on = {}; }

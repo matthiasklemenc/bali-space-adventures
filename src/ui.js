@@ -255,7 +255,7 @@ const Lys = (function () {
 function factDialog(textKey, btnKey, onClose) {
   dialog(`<div class="panel"><button class="qx" id="fX" aria-label="X">✕</button><div class="speaker">🤓 ${esc(t('factTitle'))}</div>
     <p class="say" style="font-size:19px;margin-top:4px">${esc(t(textKey))}</p></div>
-    <div class="row"><button class="big" id="fN">${esc(t(btnKey))}</button></div>`);
+    <div class="row"><button class="big" id="fN">${esc(typeof btnKey === 'object' ? btnKey.txt : t(btnKey))}</button></div>`);   // btnKey: Text-Schlüssel oder { txt: 'fertiger Text' }
   speak(t(textKey));
   byId('fN').onclick = onClose;
   byId('fX').onclick = () => { stopSpeak(); onClose(); };

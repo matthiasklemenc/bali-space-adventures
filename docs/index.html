@@ -448,6 +448,7 @@ const TEXT = {
     chooseChar: 'Wähle deine Figur', yourName: 'Dein Name', next: 'Weiter', back: 'Zurück', soon: 'Kommt bald',
     map: 'Reisekarte', mapHint: 'Wohin fliegen wir?', locked: 'Noch gesperrt',
     countries: ['Norwegen','Frankreich','Schweiz','Italien','Ägypten','Indien','China','Indonesien','Australien','Hawaii','Mexiko'],
+    toLands: ['Zu Norwegen','Zu Frankreich','Zur Schweiz','Zu Italien','Zu Ägypten','Zu Indien','Zu China','Zu Indonesien','Zu Australien','Zu Hawaii','Zu Mexiko'],
     capital: 'Hauptstadt', population: 'Einwohner',
     norwayFacts: 'Hauptstadt: Oslo · Einwohner: etwa 5,5 Millionen (2024)',
     sections: ['Oslo','Bergen','Troll-Höhle','Hundeschlitten-Rennen','Nordlicht'],
@@ -597,6 +598,7 @@ const TEXT = {
     chooseChar: 'Choose your character', yourName: 'Your name', next: 'Next', back: 'Back', soon: 'Coming soon',
     map: 'Travel map', mapHint: 'Where are we flying?', locked: 'Still locked',
     countries: ['Norway','France','Switzerland','Italy','Egypt','India','China','Indonesia','Australia','Hawaii','Mexico'],
+    toLands: ['To Norway','To France','To Switzerland','To Italy','To Egypt','To India','To China','To Indonesia','To Australia','To Hawaii','To Mexico'],
     capital: 'Capital', population: 'Population',
     norwayFacts: 'Capital: Oslo · Population: about 5.5 million (2024)',
     sections: ['Oslo','Bergen','Troll cave','Dog sled race','Northern lights'],
@@ -746,6 +748,7 @@ const TEXT = {
     chooseChar: 'Elige tu personaje', yourName: 'Tu nombre', next: 'Siguiente', back: 'Atrás', soon: 'Muy pronto',
     map: 'Mapa de viaje', mapHint: '¿A dónde volamos?', locked: 'Todavía bloqueado',
     countries: ['Noruega','Francia','Suiza','Italia','Egipto','India','China','Indonesia','Australia','Hawái','México'],
+    toLands: ['A Noruega','A Francia','A Suiza','A Italia','A Egipto','A India','A China','A Indonesia','A Australia','A Hawái','A México'],
     capital: 'Capital', population: 'Habitantes',
     norwayFacts: 'Capital: Oslo · Habitantes: unos 5,5 millones (2024)',
     sections: ['Oslo','Bergen','Cueva del trol','Carrera de trineo','Aurora boreal'],
@@ -2272,7 +2275,7 @@ const Lys = (function () {
 function factDialog(textKey, btnKey, onClose) {
   dialog(`<div class="panel"><button class="qx" id="fX" aria-label="X">✕</button><div class="speaker">🤓 ${esc(t('factTitle'))}</div>
     <p class="say" style="font-size:19px;margin-top:4px">${esc(t(textKey))}</p></div>
-    <div class="row"><button class="big" id="fN">${esc(t(btnKey))}</button></div>`);
+    <div class="row"><button class="big" id="fN">${esc(typeof btnKey === 'object' ? btnKey.txt : t(btnKey))}</button></div>`);   // btnKey: Text-Schlüssel oder { txt: 'fertiger Text' }
   speak(t(textKey));
   byId('fN').onclick = onClose;
   byId('fX').onclick = () => { stopSpeak(); onClose(); };
@@ -3898,6 +3901,7 @@ const Mini = (function () {
   let D = null, C = null, S = null, running = false, paused = false, last = 0, raf = 0;
   const HOOK = { pause: () => { paused = true; releaseAll(); }, resume: () => { paused = false; last = performance.now(); } };
   const key = k => `${C}_${D.id}_${k}`;
+  const toLand = () => (t('toLands') || [])[COUNTRY_IDS.indexOf(C)] || t('toCountry');   // „Zu Frankreich“, „Zur Schweiz“ …
   const coinId = i => `${C}.${D.id}.${i}`;
   const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -4461,7 +4465,7 @@ const Mini = (function () {
   function pause() {
     if (!running || paused || S.over) return; paused = true; releaseAll();
     dialog(`<div class="panel"><h2 style="text-shadow:none">${esc(t('pause'))}</h2></div>
-      <div class="row"><button class="big" id="pR">${esc(t('resume'))}</button><button class="soft" id="pS">${esc(t('restart'))}</button><button class="soft" id="pB">${esc(t('toCountry'))}</button></div>`);
+      <div class="row"><button class="big" id="pR">${esc(t('resume'))}</button><button class="soft" id="pS">${esc(t('restart'))}</button><button class="soft" id="pB">${esc(toLand())}</button></div>`);
     byId('pR').onclick = () => { closeDialog(); paused = false; last = performance.now(); };
     byId('pS').onclick = () => { closeDialog(); stop(); open(C, D); };
     byId('pB').onclick = () => { closeDialog(); stop(); Country.open(C); };
@@ -4489,7 +4493,7 @@ const Mini = (function () {
         <div class="row" style="justify-content:center"><button class="big" id="rN">${esc(t('next'))}</button><button class="soft" id="rA">${esc(t('again'))}</button></div>`);
       speak(`${t('finish')} ${line}`);
       byId('rA').onclick = () => { closeDialog(); stop(); open(C, D); };
-      byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), 'toCountry', () => { closeDialog(); stop(); Country.open(C); }));
+      byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), { txt: toLand() }, () => { closeDialog(); stop(); Country.open(C); }));
     }, 700);
   }
   function stop() { running = false; cancelAnimationFrame(raf); if (K) hudOn(false); releaseAll(); INPUT.on = {}; }
