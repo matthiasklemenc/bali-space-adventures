@@ -10,19 +10,45 @@ function bgImage(name) {
   if (!(name in BG_IMG)) { const i = new Image(); i.onerror = () => { i.bad = true; }; i.src = 'assets/bg/' + name + '.jpg'; BG_IMG[name] = i; }
   const i = BG_IMG[name]; return i.complete && !i.bad && i.naturalWidth ? i : null;
 }
-function drawBgImage(img, camX, par, mitte) {   // mitte = Bild steht still (Zahl 0..1 = diese Stelle des Bildes in die Bildschirmmitte, Wahrzeichen immer sichtbar)
+// Bewegte Dinge auf echten Hintergrundbildern (Stellen in Bruchteilen des Bildes: 0 = links/oben, 1 = rechts/unten)
+const BG_FX = { fr_bakery: [{ fire: true, x: 0.525, y: 0.565, w: 0.085, h: 0.17, clip: [0.478, 0.36, 0.572, 0.575] }] };
+function drawFire(fx, x0, sc, tw, now) {   // flackerndes Feuer: Flammenzungen + Glut + Funken, über das gemalte Feuer gelegt
+  const t = now / 1000, cx = x0 + fx.x * tw, by = fx.y * VH, W = fx.w * tw, H = fx.h * VH;
+  ctx.save();
+  if (fx.clip) { const [l, tp, r, b] = fx.clip; const L = x0 + l * tw, R = x0 + r * tw, T = tp * VH, B = b * VH, rx = (R - L) / 2;
+    ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(L, T + rx * 0.9); ctx.ellipse(L + rx, T + rx * 0.9, rx, rx * 0.9, 0, Math.PI, 0); ctx.lineTo(R, B); ctx.closePath(); ctx.clip(); }
+  ctx.globalCompositeOperation = 'lighter';
+  const glow = 0.5 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 13.1);   // Glut pulsiert
+  let g = ctx.createRadialGradient(cx, by, 4, cx, by - H * 0.3, W * 0.9); g.addColorStop(0, `rgba(255,170,60,${0.35 * glow})`); g.addColorStop(1, 'rgba(255,90,20,0)');
+  ctx.fillStyle = g; ctx.fillRect(cx - W, by - H * 1.3, W * 2, H * 1.5);
+  for (let i = 0; i < 9; i++) {   // Flammenzungen
+    const p = i / 8 - 0.5, fx0 = cx + p * W * 1.4 + Math.sin(t * 3 + i * 2.1) * W * 0.05;
+    const h = H * (0.55 + 0.45 * (1 - Math.abs(p) * 1.4)) * (0.75 + 0.25 * Math.sin(t * (6 + i % 3) + i * 1.7) + 0.12 * Math.sin(t * 17 + i));
+    const sw = Math.sin(t * 5 + i * 1.3) * W * 0.06, w = W * 0.16;
+    const lg = ctx.createLinearGradient(0, by, 0, by - h); lg.addColorStop(0, 'rgba(255,220,120,.38)'); lg.addColorStop(0.5, 'rgba(255,140,30,.28)'); lg.addColorStop(1, 'rgba(255,60,0,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(fx0 - w, by);
+    ctx.quadraticCurveTo(fx0 - w * 1.1, by - h * 0.45, fx0 + sw, by - h); ctx.quadraticCurveTo(fx0 + w * 1.1, by - h * 0.45, fx0 + w, by); ctx.closePath(); ctx.fill();
+  }
+  for (let i = 0; i < 7; i++) {   // Funken steigen auf
+    const ph = (t * (0.6 + (i % 3) * 0.2) + i * 0.37) % 1, sx = cx + Math.sin(i * 12.9) * W * 0.5 + Math.sin(t * 2 + i) * 6, sy = by - ph * H * 1.15;
+    ctx.fillStyle = `rgba(255,${190 + (i % 3) * 20},90,${(1 - ph) * 0.9})`; ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBgImage(img, camX, par, mitte, name, now) {   // mitte = Bild steht still (Zahl 0..1 = diese Stelle des Bildes in die Bildschirmmitte, Wahrzeichen immer sichtbar)
   const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc;
   const off = mitte ? (tw > VW ? Math.max(0, Math.min(tw - VW, tw * mitte - VW / 2)) : (tw - VW) / 2) : camX * par;
   let n = Math.floor(off / tw);
   for (let x = n * tw - off; x < VW; x += tw, n++) {
     if (n % 2) { ctx.save(); ctx.translate(Math.floor(x) + Math.ceil(tw), 0); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, Math.ceil(tw) + 1, VH); ctx.restore(); }
     else ctx.drawImage(img, Math.floor(x), 0, Math.ceil(tw) + 1, VH);
+    if (!(n % 2) && BG_FX[name]) for (const fx of BG_FX[name]) if (fx.fire) drawFire(fx, Math.floor(x), sc, tw, now || performance.now());
   }
 }
 // Hintergrund zeichnen: camX = Kamera (für seitliches Scrollen), par = wie schnell der Hintergrund mitläuft
 function drawScene(name, camX, now, par) {
   const img = bgImage(name);
-  if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par, !camX && par === undefined ? (BG_FOCUS[name] || 0.5) : 0); return; }
+  if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par, !camX && par === undefined ? (BG_FOCUS[name] || 0.5) : 0, name, now); return; }
   (SCENE[name] || (WATER_SCENES.includes(name) ? SCENE._water : SCENE._generic))(camX || 0, now, name);
 }
 function emoji(ch, x, y, size, rot, alpha) {   // Emoji als Platzhalter-Figur (unten in der Mitte = x/y)

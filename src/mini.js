@@ -238,8 +238,7 @@ const Mini = (function () {
       drawScene(D.scene, 0, now);
       lysAt(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80);
       drawKai(S.kai);
-      const k = S.kai; ctx.fillStyle = '#b07a3c'; ctx.beginPath(); ctx.ellipse(k.x, k.y - 178, 46, 12, 0, 0, Math.PI); ctx.fill();   // Korb über dem Kopf
-      ctx.strokeStyle = '#8a5a26'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(k.x, k.y - 178, 46, 10, 0, 0, 7); ctx.stroke();
+      drawBasket(S.kai.x, S.kai.y - 168);   // Korb über dem Kopf (darin fängt Kai die Sachen)
       for (const o of S.items) {
         if (o.coin) { drawCoin(o.x, o.y, now, 48, 'coin', o.x); continue; }
         ctx.save(); if (o.bad && !D.badRaw) ctx.filter = 'brightness(.35) sepia(1)';
@@ -303,6 +302,18 @@ const Mini = (function () {
       byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
     },
   };
+  function drawBasket(x, y) {   // Weidenkorb, den Kai über dem Kopf hält: Boden bei y, oben offen
+    const top = y - 44, wT = 58, wB = 40;
+    ctx.save();
+    ctx.fillStyle = '#8a5a26'; ctx.beginPath(); ctx.ellipse(x, top, wT, 11, 0, 0, 7); ctx.fill();   // Innenseite (dunkel)
+    const g = ctx.createLinearGradient(0, top, 0, y); g.addColorStop(0, '#d9a45a'); g.addColorStop(1, '#a86f30');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - wT, top); ctx.lineTo(x - wB, y - 4); ctx.quadraticCurveTo(x, y + 6, x + wB, y - 4); ctx.lineTo(x + wT, top); ctx.ellipse(x, top, wT, 11, 0, 0, Math.PI); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(110,65,20,.55)'; ctx.lineWidth = 2;   // Flechtmuster
+    for (let i = 1; i < 4; i++) { const yy = top + i * 11, ww = wT - (wT - wB) * i / 4; ctx.beginPath(); ctx.ellipse(x, yy, ww, 6, 0, 0, Math.PI); ctx.stroke(); }
+    for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(x + i * wT / 3.6, top + 9); ctx.lineTo(x + i * wB / 3.6, y - 2); ctx.stroke(); }
+    ctx.strokeStyle = '#7a4a1c'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, top, wT, 11, 0, 0, 7); ctx.stroke();   // Rand
+    ctx.restore();
+  }
   function drawBoard(k, now) {
     const y = k.y + 4 + Math.sin(now / 180) * 3;
     ctx.save(); ctx.translate(k.x, y); ctx.rotate(-0.04); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(0, 0, 95, 13, 0, 0, 7); ctx.fill();
