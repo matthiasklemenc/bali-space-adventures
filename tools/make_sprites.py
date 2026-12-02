@@ -166,6 +166,8 @@ for name,opt in cfg.items():
             for i,c in enumerate((238,246,255)): a[...,i]=np.where(wing,a[...,i]*0.45+c*0.55,a[...,i])
             a[...,3]=np.where(wing,al*0.7,al); return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
         fr=[(_wing(im),ax,b) for im,ax,b in fr]
+    if 'ax' in opt:   # Ankerpunkt pro Bild von Hand (0 = linker Rand, 1 = rechter Rand), z. B. Kai fällt hin: Füsse bleiben am Ort
+        fr=[(im,opt['ax'][i],b) for i,(im,ax,b) in enumerate(fr)]
     if opt.get('anker_fuesse'):   # Ankerpunkt = Mitte der Füsse im 1. Bild (für alle Bilder) -> Figur springt beim Bildwechsel nicht seitlich
         a0=np.array(fr[0][0])[...,3]>60; ys,xs=np.where(a0); fx=xs[ys>=ys.max()-max(3,int(a0.shape[0]*0.06))].mean()/a0.shape[1]
         fr=[(im,fx,b) for im,ax,b in fr]

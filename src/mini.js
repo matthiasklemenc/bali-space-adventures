@@ -20,7 +20,17 @@ const Mini = (function () {
     if (Math.abs(k.vx) < 30) return IMG.kai_stand.frames[0];
     const W = IMG.kai_walk.frames; return W[Math.floor(k.dist / 30) % W.length];
   }
+  const FALL = 1.6;   // so lange liegt Kai nach dem Ausrutschen (Sekunden)
+  function drawKaiFall(k) {   // Kai rutscht aus: eigenes Bild 'kai_fall' (4 Bilder: ausrutschen, fallen, liegen, aufstehen), sonst wird das Stehbild nach hinten gekippt
+    const p = FALL - k.fall, F = IMG.kai_fall;
+    ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x - k.face * 50, GY + 2, 80, 8, 0, 0, 7); ctx.fill();
+    if (F) { const n = F.frames.length, i = p < 0.15 ? 0 : p < 0.35 ? 1 : p < FALL - 0.4 ? 2 : 3; drawSprite(F.frames[Math.min(i, n - 1)], k.x, GY + 2, k.face < 0); return; }
+    const a = p < 0.3 ? p / 0.3 : p < FALL - 0.4 ? 1 : Math.max(0, (FALL - p) / 0.4), ang = a * Math.PI / 2 * 0.92;
+    ctx.save(); ctx.translate(k.x, GY + 2 - 12 * Math.sin(ang)); ctx.rotate(-k.face * ang);
+    drawSprite(IMG.kai_stand.frames[0], 0, 0, k.face < 0); ctx.restore();
+  }
   function drawKai(k) {
+    if (k.fall > 0) { drawKaiFall(k); return; }
     ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 34 * (1 - Math.min((GY - k.y) / 500, 0.5)), 7, 0, 0, 7); ctx.fill();
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1;
     drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
@@ -53,7 +63,7 @@ const Mini = (function () {
     },
     update(dt) {
       const k = S.kai; S.tt += dt;
-      k.stun = Math.max(0, (k.stun || 0) - dt);
+      k.stun = Math.max(0, (k.stun || 0) - dt); k.fall = Math.max(0, (k.fall || 0) - dt);
       const dir = k.stun > 0 ? 0 : (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0);
       k.vx = dir * 470; if (dir) k.face = dir; k.x = Math.max(40, Math.min(VW - 40, k.x + k.vx * dt)); kaiPhysics(k, dt);
       const scare = (b, byKai) => {   // Taube fliegt auf (byKai = Kai hat sie erschreckt -> Punkte)
@@ -94,13 +104,20 @@ const Mini = (function () {
       }
       // B: Tauben-Kacke fällt herunter (Schatten am Boden zeigt, wo)
       for (const d of S.drops) {
-        if (d.splat !== undefined) { d.splat += dt; continue; }
+        if (d.splat !== undefined) {   // liegt am Boden: 1 Sekunde rutschig – wer drüberläuft, fällt hin
+          d.splat += dt;
+          if (d.splat < 1 && !d.used && k.ground && k.stun <= 0 && Math.abs(d.x - k.x) < 32) {
+            d.used = true; S.score = Math.max(0, S.score - 1); k.fall = FALL; k.stun = FALL; k.vx = 0; SFX.wrong(); tone(700, 0.35, 'sine', 0.08, 180);
+            float(t('poopSlip'), k.x, k.y - 200, '#fff');
+          }
+          continue;
+        }
         d.vy += 900 * dt; d.y += d.vy * dt;
         if (k.stun <= 0 && kaiHit(k, d.x, d.y, 10)) {
           d.done = true; S.score = Math.max(0, S.score - 1); k.stun = 0.6; k.blink = 0.8; SFX.wrong(); float(t('poopHit'), k.x, k.y - 200, '#fff');
         } else if (d.y >= GY) { d.y = GY; d.splat = 0; }
       }
-      S.drops = S.drops.filter(d => !d.done && !(d.splat > 2.5));
+      S.drops = S.drops.filter(d => !d.done && !(d.splat > 2));
       // A: Fahrrad fährt über den Platz – vorher blinkt "!" am Rand. Drüberspringen!
       if (D.bike) {
         S.bikeT -= dt;
@@ -126,7 +143,7 @@ const Mini = (function () {
       for (const c of S.coins) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
       lysAt(D.lys ? D.lys[0] * VW : VW * 0.62, GY - 2, 80);
       for (const d of S.drops) {   // Schatten am Boden (wird grösser, je näher es kommt) bzw. Fleck am Boden
-        if (d.splat !== undefined) { ctx.globalAlpha = Math.max(0, 1 - d.splat / 2.5); ctx.fillStyle = '#f4f4ee'; ctx.beginPath(); ctx.ellipse(d.x, GY - 2, 16, 5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(d.x + 11, GY - 1, 6, 3, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; continue; }
+        if (d.splat !== undefined) { ctx.globalAlpha = d.splat < 1 ? 1 : Math.max(0, 2 - d.splat); ctx.fillStyle = '#f4f4ee'; ctx.beginPath(); ctx.ellipse(d.x, GY - 2, 16, 5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(d.x + 11, GY - 1, 6, 3, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; continue; }
         const near = Math.max(0, Math.min(1, d.y / GY)); ctx.fillStyle = `rgba(30,30,40,${0.15 + near * 0.3})`; ctx.beginPath(); ctx.ellipse(d.x, GY - 1, 6 + near * 14, 2 + near * 4, 0, 0, 7); ctx.fill();
       }
       for (const b of S.birds) if (b.st !== 'wait') {
@@ -135,7 +152,8 @@ const Mini = (function () {
       }
       if (S.bike) drawBike(S.bike, now);
       drawKai(S.kai);
-      if (S.kai.stun > 0) emoji('💫', S.kai.x + Math.sin(now / 90) * 14, S.kai.y - 178, 40);
+      if (S.kai.fall > 0) { if (FALL - S.kai.fall > 0.3) emoji('💫', S.kai.x - S.kai.face * (IMG.kai_fall ? 95 : 130) + Math.sin(now / 90) * 14, GY - (IMG.kai_fall ? 70 : 50), 40); }
+      else if (S.kai.stun > 0) emoji('💫', S.kai.x + Math.sin(now / 90) * 14, S.kai.y - 178, 40);
       for (const d of S.drops) if (d.splat === undefined) { ctx.fillStyle = '#f7f7f0'; ctx.strokeStyle = '#9a9a90'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(d.x, d.y, 7, 10, 0, 0, 7); ctx.fill(); ctx.stroke(); }
       drawFloats();
       timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🐦'} ${S.score}`;

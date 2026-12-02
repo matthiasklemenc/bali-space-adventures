@@ -2526,5 +2526,28 @@
   "fps": 8,
   "gruen": true,
   "_hinweis": "Markusplatz: Tourist mit Rollkoffer (geht nach rechts), 4 Bilder"
+ },
+ "kai_fall": {
+  "bogen": "Frankreich/Kai rutscht aus.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 165,
+  "hoehe_ref": [
+   1
+  ],
+  "bodenlinie": true,
+  "fps": 6,
+  "gruen": true,
+  "ax": [
+   0.45,
+   0.5,
+   0.62,
+   0.45
+  ],
+  "_hinweis": "Kai rutscht aus (Tauben-Spiel): 1 ausrutschen, 2 fällt (in der Luft), 3 liegt, 4 sitzt. Einzeln ausgeschnitten (Bild 3 ragt in Bild 2 hinein), ax = Ankerpunkt pro Bild"
  }
 }
