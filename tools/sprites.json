@@ -2459,5 +2459,72 @@
   "fps": 10,
   "gruen": true,
   "_hinweis": "Paris: Bäcker auf dem Fahrrad (fährt nach rechts), 4 Bilder Tretzyklus"
+ },
+ "pigeon_it": {
+  "bogen": "Italien/Tauben Venedig.png",
+  "raster": [
+   4,
+   2
+  ],
+  "bilder": [
+   1,
+   3,
+   4
+  ],
+  "hoehe": 70,
+  "fps": 8,
+  "gruen": true,
+  "anker_fuesse": true,
+  "_hinweis": "Venedig: Taube ohne Mütze – 1 stehen, 2+3 fliegen"
+ },
+ "pigeon_it_peck": {
+  "bogen": "Italien/Tauben Venedig.png",
+  "raster": [
+   4,
+   2
+  ],
+  "bilder": [
+   2
+  ],
+  "hoehe": 38.4,
+  "fps": 1,
+  "gruen": true,
+  "anker_fuesse": true,
+  "_hinweis": "Venedig: Taube pickt, gleicher Massstab (70 * 211/385)"
+ },
+ "pigeon_it_walk": {
+  "bogen": "Italien/Tauben Venedig.png",
+  "raster": [
+   4,
+   2
+  ],
+  "bilder": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 54.5,
+  "fps": 7,
+  "gruen": true,
+  "anker_fuesse": true,
+  "_hinweis": "Venedig: Taube geht (untere Reihe), gleicher Massstab (70 * 300/385)"
+ },
+ "tourist": {
+  "bogen": "Italien/Tourist mit Rollkoffer.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 185,
+  "fps": 8,
+  "gruen": true,
+  "_hinweis": "Markusplatz: Tourist mit Rollkoffer (geht nach rechts), 4 Bilder"
  }
 }
