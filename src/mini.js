@@ -55,6 +55,10 @@ const Mini = (function () {
     if (k.fall > 0) { drawKaiFall(k); return; }
     ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 34 * (1 - Math.min((GY - k.y) / 500, 0.5)), 7, 0, 0, 7); ctx.fill();
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1;
+    if (k.duck) {   // Ducken: eigenes Bild 'kai_duck', sonst das Laufbild flach gedrückt
+      if (IMG.kai_duck) { drawSprite(IMG.kai_duck.frames[Math.floor(k.dist / 60) % IMG.kai_duck.frames.length], k.x, k.y + 2, k.face < 0, vis); return; }
+      ctx.save(); ctx.translate(k.x, k.y + 2); ctx.scale(1.12, 0.52); drawSprite(kaiFrame(k), 0, 0, k.face < 0, vis); ctx.restore(); return;
+    }
     drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
   }
   function kaiPhysics(k, dt) {
@@ -263,19 +267,26 @@ const Mini = (function () {
   // RUN: Kai läuft von allein, springt über Hindernisse und sammelt Dinge (Lavendelfeld)
   // =====================================================================
   const runner = {
-    btn: [{ ic: '⤒', lb: 'btnJump' }, { ic: '⤒', lb: 'btnJump' }], move: false, canvas: true,
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: false, canvas: true,
     setup() {
-      const L = D.length || 13000; S.len = L; S.kai = kaiNew(200); S.kai.vx = D.speed || 430; S.obst = []; S.pick = []; S.bees = [];
+      const L = D.length || 13000; S.len = L; S.kai = kaiNew(200); S.kai.vx = D.speed || 430; S.obst = []; S.pick = []; S.bees = []; S.swarms = []; S.flies = [];
+      const flyAt = D.butterfly ? [0.3, 0.68].map(f => Math.round(L * f / 100) * 100) : [], FLYLEN = (D.speed || 430) * 5.3;   // Schmetterlinge: 5 s Flug
+      const inFly = x => flyAt.some(b => x > b - 300 && x < b + FLYLEN + 300);
       let x = 1100, i = 0;
       while (x < L - 500) {
-        const r = rnd(i * 3.7);
-        if (r < 0.55) S.obst.push({ x, w: 70, h: 64, kind: i % 3 });
+        const r = rnd(i * 3.7), sw = D.duck && r >= 0.42 && r < 0.62 && !inFly(x);   // Bienenschwarm auf Kopfhöhe: ducken!
+        if (sw) S.swarms.push({ x, ph: rnd(i * 2.2) * 6 });
+        else if (r < 0.55) S.obst.push({ x, w: 70, h: 64, kind: i % 3 });
         else if (r < 0.8 && D.flyer) S.bees.push({ x, y: GY - 215 - rnd(i) * 30, ph: rnd(i) * 6 });
-        for (let j = 0; j < 4; j++) {   // Bogen aus Sammelsachen über dem Hindernis bzw. am Boden
-          const px = x - 150 + j * 100, arc = r < 0.55 ? Math.sin((j + 0.5) / 4 * Math.PI) * 170 : 0;
+        for (let j = 0; j < 4; j++) {   // Bogen aus Sammelsachen über dem Hindernis bzw. am Boden (unter dem Schwarm ganz tief)
+          const px = x - 150 + j * 100, arc = sw ? -20 : r < 0.55 ? Math.sin((j + 0.5) / 4 * Math.PI) * 170 : 0;
           S.pick.push({ x: px, y: GY - 50 - arc });
         }
         x += 520 + rnd(i * 1.9) * 380; i++;
+      }
+      for (const b of flyAt) {   // Schmetterling + hoher Lavendelbogen, den man nur fliegend erreicht
+        S.flies.push({ x: b, y: GY - 250 });
+        for (let px = b + 300; px < b + FLYLEN - 150; px += 95) S.pick.push({ x: px, y: GY - 330 + Math.sin(px / 260) * 60, high: true });
       }
       S.coins = []; for (let j = 0; j < COINS; j++) { const cx = 1400 + (L - 2200) * (j + 0.5) / COINS; S.coins.push({ id: coinId(j), x: cx, y: GY - 300 }); }
       S.total = S.pick.length;
@@ -283,11 +294,21 @@ const Mini = (function () {
     update(dt) {
       const k = S.kai;
       if (S.done) { k.x += k.vx * dt; k.dist += k.vx * dt; S.doneT += dt; if (S.doneT > 1.2) finish(); return; }
-      if (INPUT.act || INPUT.duck) jump(k, 1020);
-      k.x += k.vx * dt; kaiPhysics(k, dt);
-      for (const o of S.obst) if (!o.hit && Math.abs(o.x - k.x) < o.w / 2 + 20 && k.y > GY - o.h + 6) { o.hit = true; hurt(); }
+      if (k.fly > 0) {   // fliegt mit dem Schmetterling: schwebt hoch über allem, danach sanft runter
+        k.fly -= dt; const ty = k.fly > 0.6 ? GY - 300 + Math.sin(S.t * 3) * 25 : GY; k.y += (ty - k.y) * Math.min(1, dt * (k.fly > 0.6 ? 4 : 6)); k.vy = 0; k.ground = false; k.duck = false;
+        if (k.fly <= 0) { k.fly = 0; k.vy = 80; }
+      } else {
+        k.duck = !!(D.duck && INPUT.duck && k.ground);
+        if (INPUT.act || (!D.duck && INPUT.duck)) jump(k, 1020);
+      }
+      k.x += k.vx * dt; if (!(k.fly > 0)) kaiPhysics(k, dt); else { k.dist += k.vx * dt; k.blink = Math.max(0, k.blink - dt); }
+      const top = k.y - (k.duck ? 92 : 168);   // Oberkante von Kai (geduckt viel tiefer)
+      for (const s of S.swarms) if (!s.hit && Math.abs(s.x - k.x) < 70 && top < GY - 112 && k.y > GY - 200) { s.hit = true; hurt(); }
+      if (!S.duckTold && S.swarms.some(s => s.x - k.x < 700 && s.x > k.x)) { S.duckTold = true; bigMsg(t('duckHint'), 1100); }
+      for (const f of S.flies) if (!f.got && kaiHit(k, f.x, f.y + Math.sin(S.t * 2.5 + f.x) * 30, 30)) { f.got = true; k.fly = 5.3; SFX.star(); float('🦋', k.x, k.y - 220, '#fff'); }
+      for (const o of S.obst) if (!o.hit && !(k.fly > 0) && Math.abs(o.x - k.x) < o.w / 2 + 20 && k.y > GY - o.h + 6) { o.hit = true; hurt(); }
       for (const b of S.bees) { const by = b.y + Math.sin(S.t * 3 + b.ph) * 20; if (!b.hit && kaiHit(k, b.x, by, 14)) { b.hit = true; hurt(); } }
-      for (const p of S.pick) if (!p.got && kaiHit(k, p.x, p.y, 16)) { p.got = true; S.score++; tone(1400 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const p of S.pick) if (!p.got && (k.duck ? Math.abs(p.x - k.x) < 50 && p.y > GY - 110 : kaiHit(k, p.x, p.y, 16))) { p.got = true; S.score++; tone(1400 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
       for (const c of S.coins) if (!coinTaken(c.id) && kaiHit(k, c.x, c.y, 18) && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
       S.t += dt;
       if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
@@ -299,10 +320,18 @@ const Mini = (function () {
       for (const o of S.obst) if (o.x > L && o.x < R) drawObstacle(o);
       for (const p of S.pick) if (!p.got && p.x > L && p.x < R) drawPick(D.pick, p.x, p.y + Math.sin(now / 250 + p.x) * 4);
       for (const b of S.bees) if (!b.hit && b.x > L && b.x < R) drawBee(b.x, b.y + Math.sin(S.t * 3 + b.ph) * 20, 1.2, now);
+      for (const s of S.swarms) if (!s.hit && s.x > L && s.x < R) {   // Bienenschwarm auf Kopfhöhe: dunkler Schimmer, Bienen, ⬇-Zeichen
+        const g = ctx.createRadialGradient(s.x, GY - 150, 10, s.x, GY - 150, 95); g.addColorStop(0, 'rgba(40,25,0,.32)'); g.addColorStop(1, 'rgba(40,25,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(s.x, GY - 150, 100, 60, 0, 0, 7); ctx.fill();
+        for (let q = 0; q < 7; q++) { const a = S.t * (2.2 + q * 0.31) + q * 0.9 + s.ph; drawBee(s.x + Math.cos(a) * 50, GY - 150 + Math.sin(a * 1.3) * 26, 1, now + q * 37); }
+        if (s.x > S.kai.x) { const yb = GY - 238 + Math.sin(now / 200) * 6; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.arc(s.x, yb, 24, 0, 7); ctx.fill(); ctx.fillStyle = '#c0392b'; ctx.font = '900 30px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⬇', s.x, yb + 1); ctx.textBaseline = 'alphabetic'; }
+      }
+      for (const f of S.flies) if (!f.got && f.x > L && f.x < R) drawButterfly(f.x, f.y + Math.sin(S.t * 2.5 + f.x) * 30, now);
       for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
       // Ziel
       if (S.len > L && S.len < R) { ctx.fillStyle = '#fff'; ctx.fillRect(S.len, GY - 200, 10, 200); emoji('🏁', S.len + 40, GY - 150, 70); }
-      if (D.rider && !IMG[D.rider]) drawBoard(S.kai, now);   // Platzhalter: Surfbrett unter Kai, bis das Bild da ist
+      if (D.rider && !IMG[D.rider]) drawBoard(S.kai, now);
+      if (S.kai.fly > 0) drawButterfly(S.kai.x + 6, S.kai.y - 200, now, 1.6);   // Kai hält sich am Schmetterling fest   // Platzhalter: Surfbrett unter Kai, bis das Bild da ist
       drawKai(S.kai); drawFloats();
       ctx.restore();
       lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
@@ -324,6 +353,11 @@ const Mini = (function () {
     }
     ctx.restore();
     emoji('👉', x0 - 30, y0 + h / 2 + 18, 44);
+  }
+  function drawButterfly(x, y, now, s) {   // Sprite 'butterfly' (Flügelschlag), sonst Emoji
+    s = s || 1; const A = IMG.butterfly;
+    if (A) { const f = A.frames[Math.floor(now / 90) % A.frames.length]; drawSprite(f, x, y + f.h * s / 2, false, 1, s); return; }
+    ctx.save(); ctx.translate(x, y); ctx.scale(s * (0.75 + 0.25 * Math.abs(Math.sin(now / 90))), s); emoji('🦋', 0, 26, 64); ctx.restore();
   }
   function drawBasket(x, y) {   // Weidenkorb, den Kai über dem Kopf hält: Boden bei y, oben offen
     const top = y - 44, wT = 58, wB = 40;
@@ -582,7 +616,7 @@ const Mini = (function () {
     byId('hud').classList.toggle('on', on); byId('pauseBtn').classList.toggle('on', on);
     byId('movePad').classList.toggle('on', on && !!K.move);
     byId('actBtn').classList.toggle('on', on && !K.noAct && !K.dom);
-    byId('duckBtn').classList.toggle('on', on && !!K.down);   // ⬇-Knopf nur beim Tauchen
+    byId('duckBtn').classList.toggle('on', on && !!(K.down || (K === runner && D.duck)));   // ⬇-Knopf beim Tauchen und wo man sich ducken kann (Lavendelfeld)
     if (!on) { hudCoins(); Lys.hide(); byId('memGrid').classList.remove('on'); byId('memGrid').innerHTML = ''; }
     cv.style.display = on ? 'block' : 'none'; applyTexts();
   }

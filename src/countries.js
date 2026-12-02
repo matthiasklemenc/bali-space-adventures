@@ -10,7 +10,7 @@ const COUNTRY_DEF = {
       { id: 'paris', kind: 'chase', scene: 'fr_paris', time: 40, r: [40, 55], icon: '🐦', lys: [0.62], bike: true, poop: true, flee: [4, 7], combo: true },   // A Fahrrad, B Tauben-Kacke, C Tauben fliegen nach 4–7 s weg, D Bonus für mehrere
       { id: 'bakery', kind: 'catch', scene: 'fr_bakery', time: 40, r: [12, 20], icon: '🥖', lys: [0.9], order: true,   // Bestell-Leiste oben: Brote in der richtigen Reihenfolge fangen
         good: [{ e: '🥖' }, { e: '🥐' }, { e: '🍞' }, { e: '🥨' }], bad: [{ e: '🥖' }, { e: '🥐' }], badRate: 0.22 },
-      { id: 'valensole', kind: 'run', scene: 'fr_lavender', length: 13000, speed: 440, pick: 'lavender', icon: '💜', flyer: true, lys: [640],
+      { id: 'valensole', kind: 'run', scene: 'fr_lavender', length: 13000, speed: 440, pick: 'lavender', icon: '💜', flyer: true, lys: [640], duck: true, butterfly: true,   // Bienenschwärme auf Kopfhöhe (ducken), 2 Schmetterlinge zum Fliegen
         obstEmoji: ['🪨', '🌾', '🪵'] },
       { id: 'riviera', kind: 'memory', scene: 'fr_riviera',
         cards: [{ e: '🥞', n: 'food_crepe' }, { e: '🥐', n: 'food_croissant' }, { e: '🥖', n: 'food_baguette' }, { e: '🦞', n: 'food_lobster' }, { e: '🐟', n: 'food_fish' }, { e: '🍰', n: 'food_cake' }] },
