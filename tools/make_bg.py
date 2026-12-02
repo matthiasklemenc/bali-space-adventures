@@ -28,7 +28,7 @@ BG = {
     'ch_fondue': 'ch_fondue.png',
     'ch_matterhorn': 'ch_matterhorn.png',
     'it_venice': 'it_venice.png',
-    'it_sanmarco': 'it_sanmarco.png',
+    'it_sanmarco': '../Italien/Markusplatz.png',
     'it_pizza': 'it_pizza.png',
     'it_rome': 'it_rome.png',
     'it_etna': 'it_etna.png',
