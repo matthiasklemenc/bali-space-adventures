@@ -8,8 +8,8 @@ function bgImage(name) {
   if (!(name in BG_IMG)) { const i = new Image(); i.onerror = () => { i.bad = true; }; i.src = 'assets/bg/' + name + '.jpg'; BG_IMG[name] = i; }
   const i = BG_IMG[name]; return i.complete && !i.bad && i.naturalWidth ? i : null;
 }
-function drawBgImage(img, camX, par) {
-  const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc, off = camX * par;
+function drawBgImage(img, camX, par, mitte) {   // mitte = Bild steht still und ist waagrecht in der Mitte (Wahrzeichen immer sichtbar)
+  const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc, off = mitte ? (tw - VW) / 2 : camX * par;
   let n = Math.floor(off / tw);
   for (let x = n * tw - off; x < VW; x += tw, n++) {
     if (n % 2) { ctx.save(); ctx.translate(Math.floor(x) + Math.ceil(tw), 0); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, Math.ceil(tw) + 1, VH); ctx.restore(); }
@@ -19,7 +19,7 @@ function drawBgImage(img, camX, par) {
 // Hintergrund zeichnen: camX = Kamera (für seitliches Scrollen), par = wie schnell der Hintergrund mitläuft
 function drawScene(name, camX, now, par) {
   const img = bgImage(name);
-  if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par); return; }
+  if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par, !camX && par === undefined); return; }
   (SCENE[name] || SCENE._generic)(camX || 0, now, name);
 }
 function emoji(ch, x, y, size, rot, alpha) {   // Emoji als Platzhalter-Figur (unten in der Mitte = x/y)

@@ -75,7 +75,7 @@ const Country = (function () {
   let cur = null;
   function open(id) {
     cur = id; const i = COUNTRY_IDS.indexOf(id), def = COUNTRY_DEF[id];
-    const sc = byId('scrCountry'); sc.style.backgroundImage = `url(assets/bg/${id}_title.jpg), url(assets/countries/${id}.jpg)`;
+    const sc = byId('scrCountry'); sc.style.backgroundImage = `url(assets/bg/${id}_title.jpg), url(assets/bg/${def.sections[0].scene}.jpg), url(assets/countries/${id}.jpg)`;   // Länderseite: eigenes Titelbild, sonst Hintergrund vom 1. Abschnitt (scharf), sonst kleines Kartenbild
     show('scrCountry');
     byId('cTitle').textContent = t('countries')[i];
     byId('cFacts').textContent = t(id + 'Facts');
