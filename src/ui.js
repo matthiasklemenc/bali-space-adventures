@@ -26,6 +26,26 @@ function refreshToggles() {
   document.getElementById('soundBtn').classList.toggle('on', SAVE.sound);
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === SAVE.lang));
 }
+// Vollbild: Knopf auf der Startseite (fsBtn) und kleiner Knopf oben rechts während der Spiele (fsFloat) – beide schalten rein und raus.
+const FS = (() => {
+  const d = document, el = d.documentElement, f = d.getElementById('fsFloat');
+  const can = !!(el.requestFullscreen || el.webkitRequestFullscreen) && !!(d.fullscreenEnabled || d.webkitFullscreenEnabled);   // iPhone: nein
+  const isFull = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const toggle = () => {
+    try {
+      if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); const lock = () => { try { const p = screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch (e) {} }; if (r && r.then) r.then(lock).catch(() => {}); else lock(); }
+    } catch (e) {}
+  };
+  const upd = () => f.classList.toggle('full', isFull());
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  f.addEventListener('click', e => { e.stopPropagation(); f.blur(); toggle(); });
+  // nur zeigen, solange ein Spiel läuft (dann ist der Pause-Knopf sichtbar)
+  const pb = d.querySelector('.pausebtn');
+  const vis = () => f.classList.toggle('on', can && !!pb && pb.classList.contains('on'));
+  if (pb) new MutationObserver(vis).observe(pb, { attributes: true, attributeFilter: ['class'] }); vis();
+  return { toggle, can };
+})();
 ttsBtn.addEventListener('click', e => { e.stopPropagation(); SAVE.tts = !SAVE.tts; store(); refreshToggles(); if (!SAVE.tts) stopSpeak(); else speak(t('readAloud')); });
 
 // ---------- Startbildschirm ----------
@@ -37,9 +57,7 @@ function renderTitle() {
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { SFX.click(); SAVE.lang = b.dataset.lang; store(); refreshToggles(); applyTexts(); }));
 document.getElementById('soundBtn').addEventListener('click', () => { SAVE.sound = !SAVE.sound; store(); refreshToggles(); SFX.click(); });
-document.getElementById('fsBtn').addEventListener('click', () => {
-  try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => { try { screen.orientation.lock('landscape'); } catch (e) {} }).catch(() => {}); } catch (e) {}
-});
+document.getElementById('fsBtn').addEventListener('click', () => FS.toggle());
 document.getElementById('playBtn').addEventListener('click', () => { audio(); SFX.click(); openChar(); });
 function openChar() {   // Figurenwahl, vorausgefüllt mit der gespeicherten Figur und dem Namen
   if (SAVE.char) pickedChar = SAVE.char; byId('nameIn').value = SAVE.name || ''; show('scrChar');

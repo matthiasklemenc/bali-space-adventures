@@ -60,6 +60,9 @@ input.name{font:600 20px Fredoka,sans-serif;padding:10px 16px;border-radius:14px
 body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6);text-underline-offset:4px}
 .fixedtts{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:30;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.88);font-size:22px;color:var(--ink)}
 .fixedtts.on{background:var(--gold)}
+/* Vollbild-Knopf unter dem 🔊 (nur wenn der Browser Vollbild kann, z. B. Android; iPhone kann es nicht) */
+.fixedfs{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 56px);right:max(14px,env(safe-area-inset-right));z-index:30;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75);color:var(--ink);display:none;align-items:center;justify-content:center;padding:0}
+.fixedfs.on{display:flex}.fixedfs .fsout{display:none}.fixedfs.full .fsin{display:none}.fixedfs.full .fsout{display:inline}
 .hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:70px;display:none;gap:10px;align-items:center;z-index:5;pointer-events:none}
 .hud.on{display:flex}
 .pill{background:rgba(6,20,48,.6);border-radius:999px;padding:6px 14px;font-size:19px;white-space:nowrap}

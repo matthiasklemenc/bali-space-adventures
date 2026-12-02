@@ -60,6 +60,9 @@ input.name{font:600 20px Fredoka,sans-serif;padding:10px 16px;border-radius:14px
 body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6);text-underline-offset:4px}
 .fixedtts{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:30;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.88);font-size:22px;color:var(--ink)}
 .fixedtts.on{background:var(--gold)}
+/* Vollbild-Knopf unter dem 🔊 (nur wenn der Browser Vollbild kann, z. B. Android; iPhone kann es nicht) */
+.fixedfs{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 56px);right:max(14px,env(safe-area-inset-right));z-index:30;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75);color:var(--ink);display:none;align-items:center;justify-content:center;padding:0}
+.fixedfs.on{display:flex}.fixedfs .fsout{display:none}.fixedfs.full .fsin{display:none}.fixedfs.full .fsout{display:inline}
 .hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:70px;display:none;gap:10px;align-items:center;z-index:5;pointer-events:none}
 .hud.on{display:flex}
 .pill{background:rgba(6,20,48,.6);border-radius:999px;padding:6px 14px;font-size:19px;white-space:nowrap}
@@ -211,6 +214,7 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 <body>
 <canvas id="game"></canvas>
 <button class="fixedtts" id="ttsBtn" aria-label="Vorlesen">🔊</button>
+<button class="fixedfs" id="fsFloat" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="fsin" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsout" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 
 <!-- Startbildschirm -->
 <section class="screen bgimg" id="scrTitle" style="background-image:url(assets/bg/norway_aurora.jpg)">
@@ -2039,6 +2043,26 @@ function refreshToggles() {
   document.getElementById('soundBtn').classList.toggle('on', SAVE.sound);
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === SAVE.lang));
 }
+// Vollbild: Knopf auf der Startseite (fsBtn) und kleiner Knopf oben rechts während der Spiele (fsFloat) – beide schalten rein und raus.
+const FS = (() => {
+  const d = document, el = d.documentElement, f = d.getElementById('fsFloat');
+  const can = !!(el.requestFullscreen || el.webkitRequestFullscreen) && !!(d.fullscreenEnabled || d.webkitFullscreenEnabled);   // iPhone: nein
+  const isFull = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const toggle = () => {
+    try {
+      if (isFull()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); const lock = () => { try { const p = screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch (e) {} }; if (r && r.then) r.then(lock).catch(() => {}); else lock(); }
+    } catch (e) {}
+  };
+  const upd = () => f.classList.toggle('full', isFull());
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  f.addEventListener('click', e => { e.stopPropagation(); f.blur(); toggle(); });
+  // nur zeigen, solange ein Spiel läuft (dann ist der Pause-Knopf sichtbar)
+  const pb = d.querySelector('.pausebtn');
+  const vis = () => f.classList.toggle('on', can && !!pb && pb.classList.contains('on'));
+  if (pb) new MutationObserver(vis).observe(pb, { attributes: true, attributeFilter: ['class'] }); vis();
+  return { toggle, can };
+})();
 ttsBtn.addEventListener('click', e => { e.stopPropagation(); SAVE.tts = !SAVE.tts; store(); refreshToggles(); if (!SAVE.tts) stopSpeak(); else speak(t('readAloud')); });
 
 // ---------- Startbildschirm ----------
@@ -2050,9 +2074,7 @@ function renderTitle() {
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { SFX.click(); SAVE.lang = b.dataset.lang; store(); refreshToggles(); applyTexts(); }));
 document.getElementById('soundBtn').addEventListener('click', () => { SAVE.sound = !SAVE.sound; store(); refreshToggles(); SFX.click(); });
-document.getElementById('fsBtn').addEventListener('click', () => {
-  try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => { try { screen.orientation.lock('landscape'); } catch (e) {} }).catch(() => {}); } catch (e) {}
-});
+document.getElementById('fsBtn').addEventListener('click', () => FS.toggle());
 document.getElementById('playBtn').addEventListener('click', () => { audio(); SFX.click(); openChar(); });
 function openChar() {   // Figurenwahl, vorausgefüllt mit der gespeicherten Figur und dem Namen
   if (SAVE.char) pickedChar = SAVE.char; byId('nameIn').value = SAVE.name || ''; show('scrChar');
