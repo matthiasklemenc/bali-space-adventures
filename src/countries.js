@@ -65,6 +65,65 @@ const COUNTRY_DEF = {
         good: [{ e: '🍗' }, { e: '🍅' }, { e: '🧈' }, { e: '🧅' }, { e: '🍚' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
       { id: 'tajmahal', kind: 'photo', scene: 'in_taj', stars: ['🦚', '🐘', '🐒', '🐅', '🐄', '🦜'], lys: [0.07] },
     ],
+  },  // ----- ab hier: China, Indonesien, Australien, Hawaii, Mexiko (Buchseiten 10–14) -----
+  china: {
+    photo: 'mountains',
+    sections: [
+      { id: 'wall', kind: 'run', scene: 'cn_wall', length: 13000, speed: 440, pick: '🦇', icon: '🦇', flyer: false, lys: [640], obstEmoji: ['🧱', '🏮', '🪨'] },
+      { id: 'bamboo', kind: 'catch', scene: 'cn_bamboo', time: 40, r: [16, 26], icon: '🎋', lys: [0.9], badRaw: true,
+        good: [{ e: '🎋' }, { e: '🌿' }, { e: '🍃' }, { e: '🐟' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'beijing', kind: 'memory', scene: 'cn_beijing',
+        cards: [{ e: '🍜', n: 'cn_noodles' }, { e: '🍚', n: 'it_rice' }, { e: '🥟', n: 'cn_dumplings' }, { e: '🏮', n: 'cn_lantern' }, { e: '🐉', n: 'cn_dragon' }, { e: '🐼', n: 'cn_panda' }] },
+      { id: 'newyear', kind: 'chase', scene: 'cn_newyear', time: 40, r: [40, 55], icon: '🐲', target: '🐲', touch: '🧧', targetSize: 66, lys: [0.85], flee: [4, 7], combo: true },   // kleine Glücksdrachen, Kai bringt jedem einen roten Umschlag
+      { id: 'mountains', kind: 'photo', scene: 'cn_mountains', stars: ['🐼', '🐒', '🦇', '🦜', '🦌', '🐿️'], lys: [0.07] },
+    ],
+  },
+  indonesia: {
+    photo: 'komodo',
+    sections: [
+      { id: 'monkeys', kind: 'chase', scene: 'id_monkeys', time: 40, r: [40, 55], icon: '🐒', target: '🐒', touch: '🍌', targetSize: 66, lys: [0.85], flee: [4, 7], combo: true },   // Affenwald Ubud: Affen kommen von den Bäumen, Kai bringt Früchte
+      { id: 'bakso', kind: 'catch', scene: 'id_bakso', time: 40, r: [16, 26], icon: '🍜', lys: [0.9], badRaw: true,
+        good: [{ e: '🍜' }, { e: '🧆' }, { e: '🥚' }, { e: '🥬' }, { e: '🧅' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'uluwatu', kind: 'run', scene: 'id_uluwatu', length: 13000, speed: 440, pick: '🌺', icon: '🌺', flyer: false, lys: [640], obstEmoji: ['🪨', '🐒', '🪵'] },
+      { id: 'rajaampat', kind: 'swim', scene: 'id_reef', length: 12000, speed: 360, pick: '🐚', icon: '🐚', hazards: ['🪼', '🐡'], lys: [700] },
+      { id: 'komodo', kind: 'photo', scene: 'id_komodo', stars: ['🦎', '🐒', '🦜', '🐗', '🦌', '🐢'], lys: [0.07] },
+    ],
+  },
+  australia: {
+    photo: 'reef',
+    sections: [
+      { id: 'outback', kind: 'run', scene: 'au_outback', length: 13000, speed: 450, pick: '🪃', icon: '🪃', flyer: false, lys: [640], obstEmoji: ['🪨', '🪵', '🐍'] },
+      { id: 'animals', kind: 'memory', scene: 'au_animals',
+        cards: [{ e: '🦘', n: 'au_kangaroo' }, { e: '🐨', n: 'au_koala' }, { e: '🦎', n: 'au_lizard' }, { e: '🐍', n: 'it_snake' }, { e: '🦜', n: 'au_cockatoo' }, { e: '🐊', n: 'au_croc' }] },
+      { id: 'opera', kind: 'catch', scene: 'au_opera', time: 40, r: [16, 26], icon: '🎻', lys: [0.9], badRaw: true,
+        good: [{ e: '🎻' }, { e: '🥁' }, { e: '🎺' }, { e: '🎷' }, { e: '🎸' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'kangaroos', kind: 'chase', scene: 'au_bush', time: 40, r: [40, 55], icon: '🦘', target: '🦘', touch: '+1', targetSize: 74, lys: [0.85], flee: [4, 7], combo: true },
+      { id: 'reef', kind: 'photo', scene: 'au_reef', stars: ['🐢', '🐠', '🐙', '🦈', '🐬', '🐡'], lys: [0.07] },
+    ],
+  },
+  hawaii: {
+    photo: 'volcano',
+    sections: [
+      { id: 'surf', kind: 'run', scene: 'hi_surf', length: 13000, speed: 470, pick: '🌺', icon: '🌺', flyer: false, lys: [640], obstEmoji: ['🪨', '🪸', '🐡'], rider: 'kai_surf' },   // Kai surft (Platzhalter: Surfbrett gezeichnet)
+      { id: 'aloha', kind: 'memory', scene: 'hi_beach',
+        cards: [{ e: '🌺', n: 'hi_hibiscus' }, { e: '🍍', n: 'hi_pineapple' }, { e: '🥥', n: 'hi_coconut' }, { e: '🏄', n: 'hi_surfer' }, { e: '🐢', n: 'hi_turtle' }, { e: '🌋', n: 'hi_volcano' }] },
+      { id: 'manta', kind: 'swim', scene: 'hi_snorkel', length: 12000, speed: 360, pick: '🐠', icon: '🐠', hazards: ['🪼'], manta: true, lys: [700] },
+      { id: 'fruit', kind: 'catch', scene: 'hi_market', time: 40, r: [16, 26], icon: '🍍', lys: [0.9], badRaw: true,
+        good: [{ e: '🍍' }, { e: '🥥' }, { e: '🍌' }, { e: '🥭' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'volcano', kind: 'photo', scene: 'hi_volcano', stars: ['🐢', '🐬', '🐋', '🦀', '🦜', '🐠'], lys: [0.07] },
+    ],
+  },
+  mexico: {
+    photo: 'whales',
+    sections: [
+      { id: 'tulum', kind: 'chase', scene: 'mx_tulum', time: 40, r: [40, 55], icon: '⚽', target: '⚽', touch: '⚽', targetSize: 56, lys: [0.85], flee: [4, 7], combo: true, bike: { sprite: 'crab', emoji: '🦀', size: 80 } },   // Fussball am Strand mit Luna; ein Krebs krabbelt quer über den Strand
+      { id: 'guacamole', kind: 'catch', scene: 'mx_kitchen', time: 40, r: [16, 26], icon: '🥑', lys: [0.9], badRaw: true,
+        good: [{ e: '🥑' }, { e: '🍅' }, { e: '🧅' }, { e: '🌶️' }, { e: '🍋' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'cenote', kind: 'swim', scene: 'mx_cenote', length: 11000, speed: 330, pick: '💎', icon: '💎', cave: true, goal: 'chest', lys: [700] },   // Tropfsteinhöhle unter Wasser, am Ende der Schatz
+      { id: 'muertos', kind: 'memory', scene: 'mx_muertos',
+        cards: [{ e: '💀', n: 'mx_catrina' }, { e: '🌼', n: 'mx_marigold' }, { e: '🍞', n: 'mx_pan' }, { e: '🕯️', n: 'mx_candle' }, { e: '🎸', n: 'mx_guitar' }, { e: '🌮', n: 'mx_taco' }] },
+      { id: 'whales', kind: 'photo', scene: 'mx_whales', stars: ['🐋', '🐳', '🐬', '🐢', '🦭', '🦈'], lys: [0.07] },
+    ],
   },
 };
 // Welche Länder auf der Reisekarte offen sind (Reihenfolge wie COUNTRY_IDS). Norwegen + alle mit Einstellungen oben.

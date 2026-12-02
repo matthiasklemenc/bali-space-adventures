@@ -15,6 +15,7 @@ const Mini = (function () {
   // ---------- Kai (läuft, springt) ----------
   function kaiNew(x) { return { x, y: GY, vx: 0, vy: 0, ground: true, face: 1, dist: 0, blink: 0 }; }
   function kaiFrame(k) {
+    if (D && D.rider && IMG[D.rider]) { const R = IMG[D.rider].frames; return R[Math.floor(k.dist / 40) % R.length]; }   // z. B. Kai auf dem Surfbrett (Hawaii)
     const J = IMG.kai_jump.frames;
     if (!k.ground) return k.vy < -420 ? J[2] : k.vy < -120 ? J[3] : k.vy < 160 ? J[4] : J[5];
     if (Math.abs(k.vx) < 30) return IMG.kai_stand.frames[0];
@@ -292,6 +293,7 @@ const Mini = (function () {
       for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
       // Ziel
       if (S.len > L && S.len < R) { ctx.fillStyle = '#fff'; ctx.fillRect(S.len, GY - 200, 10, 200); emoji('🏁', S.len + 40, GY - 150, 70); }
+      if (D.rider && !IMG[D.rider]) drawBoard(S.kai, now);   // Platzhalter: Surfbrett unter Kai, bis das Bild da ist
       drawKai(S.kai); drawFloats();
       ctx.restore();
       lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
@@ -300,7 +302,13 @@ const Mini = (function () {
       byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
     },
   };
-  function hurt() { const k = S.kai; if (k.blink > 0) return; S.hits++; k.blink = 1.1; SFX.hit(); const l = Math.min(3, S.score); S.score -= l; float(l ? '−' + l : t('ouch'), k.x, k.y - 200, '#ff8a8a'); }
+  function drawBoard(k, now) {
+    const y = k.y + 4 + Math.sin(now / 180) * 3;
+    ctx.save(); ctx.translate(k.x, y); ctx.rotate(-0.04); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(0, 0, 95, 13, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ff6b3d'; ctx.fillRect(-95, -2, 190, 4); ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(k.x - 90 - i * 18, y + 8 - Math.abs(Math.sin(now / 120 + i)) * 10, 7 - i, 0, 7); ctx.fill(); }
+  }
+  function hurt() { const k = S.kai; if (k.blink > 0) return; S.hits++; k.blink = 1.1; SFX.hit(); const l = Math.min(3, S.score); S.score -= l; float(l ? '−' + l : t('ouch'), k.x, Math.max(70, k.y - 200), '#ff8a8a'); }
   function drawObstacle(o) {
     const art = D.obstacles && IMG[D.obstacles[o.kind % D.obstacles.length]];
     if (art) { drawSprite(art.frames[0], o.x, GY + 4, false, 1, o.h * 1.25 / art.frames[0].h); return; }
@@ -415,9 +423,111 @@ const Mini = (function () {
   addEventListener('resize', layoutMem);
 
   // =====================================================================
+  // SWIM: Kai taucht/schnorchelt von allein nach rechts, mit ⬆/⬇ hoch und runter, sammelt Dinge,
+  // weicht Quallen & Co. aus (Raja Ampat, Hawaii). cave: true = Tropfsteinhöhle mit Stalaktiten oben und Stalagmiten unten (Cenote).
+  // =====================================================================
+  const WT = 130;   // Wasseroberfläche (oben)
+  const swim = {
+    btn: [{ ic: '⬇', lb: 'btnDown' }, { ic: '⬆', lb: 'btnUp' }], move: false, canvas: true, down: true,
+    setup() {
+      const L = D.length || 12000, hz = D.hazards || ['🪼']; S.len = L; S.t = 0; S.hits = 0;
+      const k = S.kai = kaiNew(200); k.y = (WT + GY) / 2; k.vy = 0; k.vx = D.speed || 360;
+      S.haz = []; S.pick = []; S.rocks = [];
+      let x = 1000, i = 0;
+      while (x < L - 600) {
+        let mid;
+        if (D.cave) {   // abwechselnd ein Tropfstein von oben bzw. von unten, Sammelsachen im freien Teil
+          const top = i % 2 === 0, h = 180 + rnd(i * 1.7 + 2) * 120; S.rocks.push({ x, top, h, w: 150 });
+          mid = top ? (WT + h + GY) / 2 + 20 : (WT + GY - h) / 2 - 20;
+          if (D.hazards && rnd(i * 4.1) < 0.35) S.haz.push({ x: x + 260, y: (WT + GY) / 2, ph: rnd(i) * 6, e: hz[i % hz.length], amp: 120 });
+        } else {
+          mid = WT + 90 + rnd(i * 2.9 + 1) * (GY - WT - 180);
+          if (rnd(i * 2.3 + 1) < 0.75) S.haz.push({ x: x + 40, y: WT + 90 + rnd(i * 5.1) * (GY - WT - 180), ph: rnd(i) * 6, e: hz[i % hz.length], amp: 40 + rnd(i * 3) * 60 });
+        }
+        for (let j = 0; j < 4; j++) S.pick.push({ x: x - 200 + j * 90 + (D.cave ? 0 : -60), y: mid + Math.sin(j * 1.3 + i) * 40 });
+        x += (D.cave ? 600 : 520) + rnd(i * 1.3) * 300; i++;
+      }
+      S.coins = []; for (let j = 0; j < COINS; j++) { const cx = 1500 + (L - 2400) * (j + 0.5) / COINS; S.coins.push({ id: coinId(j), x: cx, y: WT + 70 + rnd(j * 7.7) * 120 }); }
+      S.bub = []; S.total = S.pick.length;
+    },
+    update(dt) {
+      const k = S.kai; S.t += dt; k.blink = Math.max(0, k.blink - dt);
+      for (const b of S.bub) { b.y -= 70 * dt; b.x += Math.sin(S.t * 4 + b.p) * 20 * dt; b.t += dt; }
+      S.bub = S.bub.filter(b => b.t < 2.5 && b.y > WT);
+      if (Math.random() < dt * 3) S.bub.push({ x: k.x + 70, y: k.y - 10, p: Math.random() * 6, t: 0, r: 3 + Math.random() * 5 });
+      if (S.done) { k.x += k.vx * dt; S.doneT += dt; if (S.doneT > 1.4) finish(); return; }
+      const tv = INPUT.act ? -320 : INPUT.duck ? 320 : 50;   // ohne Taste sinkt Kai ganz langsam
+      k.vy += (tv - k.vy) * Math.min(1, dt * 5); k.y = Math.max(WT + 45, Math.min(GY - 40, k.y + k.vy * dt));
+      k.x += k.vx * dt; k.dist += k.vx * dt;
+      for (const h of S.haz) { const hy = h.y + Math.sin(S.t * 1.8 + h.ph) * h.amp; if (!h.hit && Math.abs(h.x - k.x) < 64 && Math.abs(hy - k.y) < 44) { h.hit = true; hurt(); } }
+      for (const r of S.rocks) {
+        const d = Math.abs(k.x + 40 - r.x); if (d > r.w / 2) continue;
+        const hh = r.h * (1 - d / (r.w / 2));   // Höhe des Tropfsteins an dieser Stelle (Spitze in der Mitte)
+        if (!r.hit && (r.top ? k.y - 28 < WT + hh : k.y + 28 > GY - hh)) { r.hit = true; hurt(); }
+      }
+      for (const p of S.pick) if (!p.got && Math.abs(p.x - k.x) < 60 && Math.abs(p.y - k.y) < 48) { p.got = true; S.score++; tone(1400 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const c of S.coins) if (!coinTaken(c.id) && Math.abs(c.x - k.x) < 60 && Math.abs(c.y - k.y) < 50 && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
+    },
+    draw(now) {
+      const k = S.kai, cam = k.x - VW * 0.25; drawScene(D.scene, cam, now, 0.5);
+      ctx.save(); ctx.translate(-cam, 0);
+      const L = cam - 200, R = cam + VW + 200;
+      if (D.manta) for (let mx = 1600; mx < S.len; mx += 3200) { const x = mx + Math.sin(now / 3000 + mx) * 300 + (k.x - mx) * 0.55; if (x > L - 300 && x < R + 300) drawManta(x, WT + 150 + Math.sin(now / 1400 + mx) * 40, now); }   // grosser Manta gleitet im Hintergrund vorbei
+      for (const r of S.rocks) if (r.x > L && r.x < R) drawStalactite(r);
+      for (const p of S.pick) if (!p.got && p.x > L && p.x < R) emoji(D.pick || '🐚', p.x, p.y + 24 + Math.sin(now / 300 + p.x) * 5, 48);
+      for (const h of S.haz) if (!h.hit && h.x > L && h.x < R) emoji(h.e, h.x, h.y + 36 + Math.sin(S.t * 1.8 + h.ph) * h.amp, 74, Math.sin(now / 400 + h.ph) * 0.15);
+      for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      if (S.len > L && S.len < R + 200) drawGoal(S.len + 120, now);
+      ctx.fillStyle = 'rgba(255,255,255,.6)'; for (const b of S.bub) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }
+      drawSwimmer(k, now); drawFloats();
+      ctx.restore();
+      lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
+      byId('hudTime').textContent = `${D.icon || D.pick || '🐚'} ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, k.x / S.len * 100) + '%';
+    },
+  };
+  function drawSwimmer(k, now) {   // eigenes Bild 'kai_swim' (schwimmt nach rechts), sonst das Stehbild flach gelegt + Taucherbrille
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, tilt = Math.max(-0.35, Math.min(0.35, k.vy / 900));
+    const A = IMG.kai_swim;
+    if (A) { const f = A.frames[Math.floor(now / 110) % A.frames.length]; ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(tilt); drawSprite(f, 0, f.h / 2, false, vis); ctx.restore(); return; }
+    ctx.save(); ctx.globalAlpha = vis; ctx.translate(k.x, k.y); ctx.rotate(Math.PI / 2 + tilt + Math.sin(now / 200) * 0.05);
+    drawSprite(IMG.kai_stand.frames[0], 0, 85, false, vis); ctx.restore();
+    ctx.save(); ctx.globalAlpha = vis; emoji('🤿', k.x + 72, k.y + 20, 38); ctx.restore();
+  }
+  function drawManta(x, y, now) {   // Platzhalter-Manta (bis ein Bild da ist): breite Flügel, die langsam schlagen
+    const A = IMG.manta; if (A) { drawSprite(A.frames[Math.floor(now / 160) % A.frames.length], x, y + 60, false, 0.85); return; }
+    const f = Math.sin(now / 500) * 26;
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = '#2c3e5c';
+    ctx.beginPath(); ctx.moveTo(x + 120, y); ctx.quadraticCurveTo(x + 20, y - 40 - f, x - 150, y - 70 - f); ctx.quadraticCurveTo(x - 60, y - 10, x - 90, y);
+    ctx.quadraticCurveTo(x - 60, y + 10, x - 150, y + 60 + f * 0.4); ctx.quadraticCurveTo(x + 20, y + 30, x + 120, y); ctx.fill();
+    ctx.strokeStyle = '#2c3e5c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 90, y); ctx.quadraticCurveTo(x - 160, y + 10, x - 230, y - 6); ctx.stroke();
+    ctx.fillStyle = '#e9eef5'; ctx.beginPath(); ctx.ellipse(x + 60, y + 6, 22, 6, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + 98, y - 8, 4, 0, 7); ctx.fill(); ctx.restore();
+  }
+  function drawStalactite(r) {   // Tropfstein: Spitze zeigt zur Mitte der Höhle
+    const y0 = r.top ? WT - 40 : GY + 80, y1 = r.top ? WT + r.h : GY - r.h, w = r.w / 2;
+    const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#5c4a3a'); g.addColorStop(1, '#b39a7c');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(r.x - w, y0); ctx.quadraticCurveTo(r.x - w * 0.3, (y0 + y1) / 2, r.x, y1); ctx.quadraticCurveTo(r.x + w * 0.3, (y0 + y1) / 2, r.x + w, y0); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(r.x - w * 0.4, y0); ctx.lineTo(r.x - 4, y1 + (r.top ? -20 : 20)); ctx.stroke();
+  }
+  function drawGoal(x, now) {   // Ziel unter Wasser: Schatz (Cenote) oder Fahne
+    if (D.goal === 'chest') {
+      ctx.fillStyle = '#7a4a1e'; ctx.beginPath(); ctx.roundRect(x - 60, GY - 70, 120, 70, 10); ctx.fill();
+      ctx.fillStyle = '#9a5f28'; ctx.beginPath(); ctx.roundRect(x - 64, GY - 105, 128, 42, [24, 24, 6, 6]); ctx.fill();
+      ctx.fillStyle = '#e8b84a'; ctx.fillRect(x - 64, GY - 68, 128, 8); ctx.fillRect(x - 8, GY - 80, 16, 26);
+      const gl = 0.5 + 0.5 * Math.sin(now / 250); ctx.fillStyle = `rgba(255,220,90,${0.25 + gl * 0.3})`; ctx.beginPath(); ctx.ellipse(x, GY - 105, 90, 30, 0, 0, 7); ctx.fill();
+      emoji('💎', x - 30, GY - 98, 34); emoji('👑', x + 20, GY - 102, 38);
+      return;
+    }
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - 60, WT + 40, 8, GY - WT - 40); emoji('🏁', x - 20, WT + 120, 70);
+  }
+
+  // =====================================================================
   // Ablauf (für alle Arten gleich)
   // =====================================================================
-  const KINDS = { chase, catch: catcher, run: runner, photo, memory };
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim };
   let K = null;
   function loop(now) {
     if (!running) return;
@@ -437,7 +547,7 @@ const Mini = (function () {
     byId('hud').classList.toggle('on', on); byId('pauseBtn').classList.toggle('on', on);
     byId('movePad').classList.toggle('on', on && !!K.move);
     byId('actBtn').classList.toggle('on', on && !K.noAct && !K.dom);
-    byId('duckBtn').classList.toggle('on', on && !!K.both && false);
+    byId('duckBtn').classList.toggle('on', on && !!K.down);   // ⬇-Knopf nur beim Tauchen
     if (!on) { hudCoins(); Lys.hide(); byId('memGrid').classList.remove('on'); byId('memGrid').innerHTML = ''; }
     cv.style.display = on ? 'block' : 'none'; applyTexts();
   }
@@ -469,7 +579,7 @@ const Mini = (function () {
   }
   function rating() {
     if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
-    const max = D.kind === 'run' ? S.total : D.kind === 'photo' ? S.total : null;
+    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
   }

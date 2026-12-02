@@ -8,7 +8,8 @@ So geht's:
 3. Claude Bescheid geben → Claude stellt frei, baut ein und zeigt eine Vorschau.
 
 Solange ein Bild fehlt, zeigt das Spiel einen gezeichneten Platzhalter (unten links steht „Platzhalter: …“).
-Reihenfolge: zuerst **Frankreich** (A + B), dann die Vorgeschichte (C), dann die anderen Länder (D).
+Reihenfolge: zuerst **Frankreich** (A + B), dann die Vorgeschichte (C), dann die anderen Länder (D, E).
+**Erledigt (02.12.):** Frankreich A1–A5, Taube + Gehen, Biene, Bäcker-Fahrrad, Kai rutscht aus, Kai Salto · Italien: Markusplatz, Tauben Venedig, Tourist. Diese Bilder liegen in `Game Assets\Frankreich` bzw. `Game Assets\Italien` (nicht in `backgrounds`).
 
 ---
 
@@ -115,3 +116,223 @@ Immer den **gemeinsamen Anfang** davorsetzen. Kurzbeschreibung reicht, z. B. „
 - **`in_street.png`** – Motiv: Indische Gasse mit bunten Häusern, Körben und Tontöpfen. Unten flacher Weg.
 - **`in_kitchen.png`** – Motiv: Bunte indische Küche, Töpfe mit Curry, Gewürzschalen, Fenster. Unten Fliesenboden.
 - **`in_taj.png`** – Motiv: Der Taj Mahal aus weissem Marmor, davor das lange Wasserbecken und Zypressen. Unten flacher, heller Weg.
+
+---
+
+## E – China, Indonesien, Australien, Hawaii, Mexiko: Hintergründe
+
+Jeder Prompt ist komplett (gemeinsamer Anfang schon drin). Speichern im Länder-Ordner unter `Game Assets\<Land>\` mit genau dem angegebenen Namen – dann findet `tools/make_bg.py` das Bild automatisch.
+Unterwasser-Bilder: das Spiel zeichnet Kai, Muscheln, Quallen und (in der Cenote) die Tropfsteine selbst – darum im Bild keine Tiere bzw. Tropfsteine nur weit hinten.
+
+### China
+
+**`Game Assets\China\Background - Chinesische Mauer.png`** (`cn_wall`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Die Chinesische Mauer schlängelt sich über grüne Berge, mit Wachtürmen aus Stein und Nebel in den Tälern, blauer Himmel mit Wolken. Vorne verläuft der breite, flache Weg oben auf der Mauer quer durch das ganze Bild, mit Zinnen am hinteren Rand. Auf diesem Weg läuft die Spielfigur.
+```
+
+**`Game Assets\China\Background - Bambuswald.png`** (`cn_bamboo`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Ein ruhiger Bambuswald in China mit hohen grünen Bambusstangen, weichem Sonnenlicht und Nebel. In der Mitte, etwas weiter hinten, sitzt eine Panda-Mama mit ihrem Baby und frisst Bambus. Unten ein flacher Waldboden mit Moos.
+```
+
+**`Game Assets\China\Background - Markt in Peking.png`** (`cn_beijing`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Ein bunter Markt in Peking mit roten Laternen, Ständen voller Nudeln, Teigtaschen und Reis, alte chinesische Häuser mit geschwungenen Dächern. Das Bild darf ruhig voll sein.
+```
+
+**`Game Assets\China\Background - Neujahrsfest.png`** (`cn_newyear`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Abend beim Chinesischen Neujahrsfest: eine Strasse mit Ketten aus roten Laternen, buntes Feuerwerk am violetten Himmel, chinesische Häuser mit geschwungenen Dächern, weiter hinten ein roter Löwentanz-Drache. Unten ein heller, freier Steinboden.
+```
+
+**`Game Assets\China\Background - Halleluja-Berge.png`** (`cn_mountains`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Die Halleluja-Berge in Zhangjiajie: hohe, schmale Felssäulen mit grünen Bäumen oben drauf, dazwischen Nebel und Wolken, blauer Himmel. Unten eine flache Aussichtsplattform aus hellem Stein.
+```
+
+### Indonesien
+
+**`Game Assets\Indonesien\Background - Affenwald Ubud.png`** (`id_monkeys`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Der Affenwald in Ubud auf Bali: dichter grüner Dschungel, alte moosbewachsene Steinfiguren und Treppen eines Tempels, Lianen, Sonnenstrahlen. Keine Affen. Unten ein flacher Weg aus Steinplatten.
+```
+
+**`Game Assets\Indonesien\Background - Bakso-Imbiss.png`** (`id_bakso`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Ein kleiner, bunter Strassen-Imbiss (Warung) in Indonesien mit Holztheke, grossen dampfenden Suppentöpfen, Schüsseln und Gewürzen, draussen Palmen. Unten ein flacher Holzboden.
+```
+
+**`Game Assets\Indonesien\Background - Tempel Uluwatu.png`** (`id_uluwatu`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Der Weg zum Tempel Uluwatu auf Bali: hohe Klippen über dem tiefblauen Meer, balinesische Tempeltore aus grauem Stein, blühende Frangipani-Bäume. Unten ein heller, flacher Steinweg.
+```
+
+**`Game Assets\Indonesien\Background - Raja Ampat unter Wasser.png`** (`id_reef`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Unter Wasser in Raja Ampat: bunte Korallenriffe, klares türkisblaues Wasser, Sonnenstrahlen fallen von der Wasseroberfläche schräg herein. Ganz oben ein schmaler Streifen Wasseroberfläche, ganz unten heller Sandboden mit Korallen. Höchstens ein paar winzige Fischschwärme weit hinten.
+```
+
+**`Game Assets\Indonesien\Background - Insel Komodo.png`** (`id_komodo`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Die Insel Komodo: trockene grüne Hügel, ein Strand mit rosafarbenem Sand, türkises Meer, ein paar Palmen. Keine Tiere. Unten ein flacher Sandweg.
+```
+
+### Australien
+
+**`Game Assets\Australien\Background - Outback.png`** (`au_outback`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Das rote australische Outback: roter Sand, trockene Büsche, ein paar Eukalyptusbäume, weit hinten der grosse rote Felsen Uluru, blauer Himmel. Unten ein flacher roter Sandweg.
+```
+
+**`Game Assets\Australien\Background - Australischer Busch.png`** (`au_animals`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Ein sonniger australischer Busch mit Eukalyptusbäumen, Felsen und einem kleinen Wasserloch. Das Bild darf ruhig voll sein.
+```
+
+**`Game Assets\Australien\Background - Opernhaus Sydney.png`** (`au_opera`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Abend am Hafen von Sydney: das Opernhaus mit seinen weissen Segeldächern leuchtet, dahinter die Harbour Bridge, die Lichter spiegeln sich im Wasser, dunkelblauer Himmel. Unten eine flache Promenade.
+```
+
+**`Game Assets\Australien\Background - Grasland.png`** (`au_bush`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Weites australisches Grasland mit Eukalyptusbäumen, roten Felsen und blauem Himmel. Keine Tiere. Unten eine flache Wiese.
+```
+
+**`Game Assets\Australien\Background - Great Barrier Reef.png`** (`au_reef`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Unter Wasser am Great Barrier Reef: grosse, bunte Korallen in vielen Farben, klares blaues Wasser, Sonnenstrahlen von oben. Ganz oben ein schmaler Streifen Wasseroberfläche, unten heller Sandboden. Keine Fische.
+```
+
+### Hawaii
+
+**`Game Assets\Hawaii\Background - Surfwellen.png`** (`hi_surf`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Das Meer vor Hawaii mit grossen türkisen Wellen, weit hinten grüne Berge, ein Strand mit Palmen. Unten ein flacher Streifen Wasser, auf dem die Spielfigur surft.
+```
+
+**`Game Assets\Hawaii\Background - Strand Hawaii.png`** (`hi_beach`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Ein Traumstrand auf Hawaii mit Palmen, Hibiskusblüten, Surfbrettern im Sand und türkisem Meer. Das Bild darf ruhig voll sein.
+```
+
+**`Game Assets\Hawaii\Background - Schnorcheln Hawaii.png`** (`hi_snorkel`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Unter Wasser vor Hawaii: schwarze Lavafelsen mit Korallen und Seegras, klares blaues Wasser, Sonnenstrahlen von oben. Ganz oben ein schmaler Streifen Wasseroberfläche, unten heller Sandboden. Keine Tiere.
+```
+
+**`Game Assets\Hawaii\Background - Obststand am Strand.png`** (`hi_market`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Ein kleiner Obststand am Strand von Hawaii mit Ananas, Kokosnüssen, Bananen und Mangos, Palmen, Meer im Hintergrund. Unten flacher Sand.
+```
+
+**`Game Assets\Hawaii\Background - Vulkan Kilauea.png`** (`hi_volcano`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Die Küste vor dem Vulkan Kilauea: glühende Lava fliesst ins Meer, Dampfwolken steigen auf, Abendhimmel in Orange und Violett. Unten ein flacher Strand aus schwarzem Lavasand.
+```
+
+### Mexiko
+
+**`Game Assets\Mexiko\Background - Strand von Tulum.png`** (`mx_tulum`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Der Strand von Tulum in Mexiko: weisser Sand, türkises Meer, Palmen, oben auf der Klippe die alte Maya-Ruine. Unten flacher weisser Sand.
+```
+
+**`Game Assets\Mexiko\Background - Mexikanische Küche.png`** (`mx_kitchen`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Eine bunte mexikanische Küche mit Talavera-Fliesen, auf dem Tisch ein Molcajete aus dunklem Vulkanstein, Tontöpfe, Avocados und Chilis, bunte Papierfähnchen (Papel picado) an der Decke. Unten ein flacher Fliesenboden.
+```
+
+**`Game Assets\Mexiko\Background - Cenote unter Wasser.png`** (`mx_cenote`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Eine Unterwasser-Höhle in einer Cenote: dunkles türkises Wasser, helle Lichtstrahlen fallen durch ein Loch in der Decke, Tropfsteine nur weit hinten. Oben eine felsige Höhlendecke, unten ein flacher, felsiger Boden.
+```
+
+**`Game Assets\Mexiko\Background - Día de Muertos.png`** (`mx_muertos`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Eine Strasse am Abend des Día de Muertos: bunte Papierfähnchen (Papel picado), orange Cempasúchil-Blumen, Kerzen, ein Altar mit Pan de muerto, fröhliche Farben. Das Bild darf ruhig voll sein.
+```
+
+**`Game Assets\Mexiko\Background - Wale beobachten.png`** (`mx_whales`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein, damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Das Meer vor der Küste von Mexiko an einem sonnigen Tag: tiefblaues Wasser, ein kleines Boot mit Menschen weiter hinten, Berge an der Küste in der Ferne. Keine Wale. Unten ruhiges, flaches Meer.
+```
+
+---
+
+## F – Neue Figuren (optional, bis dahin zeichnet das Spiel Platzhalter)
+
+Für Kai immer `Game Assets\Kai\KAI Charactersheet 01.png` mit hochladen. Nach dem Speichern Claude Bescheid geben – Claude schneidet aus und trägt die Sprites ein.
+
+**F1 `Game Assets\Hawaii\Kai taucht.png`** – Kai schwimmt/taucht (Raja Ampat, Mantas, Cenote)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Junge wie auf dem hochgeladenen Bild: gleiches Gesicht, gleiche Haare, gleiche Kleidung, gleiche Grösse und gleicher Stil, aber ohne Rucksack und mit einer Taucherbrille und einem Schnorchel. Er schwimmt waagrecht unter Wasser nach rechts, Kopf rechts, Beine links. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand – ein Schwimmzyklus: die Beine strampeln und die Arme machen Schwimmbewegungen in 4 Phasen. Keine Schrift, keine Blasen, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. In der Figur darf kein Grün vorkommen.
+```
+
+**F2 `Game Assets\Hawaii\Kai surft.png`** – Kai auf dem Surfbrett (Hawaii, Abschnitt 1)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Junge wie auf dem hochgeladenen Bild: gleiches Gesicht, gleiche Haare, gleiche Kleidung, gleiche Grösse und gleicher Stil, aber ohne Rucksack und barfuss. Er steht auf einem gelben Surfbrett und surft nach rechts, Knie leicht gebeugt, Arme zur Seite für das Gleichgewicht, fröhliches Gesicht. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand: leicht unterschiedliche Körperhaltungen beim Balancieren (wie eine kleine Wackel-Animation). Das Brett ist in allen 4 Bildern auf derselben Höhe. Kein Wasser, keine Schrift, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. In der Figur und im Brett darf kein Grün vorkommen.
+```
+
+**F3 `Game Assets\Hawaii\Manta.png`** – Mantarochen (gleitet im Hintergrund vorbei)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Ein grosser, freundlicher Mantarochen mit dunkelblauem Rücken, weissem Bauch, breiten Flügeln und langem dünnem Schwanz, sanftes Lächeln. Ansicht von schräg oben, schwimmt nach rechts. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand – ein Flügelschlag: Flügel oben, Mitte, unten, Mitte. Keine Schrift, keine Blasen, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Im Tier darf kein Grün vorkommen.
+```
+
+**F4 `Game Assets\Mexiko\Krebs.png`** – Krebs am Strand von Tulum (statt Fahrrad)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Ein lustiger roter Strandkrebs mit grossen Scheren und Stielaugen, frecher Blick. Seitenansicht, er krabbelt schnell nach rechts. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand – ein Krabbelzyklus mit 4 verschiedenen Beinstellungen, die Scheren schnappen. Alle 4 Bilder stehen auf derselben Höhe. Keine Schrift, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Im Tier darf kein Grün vorkommen.
+```
+
+Später möglich (jetzt Emojis): Glücksdrachen (China), Affen (Indonesien), Kängurus (Australien) – je stehen/hüpfen/weglaufen wie die Tauben.

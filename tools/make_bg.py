@@ -42,6 +42,32 @@ BG = {
     'in_street': 'in_street.png',
     'in_kitchen': 'in_kitchen.png',
     'in_taj': 'in_taj.png',   # Trollwald: links bis Mitte der grossen Tanne weg -> Spiel hängt das Bild abwechselnd normal/gespiegelt an (keine Naht)
+    # China, Indonesien, Australien, Hawaii, Mexiko: Bilder in den Länder-Ordnern (Namen siehe GRAFIKEN_PROMPTS.md, Teil E)
+    'cn_wall': '../China/Background - Chinesische Mauer.png',
+    'cn_bamboo': '../China/Background - Bambuswald.png',
+    'cn_beijing': '../China/Background - Markt in Peking.png',
+    'cn_newyear': '../China/Background - Neujahrsfest.png',
+    'cn_mountains': '../China/Background - Halleluja-Berge.png',
+    'id_monkeys': '../Indonesien/Background - Affenwald Ubud.png',
+    'id_bakso': '../Indonesien/Background - Bakso-Imbiss.png',
+    'id_uluwatu': '../Indonesien/Background - Tempel Uluwatu.png',
+    'id_reef': '../Indonesien/Background - Raja Ampat unter Wasser.png',
+    'id_komodo': '../Indonesien/Background - Insel Komodo.png',
+    'au_outback': '../Australien/Background - Outback.png',
+    'au_animals': '../Australien/Background - Australischer Busch.png',
+    'au_opera': '../Australien/Background - Opernhaus Sydney.png',
+    'au_bush': '../Australien/Background - Grasland.png',
+    'au_reef': '../Australien/Background - Great Barrier Reef.png',
+    'hi_surf': '../Hawaii/Background - Surfwellen.png',
+    'hi_beach': '../Hawaii/Background - Strand Hawaii.png',
+    'hi_snorkel': '../Hawaii/Background - Schnorcheln Hawaii.png',
+    'hi_market': '../Hawaii/Background - Obststand am Strand.png',
+    'hi_volcano': '../Hawaii/Background - Vulkan Kilauea.png',
+    'mx_tulum': '../Mexiko/Background - Strand von Tulum.png',
+    'mx_kitchen': '../Mexiko/Background - Mexikanische Küche.png',
+    'mx_cenote': '../Mexiko/Background - Cenote unter Wasser.png',
+    'mx_muertos': '../Mexiko/Background - Día de Muertos.png',
+    'mx_whales': '../Mexiko/Background - Wale beobachten.png',
 }
 SRC = sys.argv[1]; ONLY = sys.argv[2:]
 for name, fn in BG.items():

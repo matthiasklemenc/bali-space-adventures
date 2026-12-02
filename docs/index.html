@@ -1309,6 +1309,470 @@ Object.assign(TEXT.es, {
   lys_india_tajmahal_a: 'El Taj Mahal es un edificio precioso de mármol blanco. Un rey lo mandó construir para su amada reina; por eso es un símbolo del amor.',
 });
 
+// ---- i18n_more3.js ----
+// ===== Texte: China, Indonesien, Australien, Hawaii, Mexiko (Deutsch, Englisch, Spanisch) =====
+// Fakten so weit möglich aus dem Buch (Seiten 10–14). Was nicht aus dem Buch ist und nicht online geprüft wurde, steht in PLAN_LAENDER.md.
+Object.assign(TEXT.de, {
+  help_swim: "{name} schwimmt von allein. Halte ⬆ (oder die Leertaste) zum Hochschwimmen und ⬇ zum Abtauchen. Sammle so viel du kannst und weich den Hindernissen aus! Jeder Zusammenstoss kostet 3 Punkte.",
+  cn_noodles: "Nudeln", cn_dumplings: "Teigtaschen", cn_lantern: "Laterne", cn_dragon: "Drache", cn_panda: "Panda",
+  au_kangaroo: "Känguru", au_koala: "Koala", au_lizard: "Blauzungenskink", au_cockatoo: "Kakadu", au_croc: "Krokodil",
+  hi_hibiscus: "Hibiskus", hi_pineapple: "Ananas", hi_coconut: "Kokosnuss", hi_surfer: "Surfer", hi_turtle: "Meeresschildkröte", hi_volcano: "Vulkan",
+  mx_catrina: "Catrina", mx_marigold: "Cempasúchil-Blume", mx_pan: "Pan de Muerto", mx_candle: "Kerze", mx_guitar: "Mariachi-Gitarre", mx_taco: "Taco",
+
+  // ---------- China ----------
+  chinaGuide: "Fu, die Glücksfledermaus", chinaFacts: "Hauptstadt: Peking · Einwohner: etwa 1,4 Milliarden (2024)",
+  chinaSections: ["Chinesische Mauer", "Bambuswald", "Peking", "Neujahrsfest", "Halleluja-Berge"],
+  china_wall_intro: "Ni hao, {name}! Ich bin Fu, eine kleine Fledermaus. Wir sind auf der Chinesischen Mauer! Lauf los, spring über Steine und Laternen und sammle alle Fledermäuse – in China bringen sie Glück!",
+  china_wall_quizQ: "Was bedeutet die Fledermaus in China?", china_wall_quizA: ["Glück und Freude", "Pech", "Regen"],
+  china_wall_fact: "In China ist die Fledermaus ein Zeichen für Glück und Freude. Man sieht sie oft auf Bildern und als Schmuck bei Festen und Feiern.",
+  lys_china_wall_q: "Weisst du, wie lang die Chinesische Mauer ist?",
+  lys_china_wall_a: "Alle Teile der Chinesischen Mauer zusammen sind über 21.000 Kilometer lang. Das ist mehr als halb so lang wie einmal um die ganze Erde!",
+  china_bamboo_intro: "Psst, {name} – im Bambuswald wohnt eine Panda-Familie. Die Pandas haben Hunger! Fang Bambus, Blätter und Fische für sie – aber keine Schuhe und Socken!",
+  china_bamboo_quizQ: "Was fressen Pandas am liebsten?", china_bamboo_quizA: ["Bambus", "Schokolade", "Käse"],
+  china_bamboo_fact: "Pandas leben nur in China. Sie sind schwarz-weiss, kuschelig – und sie fressen fast den ganzen Tag Bambus.",
+  lys_china_bamboo_q: "Weisst du, was Pandas ausser Bambus noch fressen?",
+  lys_china_bamboo_a: "Pandas fressen vor allem Bambus, aber auch andere Pflanzen – und manchmal sogar kleine Tiere oder Fische.",
+  china_beijing_intro: "Willkommen in Peking, {name}, der Hauptstadt von China! Auf dem Markt gibt es Nudeln, Reis, Teigtaschen und rote Laternen. Spiel Memory mit mir!",
+  china_beijing_quizQ: "Wie heisst die Hauptstadt von China?", china_beijing_quizA: ["Peking", "Shanghai", "Hongkong"],
+  china_beijing_fact: "In China isst man viele Nudeln und viel Reis – oft mit Stäbchen. Die Menschen sprechen Chinesisch.",
+  lys_china_beijing_q: "Weisst du, wie viele Menschen in Peking leben?",
+  lys_china_beijing_a: "In Peking, der Hauptstadt von China, leben über 21 Millionen Menschen. Es ist eine riesige, lebendige Stadt.",
+  china_newyear_intro: "Heute ist das Chinesische Neujahrsfest, {name}! Überall gibt es Feuerwerk und rote Laternen. Kleine Glücksdrachen hüpfen herum – lauf zu jedem hin und schenk ihm einen roten Umschlag!",
+  china_newyear_help: "Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Jeder Glücksdrache, zu dem du hinläufst, gibt einen Punkt – mehrere auf einmal geben Bonus! Sei schnell: Drachen, die sich umschauen, hüpfen gleich weg. Die Münzen in der Luft erreichst du mit einem Sprung. Du hast 40 Sekunden.",
+  china_newyear_quizQ: "Wofür stehen Drachen in China?", china_newyear_quizA: ["Für Glück und Kraft", "Für Pech", "Für Angst"],
+  china_newyear_fact: "Drachen in China sind magische, freundliche Wesen. Sie bringen Glück und Regen für die Felder und sind ein Zeichen für Kraft.",
+  lys_china_newyear_q: "Weisst du, warum es zum Neujahrsfest so viel Rot und Feuerwerk gibt?",
+  lys_china_newyear_a: "Eine alte Geschichte erzählt vom Ungeheuer Nian, das sich vor lautem Knallen und der Farbe Rot fürchtet. Darum gibt es Feuerwerk, rote Laternen und rote Umschläge mit Geschenken.",
+  china_mountains_intro: "Schau mal, {name} – die Halleluja-Berge in Zhangjiajie! Die Felsen sehen aus, als würden sie die Wolken berühren. Mach die schönsten Fotos für Abu!",
+  china_mountains_quizQ: "Wie heissen die hohen Felssäulen in Zhangjiajie?", china_mountains_quizA: ["Halleluja-Berge", "Alpen", "Pyramiden"],
+  china_mountains_fact: "Die Halleluja-Berge sind hohe, felsige Säulen, die bis in die Wolken reichen. Sie stehen in Zhangjiajie in China.",
+  lys_china_mountains_q: "Weisst du, welcher Film von diesen Bergen inspiriert wurde?",
+  lys_china_mountains_a: "Der Film „Avatar“! Die schwebenden Berge der Welt Pandora sehen aus wie diese Felssäulen in Zhangjiajie.",
+
+  // ---------- Indonesien ----------
+  indonesiaGuide: "Kiki, der Affe", indonesiaFacts: "Hauptstadt: Jakarta · Einwohner: etwa 280 Millionen (2024)",
+  indonesiaSections: ["Affenwald Ubud", "Bakso-Suppe", "Tempel Uluwatu", "Raja Ampat", "Komodo"],
+  indonesia_monkeys_intro: "Selamat datang, {name}! Ich bin Kiki, ein Affe aus dem Affenwald in Ubud auf der Insel Bali – ja, die Insel heisst wirklich Bali! Meine Freunde haben Hunger. Lauf zu jedem Affen hin und bring ihm eine Banane!",
+  indonesia_monkeys_help: "Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Jeder Affe, zu dem du hinläufst, bekommt eine Banane und gibt einen Punkt – mehrere auf einmal geben Bonus! Sei schnell: Affen, die sich umschauen, klettern gleich wieder weg. Du hast 40 Sekunden.",
+  indonesia_monkeys_quizQ: "Wie heisst die Insel, auf der der Affenwald liegt?", indonesia_monkeys_quizA: ["Bali", "Sumatra", "Hawaii"],
+  indonesia_monkeys_fact: "Im Affenwald von Ubud auf der Insel Bali leben über 700 Affen frei herum.",
+  lys_indonesia_monkeys_q: "Weisst du, wie viele Affen im Affenwald von Ubud leben?",
+  lys_indonesia_monkeys_a: "Über 700 Affen leben dort ganz frei. Bali hat einige von ihnen mit Früchten gefüttert.",
+  indonesia_bakso_intro: "Hast du Hunger, {name}? Wir kochen Bakso, eine Suppe mit Fleischbällchen! Fang Nudeln, Fleischbällchen, Eier, Gemüse und Zwiebeln – aber keine Schuhe und Socken!",
+  indonesia_bakso_quizQ: "Was ist Bakso?", indonesia_bakso_quizA: ["Eine Suppe mit Fleischbällchen", "Ein Kuchen", "Ein Tanz"],
+  indonesia_bakso_fact: "Bakso ist eine beliebte Suppe aus Indonesien: eine leckere Brühe mit Fleischbällchen, Nudeln und Gemüse. Man isst sie überall im Land.",
+  lys_indonesia_bakso_q: "Weisst du, wie viele Inseln Indonesien hat?",
+  lys_indonesia_bakso_a: "Indonesien hat über 17.000 Inseln! Jede ist anders – von den grossen Städten auf Java bis zu den ruhigen Stränden von Bali.",
+  indonesia_uluwatu_intro: "Jetzt laufen wir zum berühmten Tempel Uluwatu, {name}! Er steht hoch oben auf einer Klippe über dem Meer. Spring über Steine und Äste – und pass auf die frechen Affen auf! Sammle unterwegs Blüten.",
+  indonesia_uluwatu_quizQ: "Wie viele Tempel gibt es in Indonesien?", indonesia_uluwatu_quizA: ["Mehr als 10.000", "Genau 3", "Keinen einzigen"],
+  indonesia_uluwatu_fact: "Der Tempel Uluwatu steht auf der Insel Bali hoch oben auf einer Klippe direkt über dem Meer.",
+  lys_indonesia_uluwatu_q: "Weisst du, warum auf Bali überall kleine Körbchen mit Blumen liegen?",
+  lys_indonesia_uluwatu_a: "Das sind Opfergaben. Auf Bali legen die Menschen jeden Tag kleine Körbchen aus Palmblättern mit Blumen hin – als Dank und Gebet.",
+  indonesia_rajaampat_intro: "Wir tauchen in Raja Ampat, {name}! Hier gibt es wunderschöne Korallen und bunte Fische. Sammle Muscheln und pass auf Quallen und Kugelfische auf!",
+  indonesia_rajaampat_quizQ: "Was findet man in Raja Ampat unter Wasser?", indonesia_rajaampat_quizA: ["Bunte Korallenriffe und Fische", "Schnee", "Pyramiden"],
+  indonesia_rajaampat_fact: "Raja Ampat ist ein Paradies für Taucher. Es ist berühmt für seine Korallenriffe, bunten Fische und das kristallklare Wasser.",
+  lys_indonesia_rajaampat_q: "Weisst du, was Korallen sind?",
+  lys_indonesia_rajaampat_a: "Korallen sehen aus wie Pflanzen oder Steine, sind aber winzige Tiere! Ganz viele zusammen bauen riesige, bunte Riffe.",
+  indonesia_komodo_intro: "Willkommen auf der Insel Komodo, {name}! Hier leben riesige Drachen. Mach die schönsten Fotos für Abu – aber bleib lieber auf Abstand!",
+  indonesia_komodo_quizQ: "Was ist ein Komodowaran?", indonesia_komodo_quizA: ["Die grösste Echse der Welt", "Ein Vogel", "Ein Fisch"],
+  indonesia_komodo_fact: "Die Insel Komodo ist ein magischer Ort, an dem riesige Drachen leben – mit schönen Stränden und bunten Fischen im Meer.",
+  lys_indonesia_komodo_q: "Weisst du, was ein Komododrache ist?",
+  lys_indonesia_komodo_a: "Der Komododrache heisst auch Komodowaran. Er ist die grösste Echse der Welt und kann bis zu 3 Meter lang werden. Er lebt auf Komodo und ein paar Nachbarinseln.",
+
+  // ---------- Australien ----------
+  australiaGuide: "Joey, das Känguru", australiaFacts: "Hauptstadt: Canberra · Einwohner: etwa 27 Millionen (2024)",
+  australiaSections: ["Outback", "Tiere Australiens", "Opernhaus Sydney", "Kängurus", "Great Barrier Reef"],
+  australia_outback_intro: "G'day, {name}! Ich bin Joey, ein Känguru. Komm, wir hüpfen durchs Outback! Spring über Steine, Holz und Schlangen und sammle Bumerangs.",
+  australia_outback_quizQ: "Wie heisst die Hauptstadt von Australien?", australia_outback_quizA: ["Canberra", "Sydney", "Melbourne"],
+  australia_outback_fact: "Die Aborigines sind die ersten Menschen Australiens. Sie leben schon seit über 65.000 Jahren dort und haben viele verschiedene Sprachen und Traditionen.",
+  lys_australia_outback_q: "Weisst du, was ein Bumerang ist?",
+  lys_australia_outback_a: "Ein Bumerang ist ein gebogenes Wurfholz der Aborigines. Manche Bumerangs fliegen in einem grossen Bogen wieder zurück zum Werfer.",
+  australia_animals_intro: "In Australien leben ganz besondere Tiere, {name}! Kängurus, Koalas, Echsen und Kakadus. Spiel Memory mit mir!",
+  australia_animals_quizQ: "Welches Tier lebt in Australien?", australia_animals_quizA: ["Der Koala", "Der Eisbär", "Das Lama"],
+  australia_animals_fact: "In Australien hüpfen Kängurus, Koalas umarmen Bäume und Schnabeltiere legen Eier. Es gibt bunte Vögel, grosse Echsen und kuschelige Wombats.",
+  lys_australia_animals_q: "Kannst du Tiere nennen, die in Australien leben?",
+  lys_australia_animals_a: "Zum Beispiel Schnabeltier, Känguru, Koala, Wombat, Emu, Blauzungenskink (eine Echse mit blauer Zunge), Schlangen und Ameisenigel. Viele davon gibt es nur in Australien!",
+  australia_opera_intro: "Heute Abend gibt es ein Konzert im Opernhaus von Sydney, {name}! Fang die Instrumente für das Orchester – aber keine Schuhe und Socken!",
+  australia_opera_quizQ: "Wie sieht das Opernhaus von Sydney aus?", australia_opera_quizA: ["Wie riesige Muscheln oder Segel", "Wie eine Pyramide", "Wie ein Turm aus Eisen"],
+  australia_opera_fact: "Das Opernhaus von Sydney ist ein berühmtes Gebäude, das aussieht wie riesige Muscheln oder Segel. Dort gibt es Theater, Konzerte und Shows.",
+  lys_australia_opera_q: "Weisst du, was ein Didgeridoo ist?",
+  lys_australia_opera_a: "Das Didgeridoo ist ein langes Blasinstrument der Aborigines. Es wird aus einem Ast gemacht, den Termiten innen ausgehöhlt haben. Es klingt tief und brummend.",
+  australia_kangaroos_intro: "Meine Freunde sind da, {name}! Lauf zu jedem Känguru hin und sag Hallo – aber sei schnell, Kängurus hüpfen gern weg!",
+  australia_kangaroos_help: "Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Jedes Känguru, zu dem du hinläufst, gibt einen Punkt – mehrere auf einmal geben Bonus! Kängurus, die sich umschauen, hüpfen gleich weg. Du hast 40 Sekunden.",
+  australia_kangaroos_quizQ: "Wie heisst ein Känguru-Baby?", australia_kangaroos_quizA: ["Joey", "Welpe", "Kalb"],
+  australia_kangaroos_fact: "Ein Känguru-Baby heisst Joey. Es wächst im Beutel am Bauch seiner Mutter auf.",
+  lys_australia_kangaroos_q: "Weisst du, was das Besondere am Schnabeltier ist?",
+  lys_australia_kangaroos_a: "Das Schnabeltier ist ein Säugetier – und legt trotzdem Eier! Es hat einen Schnabel wie eine Ente und lebt am Wasser.",
+  australia_reef_intro: "Wir sind am Great Barrier Reef, {name}! Unter Wasser schwimmen Schildkröten, Fische und Delfine vorbei. Mach die schönsten Fotos für Abu!",
+  australia_reef_quizQ: "Wie heisst das grösste Korallenriff der Welt?", australia_reef_quizA: ["Great Barrier Reef", "Raja Ampat", "Matterhorn"],
+  australia_reef_fact: "Australien ist eine riesige Insel mit Wüsten, Regenwäldern und dem Great Barrier Reef, dem grössten Korallenriff der Welt.",
+  lys_australia_reef_q: "Weisst du, wo die meisten Menschen in Australien wohnen?",
+  lys_australia_reef_a: "Mehr als 90 von 100 Australiern wohnen weniger als 100 Kilometer von der Küste entfernt.",
+
+  // ---------- Hawaii ----------
+  hawaiiGuide: "Kura-Kura, die Schildkröte", hawaiiFacts: "Hauptstadt: Honolulu · Einwohner: etwa 1,4 Millionen (2024) · ein Bundesstaat der USA",
+  hawaiiSections: ["Surfen", "Aloha", "Mantas", "Ananas & Kokos", "Vulkan Kilauea"],
+  hawaii_surf_intro: "Aloha, {name}! Ich bin Kura-Kura, eine Meeresschildkröte. Schnapp dir das Surfbrett! Spring über Felsen und Korallen und sammle Hibiskusblüten.",
+  hawaii_surf_quizQ: "Was heisst „Aloha“?", hawaii_surf_quizA: ["Hallo, Tschüss und Liebe", "Gute Nacht", "Achtung, Welle!"],
+  hawaii_surf_fact: "Auf Hawaii surfen die Menschen schon seit Hunderten von Jahren. Bali hat beim Surfen ihre Freundin Kura-Kura kennengelernt.",
+  lys_hawaii_surf_q: "Weisst du, was Honolulu ist?",
+  lys_hawaii_surf_a: "Honolulu ist die Hauptstadt von Hawaii. Sie liegt auf der Insel Oahu. Bali hat sie beim Wandern auf den Küstenwegen von oben gesehen.",
+  hawaii_aloha_intro: "Willkommen auf Hawaii, {name} – voller Sonne, Sand und Lachen! Hier gibt es Blumen, Ananas, Kokosnüsse und Vulkane. Spiel Memory mit mir!",
+  hawaii_aloha_quizQ: "Was ist eine Lei?", hawaii_aloha_quizA: ["Eine Blumenkette", "Ein Surfbrett", "Eine Suppe"],
+  hawaii_aloha_fact: "Auf Hawaii tanzt man Hula zur Musik der Ukulele, einer kleinen Gitarre mit vier Saiten.",
+  lys_hawaii_aloha_q: "Weisst du, was eine Lei ist?",
+  lys_hawaii_aloha_a: "Eine Lei ist eine Kette aus Blumen. Auf Hawaii hängt man sie Gästen zur Begrüssung um – als Zeichen für Liebe und Freundschaft.",
+  hawaii_manta_intro: "Hast du schon mal einen Manta gesehen, {name}? Nein? Komm mit, wir gehen schnorcheln! Schwimm zu den bunten Fischen und zähl sie – und pass auf die Quallen auf.",
+  hawaii_manta_quizQ: "Wie lang kann ein Mantarochen werden?", hawaii_manta_quizA: ["Bis zu 9 Meter", "10 Zentimeter", "1 Kilometer"],
+  hawaii_manta_fact: "Mantarochen können bis zu 9 Meter lang und etwa 3.000 Kilo schwer werden. Sie sind riesig, aber ganz sanft.",
+  lys_hawaii_manta_q: "Weisst du, was ein Manta frisst?",
+  lys_hawaii_manta_a: "Obwohl er so riesig ist, frisst der Manta winzig kleine Tierchen, das Plankton. Er schwimmt dafür mit weit offenem Maul durchs Wasser.",
+  hawaii_fruit_intro: "Zeit für einen Snack, {name}! Fang Ananas, Kokosnüsse, Bananen und Mangos – aber keine Schuhe und Socken!",
+  hawaii_fruit_quizQ: "Welche Früchte sind auf Hawaii beliebt?", hawaii_fruit_quizA: ["Ananas und Kokosnuss", "Schneebälle", "Tannenzapfen"],
+  hawaii_fruit_fact: "Auf Hawaii gibt es leckere Sachen aus Ananas und Kokosnuss. Probier sie unbedingt!",
+  lys_hawaii_fruit_q: "Weisst du, wie eine Ananas wächst?",
+  lys_hawaii_fruit_a: "Nicht auf einem Baum! Eine Ananas wächst in der Mitte einer niedrigen Pflanze mit stacheligen Blättern, direkt über dem Boden. Bis sie reif ist, dauert es etwa zwei Jahre.",
+  hawaii_volcano_intro: "Schau, {name} – der Vulkan Kilauea! An der Küste davor kommen Tiere vorbei. Mach die schönsten Fotos für Abu!",
+  hawaii_volcano_quizQ: "Wie heisst ein aktiver Vulkan auf Hawaii?", hawaii_volcano_quizA: ["Kilauea", "Matterhorn", "Ätna"],
+  hawaii_volcano_fact: "Hawaii ist bekannt für seine aktiven Vulkane wie Kilauea und Mauna Loa. Dort kann man fliessende Lava und Vulkanausbrüche sehen.",
+  lys_hawaii_volcano_q: "Weisst du, was Lava ist?",
+  lys_hawaii_volcano_a: "Lava ist geschmolzenes, glühend heisses Gestein aus dem Inneren der Erde. Wenn sie abkühlt, wird sie wieder hart – so entsteht neues Land! Die Inseln von Hawaii sind aus Vulkanen entstanden.",
+
+  // ---------- Mexiko ----------
+  mexicoGuide: "Axo, der Axolotl", mexicoFacts: "Hauptstadt: Mexiko-Stadt · Einwohner: etwa 130 Millionen (2024)",
+  mexicoSections: ["Strand von Tulum", "Guacamole", "Cenote Chac Mool", "Día de Muertos", "Wale beobachten"],
+  mexico_tulum_intro: "¡Hola, {name}! Ich bin Axo, ein Axolotl. Am Strand von Tulum spielt Luna Fussball. Sie schiesst dir die Bälle zu – lauf hin und kick sie zurück! Aber pass auf den Krebs auf, der über den Strand krabbelt.",
+  mexico_tulum_help: "Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Jeder Ball, zu dem du hinläufst, gibt einen Punkt – mehrere auf einmal geben Bonus! Sei schnell: Bälle rollen sonst weg. Blinkt am Rand ein rotes „!“, kommt ein Krebs – spring drüber! Du hast 40 Sekunden.",
+  mexico_tulum_quizQ: "Wer hat die Pyramiden von Tulum gebaut?", mexico_tulum_quizA: ["Die Maya", "Die Wikinger", "Die Römer"],
+  mexico_tulum_fact: "Die Pyramiden von Tulum wurden irgendwann zwischen 1200 und 1450 von den Maya gebaut, einem Volk aus alter Zeit.",
+  lys_mexico_tulum_q: "Weisst du, was ein Axolotl ist?",
+  lys_mexico_tulum_a: "Ein Axolotl ist ein besonderes Tier aus Mexiko, das im Wasser lebt. Es hat lustige gefranste Kiemen, ein grosses Lächeln – und kann sogar Arme und Beine nachwachsen lassen, wenn sie verletzt sind!",
+  mexico_guacamole_intro: "Jetzt machen wir Guacamole im Molcajete, {name}! Fang Avocados, Tomaten, Zwiebeln, Chilis und Salz – aber keine Schuhe und Socken!",
+  mexico_guacamole_quizQ: "Woraus macht man Guacamole?", mexico_guacamole_quizA: ["Aus Avocados", "Aus Schokolade", "Aus Fisch"],
+  mexico_guacamole_fact: "Ein Molcajete wird aus Vulkanstein gemacht. Mexiko hat viele Vulkane – der Volcán de Colima ist 3.820 Meter hoch und stösst Asche bis zu 5 Kilometer in die Luft.",
+  lys_mexico_guacamole_q: "Weisst du, was ein Molcajete ist?",
+  lys_mexico_guacamole_a: "Ein Molcajete ist eine schwere Schale aus Vulkanstein mit einem Stössel. Damit zerdrückt man in Mexiko Zutaten für Salsa und Guacamole.",
+  mexico_cenote_intro: "Luna hat von einem geheimen Schatz erzählt – in der Cenote Chac Mool! Tauch durch die Höhle, {name}, sammle Edelsteine und weich den Tropfsteinen aus. Am Ende wartet der Schatz!",
+  mexico_cenote_quizQ: "Was ist eine Cenote?", mexico_cenote_quizA: ["Eine Höhle mit Wasser", "Ein Vulkan", "Eine Suppe"],
+  mexico_cenote_fact: "Die Höhlen der Cenote Chac Mool sind geheimnisvoll. Unter dem glitzernden Wasser gibt es verschlungene Gänge und funkelnde Tropfsteine.",
+  lys_mexico_cenote_q: "Weisst du, was Stalaktiten und Stalagmiten sind?",
+  lys_mexico_cenote_a: "Das sind Tropfsteine! Stalaktiten hängen von der Decke herunter, Stalagmiten wachsen vom Boden nach oben. Sie entstehen ganz langsam aus Wassertropfen mit Kalk – oft über Tausende von Jahren.",
+  mexico_muertos_intro: "Heute ist Día de Muertos, {name}! Schau, das ist Catrina – keine Angst, sie ist freundlich. Spiel mit uns Memory!",
+  mexico_muertos_quizQ: "Was macht man am Día de Muertos?", mexico_muertos_quizA: ["Man erinnert sich an Verstorbene", "Man baut Schneemänner", "Man fährt Ski"],
+  mexico_muertos_fact: "Am Día de Muertos erinnern sich die Familien an ihre Liebsten, die gestorben sind. Sie bauen Altäre mit Blumen und Essen, um sie zu ehren.",
+  lys_mexico_muertos_q: "Weisst du, was Pan de Muerto ist?",
+  lys_mexico_muertos_a: "Pan de Muerto ist ein süsses Brot für den Día de Muertos. Es ist rund und oft mit Verzierungen in Form von Knochen geschmückt.",
+  mexico_whales_intro: "Wir fahren mit dem Boot aufs Meer, {name}! In Mexiko kann man Wale beobachten. Mach die schönsten Fotos für Abu!",
+  mexico_whales_quizQ: "Welche Wale kann man in Mexiko sehen?", mexico_whales_quizA: ["Buckelwale, Grauwale und Blauwale", "Nur Goldfische", "Eisbären"],
+  mexico_whales_fact: "In Mexiko kann man Wale beobachten – grosse Buckelwale, Grauwale und sogar Blauwale.",
+  lys_mexico_whales_q: "Weisst du, wie gross ein Blauwal ist?",
+  lys_mexico_whales_a: "Der Blauwal ist das grösste Tier der Welt. Er kann bis zu 30 Meter lang werden – so lang wie drei Busse hintereinander!",
+});
+
+Object.assign(TEXT.en, {
+  help_swim: "{name} swims by himself. Hold ⬆ (or the space bar) to swim up and ⬇ to dive down. Collect as much as you can and avoid the obstacles! Every bump costs 3 points.",
+  cn_noodles: "Noodles", cn_dumplings: "Dumplings", cn_lantern: "Lantern", cn_dragon: "Dragon", cn_panda: "Panda",
+  au_kangaroo: "Kangaroo", au_koala: "Koala", au_lizard: "Blue-tongued lizard", au_cockatoo: "Cockatoo", au_croc: "Crocodile",
+  hi_hibiscus: "Hibiscus", hi_pineapple: "Pineapple", hi_coconut: "Coconut", hi_surfer: "Surfer", hi_turtle: "Sea turtle", hi_volcano: "Volcano",
+  mx_catrina: "Catrina", mx_marigold: "Marigold", mx_pan: "Pan de muerto", mx_candle: "Candle", mx_guitar: "Mariachi guitar", mx_taco: "Taco",
+
+  chinaGuide: "Fu the lucky bat", chinaFacts: "Capital: Beijing · Population: about 1.4 billion (2024)",
+  chinaSections: ["Great Wall", "Bamboo forest", "Beijing", "New Year festival", "Hallelujah Mountains"],
+  china_wall_intro: "Ni hao, {name}! I am Fu, a little bat. We are on the Great Wall of China! Run, jump over stones and lanterns and collect all the bats – in China they bring good luck!",
+  china_wall_quizQ: "What does the bat mean in China?", china_wall_quizA: ["Good luck and happiness", "Bad luck", "Rain"],
+  china_wall_fact: "The bat in China is a symbol of good luck and happiness. It is often seen in art and decorations during festivals and celebrations.",
+  lys_china_wall_q: "Do you know how long the Great Wall of China is?",
+  lys_china_wall_a: "All parts of the Great Wall together are more than 21,000 kilometres (13,000 miles) long. That is more than half the way around the whole Earth!",
+  china_bamboo_intro: "Shh, {name} – a panda family lives in the bamboo forest. The pandas are hungry! Catch bamboo, leaves and fish for them – but no shoes and socks!",
+  china_bamboo_quizQ: "What do pandas like to eat most?", china_bamboo_quizA: ["Bamboo", "Chocolate", "Cheese"],
+  china_bamboo_fact: "Pandas only live in China. They are black and white, cuddly – and they eat bamboo almost all day long.",
+  lys_china_bamboo_q: "Do you know what else pandas eat besides bamboo?",
+  lys_china_bamboo_a: "Pandas mainly eat bamboo, but they also eat some other plants – and sometimes even small animals or fish.",
+  china_beijing_intro: "Welcome to Beijing, {name}, the capital of China! At the market there are noodles, rice, dumplings and red lanterns. Play memory with me!",
+  china_beijing_quizQ: "What is the capital of China?", china_beijing_quizA: ["Beijing", "Shanghai", "Hong Kong"],
+  china_beijing_fact: "In China people eat a lot of noodles and rice – often with chopsticks. People there speak Chinese.",
+  lys_china_beijing_q: "Do you know how many people live in Beijing?",
+  lys_china_beijing_a: "More than 21 million people live in Beijing, the capital of China. It is a huge, bustling city.",
+  china_newyear_intro: "Today is the Chinese New Year festival, {name}! There are fireworks and red lanterns everywhere. Little lucky dragons are hopping around – run to each one and give it a red envelope!",
+  china_newyear_help: "Walk with ◀ ▶ and hop with “Jump”. Every lucky dragon you run to gives you a point – several at once give a bonus! Be quick: dragons that look around are about to hop away. Jump to reach the coins in the air. You have 40 seconds.",
+  china_newyear_quizQ: "What do dragons stand for in China?", china_newyear_quizA: ["Good luck and power", "Bad luck", "Fear"],
+  china_newyear_fact: "Dragons in China are magical, friendly creatures. They bring good luck and rain for the crops, and they are symbols of power.",
+  lys_china_newyear_q: "Do you know why there is so much red and so many fireworks at New Year?",
+  lys_china_newyear_a: "An old story tells of the monster Nian, who is afraid of loud bangs and the colour red. That is why there are fireworks, red lanterns and red envelopes with gifts.",
+  china_mountains_intro: "Look, {name} – the Hallelujah Mountains in Zhangjiajie! The rocks look like they are touching the clouds. Take the most beautiful photos for Abu!",
+  china_mountains_quizQ: "What are the tall rock pillars in Zhangjiajie called?", china_mountains_quizA: ["Hallelujah Mountains", "Alps", "Pyramids"],
+  china_mountains_fact: "The Hallelujah Mountains are tall, rocky pillars that reach up into the clouds. They are in a place called Zhangjiajie in China.",
+  lys_china_mountains_q: "Do you know which movie was inspired by these mountains?",
+  lys_china_mountains_a: "The movie “Avatar”! The floating mountains of the world of Pandora look like these rock pillars in Zhangjiajie.",
+
+  indonesiaGuide: "Kiki the monkey", indonesiaFacts: "Capital: Jakarta · Population: about 280 million (2024)",
+  indonesiaSections: ["Ubud Monkey Forest", "Bakso soup", "Uluwatu temple", "Raja Ampat", "Komodo"],
+  indonesia_monkeys_intro: "Selamat datang, {name}! I am Kiki, a monkey from the Monkey Forest in Ubud on the island of Bali – yes, the island is really called Bali! My friends are hungry. Run to every monkey and bring it a banana!",
+  indonesia_monkeys_help: "Walk with ◀ ▶ and hop with “Jump”. Every monkey you run to gets a banana and gives you a point – several at once give a bonus! Be quick: monkeys that look around are about to climb away. You have 40 seconds.",
+  indonesia_monkeys_quizQ: "What is the island with the Monkey Forest called?", indonesia_monkeys_quizA: ["Bali", "Sumatra", "Hawaii"],
+  indonesia_monkeys_fact: "More than 700 monkeys live freely in the Monkey Forest in Ubud on the island of Bali.",
+  lys_indonesia_monkeys_q: "Do you know how many monkeys live in the Ubud Monkey Forest?",
+  lys_indonesia_monkeys_a: "More than 700 monkeys live there freely. Bali fed some of them with fruit.",
+  indonesia_bakso_intro: "Are you hungry, {name}? We are cooking bakso, a meatball soup! Catch noodles, meatballs, eggs, vegetables and onions – but no shoes and socks!",
+  indonesia_bakso_quizQ: "What is bakso?", indonesia_bakso_quizA: ["A meatball soup", "A cake", "A dance"],
+  indonesia_bakso_fact: "Bakso is a popular Indonesian dish: a tasty broth with meatballs, noodles and vegetables. People enjoy it all over Indonesia.",
+  lys_indonesia_bakso_q: "Do you know how many islands Indonesia has?",
+  lys_indonesia_bakso_a: "Indonesia has more than 17,000 islands! Each one is different – from the busy cities of Java to the calm beaches of Bali.",
+  indonesia_uluwatu_intro: "Now we walk to the famous Uluwatu temple, {name}! It stands high up on a cliff above the sea. Jump over stones and branches – and watch out for the cheeky monkeys! Collect flowers on the way.",
+  indonesia_uluwatu_quizQ: "How many temples are there in Indonesia?", indonesia_uluwatu_quizA: ["More than 10,000", "Exactly 3", "Not a single one"],
+  indonesia_uluwatu_fact: "The Uluwatu temple on the island of Bali stands high up on a cliff right above the sea.",
+  lys_indonesia_uluwatu_q: "Do you know why there are little baskets of flowers everywhere on Bali?",
+  lys_indonesia_uluwatu_a: "They are offerings. On Bali people put down little baskets made of palm leaves with flowers every day – as a thank-you and a prayer.",
+  indonesia_rajaampat_intro: "We are diving in Raja Ampat, {name}! There are beautiful corals and colourful fish here. Collect shells and watch out for jellyfish and pufferfish!",
+  indonesia_rajaampat_quizQ: "What can you find under water in Raja Ampat?", indonesia_rajaampat_quizA: ["Colourful coral reefs and fish", "Snow", "Pyramids"],
+  indonesia_rajaampat_fact: "Raja Ampat is a diver's paradise. It is famous for its coral reefs, colourful fish and crystal-clear water.",
+  lys_indonesia_rajaampat_q: "Do you know what corals are?",
+  lys_indonesia_rajaampat_a: "Corals look like plants or stones, but they are tiny animals! Lots of them together build huge, colourful reefs.",
+  indonesia_komodo_intro: "Welcome to Komodo Island, {name}! Huge dragons live here. Take the most beautiful photos for Abu – but better keep your distance!",
+  indonesia_komodo_quizQ: "What is a Komodo dragon?", indonesia_komodo_quizA: ["The biggest lizard in the world", "A bird", "A fish"],
+  indonesia_komodo_fact: "Komodo Island is a magical place where huge dragons live – with beautiful beaches and colourful fish in the sea.",
+  lys_indonesia_komodo_q: "Do you know what a Komodo dragon is?",
+  lys_indonesia_komodo_a: "The Komodo dragon is the biggest lizard in the world and can grow up to 3 metres (10 feet) long. It lives on Komodo and a few islands nearby.",
+
+  australiaGuide: "Joey the kangaroo", australiaFacts: "Capital: Canberra · Population: about 27 million (2024)",
+  australiaSections: ["Outback", "Animals of Australia", "Sydney Opera House", "Kangaroos", "Great Barrier Reef"],
+  australia_outback_intro: "G'day, {name}! I am Joey, a kangaroo. Come on, let's hop through the outback! Jump over stones, logs and snakes and collect boomerangs.",
+  australia_outback_quizQ: "What is the capital of Australia?", australia_outback_quizA: ["Canberra", "Sydney", "Melbourne"],
+  australia_outback_fact: "The Aboriginal Australians are the first people of Australia. They have lived there for over 65,000 years and have many different languages and traditions.",
+  lys_australia_outback_q: "Do you know what a boomerang is?",
+  lys_australia_outback_a: "A boomerang is a curved throwing stick of the Aboriginal Australians. Some boomerangs fly in a big curve back to the thrower.",
+  australia_animals_intro: "Very special animals live in Australia, {name}! Kangaroos, koalas, lizards and cockatoos. Play memory with me!",
+  australia_animals_quizQ: "Which animal lives in Australia?", australia_animals_quizA: ["The koala", "The polar bear", "The llama"],
+  australia_animals_fact: "In Australia kangaroos hop, koalas hug trees and platypuses lay eggs. There are colourful birds, big lizards and cuddly wombats.",
+  lys_australia_animals_q: "Can you name animals that live in Australia?",
+  lys_australia_animals_a: "For example the platypus, kangaroo, koala, wombat, emu, blue-tongued lizard, snakes and echidna. Many of them live only in Australia!",
+  australia_opera_intro: "Tonight there is a concert at the Sydney Opera House, {name}! Catch the instruments for the orchestra – but no shoes and socks!",
+  australia_opera_quizQ: "What does the Sydney Opera House look like?", australia_opera_quizA: ["Like huge shells or sails", "Like a pyramid", "Like a tower made of iron"],
+  australia_opera_fact: "The Sydney Opera House is a famous building shaped like huge shells or sails. People go there to watch plays, concerts and shows.",
+  lys_australia_opera_q: "Do you know what a didgeridoo is?",
+  lys_australia_opera_a: "The didgeridoo is a long wind instrument of the Aboriginal Australians. It is made from a branch that termites have hollowed out. It sounds deep and buzzing.",
+  australia_kangaroos_intro: "My friends are here, {name}! Run to every kangaroo and say hello – but be quick, kangaroos like to hop away!",
+  australia_kangaroos_help: "Walk with ◀ ▶ and hop with “Jump”. Every kangaroo you run to gives you a point – several at once give a bonus! Kangaroos that look around are about to hop away. You have 40 seconds.",
+  australia_kangaroos_quizQ: "What is a baby kangaroo called?", australia_kangaroos_quizA: ["Joey", "Puppy", "Calf"],
+  australia_kangaroos_fact: "A baby kangaroo is called a joey. It grows up in the pouch on its mother's tummy.",
+  lys_australia_kangaroos_q: "Do you know what is special about the platypus?",
+  lys_australia_kangaroos_a: "The platypus is a mammal – and it still lays eggs! It has a bill like a duck and lives near water.",
+  australia_reef_intro: "We are at the Great Barrier Reef, {name}! Turtles, fish and dolphins swim by under water. Take the most beautiful photos for Abu!",
+  australia_reef_quizQ: "What is the world's largest coral reef called?", australia_reef_quizA: ["Great Barrier Reef", "Raja Ampat", "Matterhorn"],
+  australia_reef_fact: "Australia is a huge island with deserts, rainforests and the Great Barrier Reef, the world's largest coral reef.",
+  lys_australia_reef_q: "Do you know where most people in Australia live?",
+  lys_australia_reef_a: "More than 90 percent of Australia's population lives within 100 kilometres (62 miles) of the coast.",
+
+  hawaiiGuide: "Kura-Kura the turtle", hawaiiFacts: "Capital: Honolulu · Population: about 1.4 million (2024) · a state of the USA",
+  hawaiiSections: ["Surfing", "Aloha", "Manta rays", "Pineapple & coconut", "Kilauea volcano"],
+  hawaii_surf_intro: "Aloha, {name}! I am Kura-Kura, a sea turtle. Grab the surfboard! Jump over rocks and corals and collect hibiscus flowers.",
+  hawaii_surf_quizQ: "What does “aloha” mean?", hawaii_surf_quizA: ["Hello, goodbye and love", "Good night", "Watch out, wave!"],
+  hawaii_surf_fact: "People in Hawaii have been surfing for hundreds of years. While surfing, Bali made friends with Kura-Kura.",
+  lys_hawaii_surf_q: "Do you know what Honolulu is?",
+  lys_hawaii_surf_a: "Honolulu is the capital of Hawaii. It is on the island of Oahu. Bali saw it from above while hiking on the coastal trails.",
+  hawaii_aloha_intro: "Welcome to Hawaii, {name} – full of sun, sand and smiles! There are flowers, pineapples, coconuts and volcanoes. Play memory with me!",
+  hawaii_aloha_quizQ: "What is a lei?", hawaii_aloha_quizA: ["A flower necklace", "A surfboard", "A soup"],
+  hawaii_aloha_fact: "In Hawaii people dance the hula to the sound of the ukulele, a small guitar with four strings.",
+  lys_hawaii_aloha_q: "Do you know what a lei is?",
+  lys_hawaii_aloha_a: "A lei is a necklace made of flowers. In Hawaii it is put around guests' necks as a welcome – a sign of love and friendship.",
+  hawaii_manta_intro: "Have you ever seen a manta, {name}? No? Come with me, we go snorkelling! Swim to the colourful fish and count them – and watch out for the jellyfish.",
+  hawaii_manta_quizQ: "How long can a manta ray grow?", hawaii_manta_quizA: ["Up to 9 metres (30 feet)", "10 centimetres", "1 kilometre"],
+  hawaii_manta_fact: "Manta rays can grow up to 9 metres (30 feet) long and weigh about 3,000 kg (6,600 lb). They are huge but very gentle.",
+  lys_hawaii_manta_q: "Do you know what a manta eats?",
+  lys_hawaii_manta_a: "Even though it is so huge, the manta eats tiny little animals called plankton. It swims through the water with its mouth wide open.",
+  hawaii_fruit_intro: "Snack time, {name}! Catch pineapples, coconuts, bananas and mangos – but no shoes and socks!",
+  hawaii_fruit_quizQ: "Which fruits are popular in Hawaii?", hawaii_fruit_quizA: ["Pineapple and coconut", "Snowballs", "Pine cones"],
+  hawaii_fruit_fact: "In Hawaii there are delicious pineapple and coconut treats. Don't forget to try them!",
+  lys_hawaii_fruit_q: "Do you know how a pineapple grows?",
+  lys_hawaii_fruit_a: "Not on a tree! A pineapple grows in the middle of a low plant with spiky leaves, right above the ground. It takes about two years until it is ripe.",
+  hawaii_volcano_intro: "Look, {name} – the Kilauea volcano! Animals pass by on the coast in front of it. Take the most beautiful photos for Abu!",
+  hawaii_volcano_quizQ: "What is the name of an active volcano in Hawaii?", hawaii_volcano_quizA: ["Kilauea", "Matterhorn", "Etna"],
+  hawaii_volcano_fact: "Hawaii is known for its active volcanoes, like Kilauea and Mauna Loa, where visitors can see lava flows and volcanic eruptions.",
+  lys_hawaii_volcano_q: "Do you know what lava is?",
+  lys_hawaii_volcano_a: "Lava is melted, glowing hot rock from inside the Earth. When it cools down, it becomes hard again – and that is how new land is made! The islands of Hawaii were made by volcanoes.",
+
+  mexicoGuide: "Axo the axolotl", mexicoFacts: "Capital: Mexico City · Population: about 130 million (2024)",
+  mexicoSections: ["Tulum beach", "Guacamole", "Chac Mool cenote", "Día de Muertos", "Whale watching"],
+  mexico_tulum_intro: "¡Hola, {name}! I am Axo, an axolotl. Luna is playing soccer on the beach of Tulum. She kicks the balls to you – run over and kick them back! But watch out for the crab scuttling across the beach.",
+  mexico_tulum_help: "Walk with ◀ ▶ and hop with “Jump”. Every ball you run to gives you a point – several at once give a bonus! Be quick, or the balls roll away. When a red “!” blinks at the edge, a crab is coming – jump over it! You have 40 seconds.",
+  mexico_tulum_quizQ: "Who built the pyramids of Tulum?", mexico_tulum_quizA: ["The Mayans", "The Vikings", "The Romans"],
+  mexico_tulum_fact: "The pyramids of Tulum were built sometime between 1200 AD and 1450 AD by the Mayans, an ancient civilization.",
+  lys_mexico_tulum_q: "Do you know what an axolotl is?",
+  lys_mexico_tulum_a: "The axolotl is a special water-dwelling creature from Mexico. It has funny frilly gills, a big smile – and can grow back its arms and legs if they get hurt!",
+  mexico_guacamole_intro: "Now we make guacamole in the molcajete, {name}! Catch avocados, tomatoes, onions, chillies and salt – but no shoes and socks!",
+  mexico_guacamole_quizQ: "What is guacamole made from?", mexico_guacamole_quizA: ["Avocados", "Chocolate", "Fish"],
+  mexico_guacamole_fact: "A molcajete is made of volcanic stone. Mexico has many volcanoes – the Volcán de Colima is 3,820 m (12,530 ft) high and sends ash columns up to 5 km into the air.",
+  lys_mexico_guacamole_q: "Do you know what a molcajete is?",
+  lys_mexico_guacamole_a: "A molcajete is a heavy bowl made of volcanic stone, with a pestle. In Mexico people use it to crush ingredients for salsa and guacamole.",
+  mexico_cenote_intro: "Luna told us about a secret treasure – in the Chac Mool cenote! Dive through the cave, {name}, collect gems and avoid the stalactites. The treasure is waiting at the end!",
+  mexico_cenote_quizQ: "What is a cenote?", mexico_cenote_quizA: ["A cave with water", "A volcano", "A soup"],
+  mexico_cenote_fact: "The caves of the Chac Mool cenote are mysterious. Hidden beneath the sparkling water there are twisting passageways and glittering stalactites.",
+  lys_mexico_cenote_q: "Do you know what stalactites and stalagmites are?",
+  lys_mexico_cenote_a: "They are dripstones! Stalactites hang down from the ceiling, stalagmites grow up from the floor. They form very slowly from drops of water with lime in them – often over thousands of years.",
+  mexico_muertos_intro: "Today is Día de Muertos, {name}! Look, this is Catrina – don't be afraid, she is friendly. Play memory with us!",
+  mexico_muertos_quizQ: "What do people do on Día de Muertos?", mexico_muertos_quizA: ["Remember loved ones who have passed away", "Build snowmen", "Go skiing"],
+  mexico_muertos_fact: "On Día de Muertos families remember their loved ones who have passed away. They build altars with flowers and food to celebrate and honour their memories.",
+  lys_mexico_muertos_q: "Do you know what pan de muerto is?",
+  lys_mexico_muertos_a: "Pan de muerto is a sweet bread made for Día de Muertos. It is often shaped like a round loaf with bone-shaped decorations.",
+  mexico_whales_intro: "We are going out to sea by boat, {name}! In Mexico you can go whale watching. Take the most beautiful photos for Abu!",
+  mexico_whales_quizQ: "Which whales can you see in Mexico?", mexico_whales_quizA: ["Humpback, gray and blue whales", "Only goldfish", "Polar bears"],
+  mexico_whales_fact: "In Mexico you can go whale watching and see big whales like humpbacks, gray whales and even blue whales.",
+  lys_mexico_whales_q: "Do you know how big a blue whale is?",
+  lys_mexico_whales_a: "The blue whale is the biggest animal in the world. It can grow up to 30 metres (100 feet) long – as long as three buses in a row!",
+});
+
+Object.assign(TEXT.es, {
+  help_swim: "{name} nada solo. Mantén ⬆ (o la barra espaciadora) para subir y ⬇ para bajar. ¡Junta todo lo que puedas y esquiva los obstáculos! Cada choque cuesta 3 puntos.",
+  cn_noodles: "Fideos", cn_dumplings: "Dumplings", cn_lantern: "Farol", cn_dragon: "Dragón", cn_panda: "Panda",
+  au_kangaroo: "Canguro", au_koala: "Koala", au_lizard: "Lagarto de lengua azul", au_cockatoo: "Cacatúa", au_croc: "Cocodrilo",
+  hi_hibiscus: "Hibisco", hi_pineapple: "Piña", hi_coconut: "Coco", hi_surfer: "Surfista", hi_turtle: "Tortuga marina", hi_volcano: "Volcán",
+  mx_catrina: "Catrina", mx_marigold: "Flor de cempasúchil", mx_pan: "Pan de muerto", mx_candle: "Vela", mx_guitar: "Guitarra de mariachi", mx_taco: "Taco",
+
+  chinaGuide: "Fu, el murciélago de la suerte", chinaFacts: "Capital: Pekín · Habitantes: unos 1,400 millones (2024)",
+  chinaSections: ["Gran Muralla", "Bosque de bambú", "Pekín", "Año Nuevo", "Montañas Aleluya"],
+  china_wall_intro: "¡Ni hao, {name}! Soy Fu, un murcielaguito. ¡Estamos en la Gran Muralla China! Corre, salta sobre piedras y faroles y junta todos los murciélagos: ¡en China traen buena suerte!",
+  china_wall_quizQ: "¿Qué significa el murciélago en China?", china_wall_quizA: ["Buena suerte y felicidad", "Mala suerte", "Lluvia"],
+  china_wall_fact: "En China el murciélago es un símbolo de buena suerte y felicidad. Se ve mucho en el arte y en las decoraciones de fiestas y celebraciones.",
+  lys_china_wall_q: "¿Sabes cuánto mide la Gran Muralla China?",
+  lys_china_wall_a: "Todas las partes de la Gran Muralla juntas miden más de 21,000 kilómetros. ¡Es más de la mitad de una vuelta a toda la Tierra!",
+  china_bamboo_intro: "Shh, {name}: en el bosque de bambú vive una familia de pandas. ¡Los pandas tienen hambre! Atrapa bambú, hojas y peces para ellos, ¡pero nada de zapatos ni calcetines!",
+  china_bamboo_quizQ: "¿Qué es lo que más les gusta comer a los pandas?", china_bamboo_quizA: ["Bambú", "Chocolate", "Queso"],
+  china_bamboo_fact: "Los pandas solo viven en China. Son blancos y negros, muy tiernos, y comen bambú casi todo el día.",
+  lys_china_bamboo_q: "¿Sabes qué más comen los pandas además de bambú?",
+  lys_china_bamboo_a: "Los pandas comen sobre todo bambú, pero también otras plantas y a veces incluso animalitos o peces.",
+  china_beijing_intro: "¡Bienvenido a Pekín, {name}, la capital de China! En el mercado hay fideos, arroz, dumplings y faroles rojos. ¡Juega memoria conmigo!",
+  china_beijing_quizQ: "¿Cuál es la capital de China?", china_beijing_quizA: ["Pekín", "Shanghái", "Hong Kong"],
+  china_beijing_fact: "En China se comen muchos fideos y mucho arroz, a menudo con palillos. La gente habla chino.",
+  lys_china_beijing_q: "¿Sabes cuántas personas viven en Pekín?",
+  lys_china_beijing_a: "En Pekín, la capital de China, viven más de 21 millones de personas. Es una ciudad enorme y llena de vida.",
+  china_newyear_intro: "¡Hoy es el Año Nuevo chino, {name}! Hay fuegos artificiales y faroles rojos por todas partes. Unos dragoncitos de la suerte andan saltando: ¡corre hacia cada uno y regálale un sobre rojo!",
+  china_newyear_help: "Camina con ◀ ▶ y salta con «Saltar». Cada dragoncito al que llegas te da un punto, ¡y varios a la vez dan bono! Sé rápido: los dragones que miran a su alrededor están a punto de irse saltando. Salta para alcanzar las monedas en el aire. Tienes 40 segundos.",
+  china_newyear_quizQ: "¿Qué representan los dragones en China?", china_newyear_quizA: ["La buena suerte y la fuerza", "La mala suerte", "El miedo"],
+  china_newyear_fact: "Los dragones en China son criaturas mágicas y amistosas. Traen buena suerte y lluvia para los cultivos, y son un símbolo de poder.",
+  lys_china_newyear_q: "¿Sabes por qué en Año Nuevo hay tanto rojo y tantos fuegos artificiales?",
+  lys_china_newyear_a: "Una historia antigua cuenta del monstruo Nian, que le tiene miedo a los ruidos fuertes y al color rojo. Por eso hay fuegos artificiales, faroles rojos y sobres rojos con regalos.",
+  china_mountains_intro: "Mira, {name}: ¡las Montañas Aleluya en Zhangjiajie! Las rocas parecen tocar las nubes. ¡Toma las fotos más bonitas para Abu!",
+  china_mountains_quizQ: "¿Cómo se llaman los altos pilares de roca de Zhangjiajie?", china_mountains_quizA: ["Montañas Aleluya", "Alpes", "Pirámides"],
+  china_mountains_fact: "Las Montañas Aleluya son pilares de roca muy altos que llegan hasta las nubes. Están en un lugar llamado Zhangjiajie, en China.",
+  lys_china_mountains_q: "¿Sabes qué película se inspiró en estas montañas?",
+  lys_china_mountains_a: "¡La película «Avatar»! Las montañas flotantes del mundo de Pandora se parecen a estos pilares de roca de Zhangjiajie.",
+
+  indonesiaGuide: "Kiki, el mono", indonesiaFacts: "Capital: Yakarta · Habitantes: unos 280 millones (2024)",
+  indonesiaSections: ["Bosque de monos de Ubud", "Sopa bakso", "Templo de Uluwatu", "Raja Ampat", "Komodo"],
+  indonesia_monkeys_intro: "¡Selamat datang, {name}! Soy Kiki, un mono del Bosque de los Monos de Ubud, en la isla de Bali. ¡Sí, la isla de verdad se llama Bali! Mis amigos tienen hambre. ¡Corre hacia cada mono y llévale un plátano!",
+  indonesia_monkeys_help: "Camina con ◀ ▶ y salta con «Saltar». Cada mono al que llegas recibe un plátano y te da un punto, ¡y varios a la vez dan bono! Sé rápido: los monos que miran a su alrededor están a punto de trepar y irse. Tienes 40 segundos.",
+  indonesia_monkeys_quizQ: "¿Cómo se llama la isla del Bosque de los Monos?", indonesia_monkeys_quizA: ["Bali", "Sumatra", "Hawái"],
+  indonesia_monkeys_fact: "En el Bosque de los Monos de Ubud, en la isla de Bali, viven libres más de 700 monos.",
+  lys_indonesia_monkeys_q: "¿Sabes cuántos monos viven en el Bosque de los Monos de Ubud?",
+  lys_indonesia_monkeys_a: "Más de 700 monos viven ahí libres. Bali les dio fruta a algunos de ellos.",
+  indonesia_bakso_intro: "¿Tienes hambre, {name}? ¡Vamos a cocinar bakso, una sopa de albóndigas! Atrapa fideos, albóndigas, huevos, verduras y cebollas, ¡pero nada de zapatos ni calcetines!",
+  indonesia_bakso_quizQ: "¿Qué es el bakso?", indonesia_bakso_quizA: ["Una sopa de albóndigas", "Un pastel", "Un baile"],
+  indonesia_bakso_fact: "El bakso es un platillo muy popular de Indonesia: un caldo sabroso con albóndigas, fideos y verduras. Se come en todo el país.",
+  lys_indonesia_bakso_q: "¿Sabes cuántas islas tiene Indonesia?",
+  lys_indonesia_bakso_a: "¡Indonesia tiene más de 17,000 islas! Cada una es diferente: desde las ciudades llenas de vida de Java hasta las playas tranquilas de Bali.",
+  indonesia_uluwatu_intro: "Ahora caminamos al famoso templo de Uluwatu, {name}. Está en lo alto de un acantilado sobre el mar. ¡Salta sobre piedras y ramas, y cuidado con los monos traviesos! Junta flores en el camino.",
+  indonesia_uluwatu_quizQ: "¿Cuántos templos hay en Indonesia?", indonesia_uluwatu_quizA: ["Más de 10,000", "Exactamente 3", "Ni uno solo"],
+  indonesia_uluwatu_fact: "El templo de Uluwatu, en la isla de Bali, está en lo alto de un acantilado, justo encima del mar.",
+  lys_indonesia_uluwatu_q: "¿Sabes por qué en Bali hay canastitas con flores por todas partes?",
+  lys_indonesia_uluwatu_a: "Son ofrendas. En Bali la gente pone todos los días canastitas de hojas de palma con flores, para dar gracias y rezar.",
+  indonesia_rajaampat_intro: "¡Estamos buceando en Raja Ampat, {name}! Aquí hay corales preciosos y peces de colores. ¡Junta conchas y cuidado con las medusas y los peces globo!",
+  indonesia_rajaampat_quizQ: "¿Qué hay bajo el agua en Raja Ampat?", indonesia_rajaampat_quizA: ["Arrecifes de coral y peces de colores", "Nieve", "Pirámides"],
+  indonesia_rajaampat_fact: "Raja Ampat es un paraíso para los buzos. Es famoso por sus arrecifes de coral, sus peces de colores y su agua cristalina.",
+  lys_indonesia_rajaampat_q: "¿Sabes qué son los corales?",
+  lys_indonesia_rajaampat_a: "Los corales parecen plantas o piedras, ¡pero son animalitos diminutos! Muchísimos juntos construyen arrecifes enormes y de colores.",
+  indonesia_komodo_intro: "¡Bienvenido a la isla de Komodo, {name}! Aquí viven dragones enormes. Toma las fotos más bonitas para Abu, ¡pero mejor desde lejos!",
+  indonesia_komodo_quizQ: "¿Qué es un dragón de Komodo?", indonesia_komodo_quizA: ["El lagarto más grande del mundo", "Un pájaro", "Un pez"],
+  indonesia_komodo_fact: "La isla de Komodo es un lugar mágico donde viven dragones enormes, con playas bonitas y peces de colores en el mar.",
+  lys_indonesia_komodo_q: "¿Sabes qué es un dragón de Komodo?",
+  lys_indonesia_komodo_a: "El dragón de Komodo es el lagarto más grande del mundo y puede medir hasta 3 metros. Vive en Komodo y en algunas islas vecinas.",
+
+  australiaGuide: "Joey, el canguro", australiaFacts: "Capital: Canberra · Habitantes: unos 27 millones (2024)",
+  australiaSections: ["Outback", "Animales de Australia", "Ópera de Sídney", "Canguros", "Gran Barrera de Coral"],
+  australia_outback_intro: "¡G'day, {name}! Soy Joey, un canguro. ¡Ven, vamos a saltar por el outback! Salta sobre piedras, troncos y serpientes y junta bumeranes.",
+  australia_outback_quizQ: "¿Cuál es la capital de Australia?", australia_outback_quizA: ["Canberra", "Sídney", "Melbourne"],
+  australia_outback_fact: "Los aborígenes son los primeros habitantes de Australia. Viven ahí desde hace más de 65,000 años y tienen muchas lenguas y tradiciones distintas.",
+  lys_australia_outback_q: "¿Sabes qué es un bumerán?",
+  lys_australia_outback_a: "Un bumerán es un palo curvo para lanzar de los aborígenes australianos. Algunos bumeranes vuelan en una gran curva y regresan a quien los lanzó.",
+  australia_animals_intro: "En Australia viven animales muy especiales, {name}: canguros, koalas, lagartos y cacatúas. ¡Juega memoria conmigo!",
+  australia_animals_quizQ: "¿Qué animal vive en Australia?", australia_animals_quizA: ["El koala", "El oso polar", "La llama"],
+  australia_animals_fact: "En Australia los canguros saltan, los koalas abrazan árboles y los ornitorrincos ponen huevos. Hay aves de colores, lagartos grandes y wombats muy tiernos.",
+  lys_australia_animals_q: "¿Puedes nombrar animales que viven en Australia?",
+  lys_australia_animals_a: "Por ejemplo el ornitorrinco, el canguro, el koala, el wombat, el emú, el lagarto de lengua azul, las serpientes y el equidna. ¡Muchos solo viven en Australia!",
+  australia_opera_intro: "Esta noche hay un concierto en la Ópera de Sídney, {name}. Atrapa los instrumentos para la orquesta, ¡pero nada de zapatos ni calcetines!",
+  australia_opera_quizQ: "¿Cómo es la Ópera de Sídney?", australia_opera_quizA: ["Como conchas o velas enormes", "Como una pirámide", "Como una torre de hierro"],
+  australia_opera_fact: "La Ópera de Sídney es un edificio famoso con forma de conchas o velas enormes. Ahí hay obras de teatro, conciertos y espectáculos.",
+  lys_australia_opera_q: "¿Sabes qué es un didgeridoo?",
+  lys_australia_opera_a: "El didgeridoo es un instrumento de viento largo de los aborígenes australianos. Se hace con una rama que las termitas ahuecaron por dentro. Suena grave, como un zumbido.",
+  australia_kangaroos_intro: "¡Llegaron mis amigos, {name}! Corre hacia cada canguro y salúdalo, pero rápido: ¡a los canguros les encanta irse saltando!",
+  australia_kangaroos_help: "Camina con ◀ ▶ y salta con «Saltar». Cada canguro al que llegas te da un punto, ¡y varios a la vez dan bono! Los canguros que miran a su alrededor están a punto de irse saltando. Tienes 40 segundos.",
+  australia_kangaroos_quizQ: "¿Cómo se llama la cría del canguro?", australia_kangaroos_quizA: ["Joey", "Cachorro", "Becerro"],
+  australia_kangaroos_fact: "La cría del canguro se llama joey. Crece dentro de la bolsa que su mamá tiene en la panza.",
+  lys_australia_kangaroos_q: "¿Sabes qué tiene de especial el ornitorrinco?",
+  lys_australia_kangaroos_a: "El ornitorrinco es un mamífero, ¡y aun así pone huevos! Tiene un pico como de pato y vive cerca del agua.",
+  australia_reef_intro: "¡Estamos en la Gran Barrera de Coral, {name}! Bajo el agua pasan tortugas, peces y delfines. ¡Toma las fotos más bonitas para Abu!",
+  australia_reef_quizQ: "¿Cómo se llama el arrecife de coral más grande del mundo?", australia_reef_quizA: ["Gran Barrera de Coral", "Raja Ampat", "Matterhorn"],
+  australia_reef_fact: "Australia es una isla enorme con desiertos, selvas y la Gran Barrera de Coral, el arrecife de coral más grande del mundo.",
+  lys_australia_reef_q: "¿Sabes dónde vive la mayoría de la gente en Australia?",
+  lys_australia_reef_a: "Más del 90 por ciento de los australianos vive a menos de 100 kilómetros de la costa.",
+
+  hawaiiGuide: "Kura-Kura, la tortuga", hawaiiFacts: "Capital: Honolulu · Habitantes: unos 1.4 millones (2024) · un estado de EE. UU.",
+  hawaiiSections: ["Surf", "Aloha", "Mantarrayas", "Piña y coco", "Volcán Kilauea"],
+  hawaii_surf_intro: "¡Aloha, {name}! Soy Kura-Kura, una tortuga marina. ¡Agarra la tabla de surf! Salta sobre rocas y corales y junta flores de hibisco.",
+  hawaii_surf_quizQ: "¿Qué significa «aloha»?", hawaii_surf_quizA: ["Hola, adiós y amor", "Buenas noches", "¡Cuidado, ola!"],
+  hawaii_surf_fact: "En Hawái la gente surfea desde hace cientos de años. Surfeando, Bali se hizo amiga de Kura-Kura.",
+  lys_hawaii_surf_q: "¿Sabes qué es Honolulu?",
+  lys_hawaii_surf_a: "Honolulu es la capital de Hawái. Está en la isla de Oahu. Bali la vio desde arriba mientras caminaba por los senderos de la costa.",
+  hawaii_aloha_intro: "¡Bienvenido a Hawái, {name}, lleno de sol, arena y sonrisas! Hay flores, piñas, cocos y volcanes. ¡Juega memoria conmigo!",
+  hawaii_aloha_quizQ: "¿Qué es un lei?", hawaii_aloha_quizA: ["Un collar de flores", "Una tabla de surf", "Una sopa"],
+  hawaii_aloha_fact: "En Hawái se baila el hula al ritmo del ukulele, una guitarrita de cuatro cuerdas.",
+  lys_hawaii_aloha_q: "¿Sabes qué es un lei?",
+  lys_hawaii_aloha_a: "Un lei es un collar de flores. En Hawái se lo ponen a los invitados como bienvenida, como señal de cariño y amistad.",
+  hawaii_manta_intro: "¿Alguna vez has visto una manta, {name}? ¿No? ¡Ven conmigo, vamos a hacer esnórquel! Nada hacia los peces de colores y cuéntalos, y cuidado con las medusas.",
+  hawaii_manta_quizQ: "¿Cuánto puede medir una mantarraya?", hawaii_manta_quizA: ["Hasta 9 metros", "10 centímetros", "1 kilómetro"],
+  hawaii_manta_fact: "Las mantarrayas pueden medir hasta 9 metros y pesar unos 3,000 kilos. Son enormes, pero muy tranquilas.",
+  lys_hawaii_manta_q: "¿Sabes qué come una manta?",
+  lys_hawaii_manta_a: "Aunque es enorme, la manta come animalitos diminutos llamados plancton. Para eso nada con la boca muy abierta.",
+  hawaii_fruit_intro: "¡Hora del snack, {name}! Atrapa piñas, cocos, plátanos y mangos, ¡pero nada de zapatos ni calcetines!",
+  hawaii_fruit_quizQ: "¿Qué frutas son populares en Hawái?", hawaii_fruit_quizA: ["La piña y el coco", "Las bolas de nieve", "Las piñas de pino"],
+  hawaii_fruit_fact: "En Hawái hay cosas deliciosas de piña y de coco. ¡No olvides probarlas!",
+  lys_hawaii_fruit_q: "¿Sabes cómo crece una piña?",
+  lys_hawaii_fruit_a: "¡No en un árbol! La piña crece en el centro de una planta bajita con hojas puntiagudas, justo encima del suelo. Tarda unos dos años en madurar.",
+  hawaii_volcano_intro: "Mira, {name}: ¡el volcán Kilauea! En la costa de enfrente pasan animales. ¡Toma las fotos más bonitas para Abu!",
+  hawaii_volcano_quizQ: "¿Cómo se llama un volcán activo de Hawái?", hawaii_volcano_quizA: ["Kilauea", "Matterhorn", "Etna"],
+  hawaii_volcano_fact: "Hawái es famoso por sus volcanes activos, como el Kilauea y el Mauna Loa, donde se pueden ver ríos de lava y erupciones.",
+  lys_hawaii_volcano_q: "¿Sabes qué es la lava?",
+  lys_hawaii_volcano_a: "La lava es roca derretida y muy caliente que sale del interior de la Tierra. Al enfriarse se vuelve dura otra vez, ¡y así se forma tierra nueva! Las islas de Hawái nacieron de volcanes.",
+
+  mexicoGuide: "Axo, el ajolote", mexicoFacts: "Capital: Ciudad de México · Habitantes: unos 130 millones (2024)",
+  mexicoSections: ["Playa de Tulum", "Guacamole", "Cenote Chac Mool", "Día de Muertos", "Avistamiento de ballenas"],
+  mexico_tulum_intro: "¡Hola, {name}! Soy Axo, un ajolote. Luna está jugando futbol en la playa de Tulum. Te pasa los balones: ¡corre y regrésaselos de una patada! Pero cuidado con el cangrejo que cruza la playa.",
+  mexico_tulum_help: "Camina con ◀ ▶ y salta con «Saltar». Cada balón al que llegas te da un punto, ¡y varios a la vez dan bono! Sé rápido o los balones se van rodando. Cuando parpadea un «!» rojo en el borde, viene un cangrejo: ¡sáltalo! Tienes 40 segundos.",
+  mexico_tulum_quizQ: "¿Quién construyó las pirámides de Tulum?", mexico_tulum_quizA: ["Los mayas", "Los vikingos", "Los romanos"],
+  mexico_tulum_fact: "Las pirámides de Tulum se construyeron entre los años 1200 y 1450 por los mayas, una civilización antigua.",
+  lys_mexico_tulum_q: "¿Sabes qué es un ajolote?",
+  lys_mexico_tulum_a: "El ajolote es un animal muy especial de México que vive en el agua. Tiene branquias como plumitas, una gran sonrisa, ¡y puede regenerar sus brazos y patas si se lastima!",
+  mexico_guacamole_intro: "¡Ahora hacemos guacamole en el molcajete, {name}! Atrapa aguacates, jitomates, cebollas, chiles y sal, ¡pero nada de zapatos ni calcetines!",
+  mexico_guacamole_quizQ: "¿Con qué se hace el guacamole?", mexico_guacamole_quizA: ["Con aguacate", "Con chocolate", "Con pescado"],
+  mexico_guacamole_fact: "El molcajete se hace de piedra volcánica. México tiene muchos volcanes: el Volcán de Colima mide 3,820 metros y lanza columnas de ceniza de hasta 5 kilómetros de altura.",
+  lys_mexico_guacamole_q: "¿Sabes qué es un molcajete?",
+  lys_mexico_guacamole_a: "El molcajete es un mortero pesado de piedra volcánica con su tejolote. En México se usa para moler los ingredientes de la salsa y del guacamole.",
+  mexico_cenote_intro: "Luna nos contó de un tesoro secreto… ¡en el cenote Chac Mool! Bucea por la cueva, {name}, junta piedras preciosas y esquiva las estalactitas. ¡Al final te espera el tesoro!",
+  mexico_cenote_quizQ: "¿Qué es un cenote?", mexico_cenote_quizA: ["Una cueva con agua", "Un volcán", "Una sopa"],
+  mexico_cenote_fact: "Las cuevas del cenote Chac Mool son misteriosas. Bajo el agua brillante hay pasadizos que se retuercen y estalactitas que brillan.",
+  lys_mexico_cenote_q: "¿Sabes qué son las estalactitas y las estalagmitas?",
+  lys_mexico_cenote_a: "¡Son piedras que se forman gota a gota! Las estalactitas cuelgan del techo y las estalagmitas crecen desde el suelo. Se forman muy despacio con gotas de agua con cal, a veces durante miles de años.",
+  mexico_muertos_intro: "¡Hoy es Día de Muertos, {name}! Mira, ella es la Catrina: no tengas miedo, es muy amable. ¡Juega memoria con nosotros!",
+  mexico_muertos_quizQ: "¿Qué se hace en el Día de Muertos?", mexico_muertos_quizA: ["Recordar a los seres queridos que ya murieron", "Hacer muñecos de nieve", "Esquiar"],
+  mexico_muertos_fact: "En el Día de Muertos las familias recuerdan a sus seres queridos que ya murieron. Ponen altares con flores y comida para honrar su memoria.",
+  lys_mexico_muertos_q: "¿Sabes qué es el pan de muerto?",
+  lys_mexico_muertos_a: "El pan de muerto es un pan dulce que se hace para el Día de Muertos. Es redondo y casi siempre lleva adornos en forma de huesitos.",
+  mexico_whales_intro: "¡Vamos en lancha al mar, {name}! En México se pueden ver ballenas. ¡Toma las fotos más bonitas para Abu!",
+  mexico_whales_quizQ: "¿Qué ballenas se pueden ver en México?", mexico_whales_quizA: ["Jorobadas, grises y azules", "Solo peces dorados", "Osos polares"],
+  mexico_whales_fact: "En México se pueden ver ballenas grandes como la jorobada, la ballena gris y hasta la ballena azul.",
+  lys_mexico_whales_q: "¿Sabes qué tan grande es la ballena azul?",
+  lys_mexico_whales_a: "La ballena azul es el animal más grande del mundo. Puede medir hasta 30 metros, ¡tan largo como tres autobuses en fila!",
+});
+
 // ---- core.js ----
 // ===== Grundlagen: Speichern, Sprache, Vorlesen, Töne, Bilder, Eingabe, Zeichenfläche =====
 const BOOK_URL = ''; // Amazon-Link zum Buch hier eintragen, dann erscheint der Knopf "Das Buch zum Spiel"
@@ -3176,6 +3640,7 @@ const AuroraFlight = (function () {
 // (abwechselnd normal/gespiegelt aneinandergehängt, damit keine Naht entsteht). Fehlt es, wird ein einfacher Platzhalter gezeichnet.
 // Figuren genauso: gibt es ein Sprite (tools/sprites.json, z. B. "pigeon"), wird es benutzt, sonst ein gezeichneter Platzhalter.
 const BG_IMG = {};
+const WATER_SCENES = ['id_reef', 'hi_snorkel', 'mx_cenote', 'au_reef'];   // Unterwasser-Platzhalter (bis das Bild da ist)
 const BG_FOCUS = { it_sanmarco: 0.4 };   // stehende Bilder: welche Stelle (0 = links, 1 = rechts) in der Bildschirmmitte steht – sonst 0.5
 let SCENE_TITLE = '';   // Name des Abschnitts (für den Platzhalter-Hinweis unten links)
 function bgImage(name) {
@@ -3195,7 +3660,7 @@ function drawBgImage(img, camX, par, mitte) {   // mitte = Bild steht still (Zah
 function drawScene(name, camX, now, par) {
   const img = bgImage(name);
   if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par, !camX && par === undefined ? (BG_FOCUS[name] || 0.5) : 0); return; }
-  (SCENE[name] || SCENE._generic)(camX || 0, now, name);
+  (SCENE[name] || (WATER_SCENES.includes(name) ? SCENE._water : SCENE._generic))(camX || 0, now, name);
 }
 function emoji(ch, x, y, size, rot, alpha) {   // Emoji als Platzhalter-Figur (unten in der Mitte = x/y)
   ctx.save(); if (alpha !== undefined) ctx.globalAlpha = alpha;
@@ -3296,6 +3761,19 @@ const SCENE = {
     ctx.fillStyle = '#2a2335'; ctx.fillRect(0, 650, VW, VH - 650);
     label('Filmfestival Cannes');
   },
+  // Unter Wasser (Platzhalter für die Tauch-Abschnitte): Wasseroberfläche oben, Lichtstrahlen, Sand und Korallen unten
+  _water(camX, now, name) {
+    const cave = name === 'mx_cenote', top = cave ? '#0e4f57' : '#39b6e6', bot = cave ? '#03161c' : '#0a4f8c';
+    const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    if (cave) { ctx.fillStyle = '#2b2119'; ctx.beginPath(); ctx.moveTo(0, 0); for (let x = 0; x <= VW + 40; x += 40) ctx.lineTo(x, 70 + Math.sin((x + camX * 0.3) / 70) * 25 + Math.sin((x + camX * 0.3) / 23) * 10); ctx.lineTo(VW, 0); ctx.fill(); }
+    else { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 126, VW, 4); ctx.fillStyle = '#9ad9f5'; ctx.fillRect(0, 0, VW, 126); }
+    ctx.save(); ctx.globalAlpha = cave ? 0.18 : 0.12; ctx.fillStyle = '#fff';   // Lichtstrahlen
+    for (let i = 0; i < 6; i++) { const x = ((i * 260 - camX * 0.15) % (VW + 300) + VW + 300) % (VW + 300) - 150, w = 40 + (i % 3) * 25; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + w, 0); ctx.lineTo(x + w + 160, VH); ctx.lineTo(x + 100, VH); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = cave ? '#3a3126' : '#e8d29a'; ctx.beginPath(); ctx.moveTo(0, VH); for (let x = 0; x <= VW + 40; x += 40) ctx.lineTo(x, 650 + Math.sin((x + camX * 0.5) / 90) * 12); ctx.lineTo(VW, VH); ctx.fill();
+    if (!cave) { const C = ['🪸', '🌿', '🪸', '🐚']; for (let i = -1; i < VW / 180 + 2; i++) { const wx = Math.floor(camX * 0.5 / 180) + i; emoji(C[((wx % 4) + 4) % 4], wx * 180 - camX * 0.5 + 40, 680, 70 + (wx % 3) * 14); } }
+    label(SCENE_TITLE || name);
+  },
   // Allgemeiner Platzhalter (Farben je nach Land)
   _generic(camX, now, name) {
     const P = SCENE_PAL[name] || ['#7ec8f5', '#d8efff', '#8fbf6a', '#c9b37e', ''];
@@ -3319,6 +3797,17 @@ const SCENE_PAL = {
   in_holi: ['#ffd1e8', '#fff4c2', '#f08ac0', '#f5c06a', '🎉'], in_market: ['#f6b26b', '#ffe0b0', '#d9534f', '#c9905a', '🏮'],
   in_street: ['#f4c27a', '#ffe7c0', '#c9824a', '#d9a86c', '🧺'], in_kitchen: ['#f3c58e', '#ffe2b8', '#b5652f', '#8a4b22', '🍛'],
   in_taj: ['#8fcff7', '#eaf7ff', '#5f9e4f', '#e9e2d0', '🕌'],
+  cn_wall: ['#8cc8f2', '#e9f5ff', '#6f9e5a', '#a89a86', '🏮'], cn_bamboo: ['#a9dca0', '#e9f7e4', '#4f8f45', '#7aa65a', '🎋'],
+  cn_beijing: ['#f2b8a0', '#ffe9d9', '#c0392b', '#d9b48a', '🏮'], cn_newyear: ['#5a1a2a', '#b23a3a', '#7a1f1f', '#b0402e', '🏮'],
+  cn_mountains: ['#9fd0f0', '#f0f8ff', '#5e8f5a', '#7fa86c', '⛰️'],
+  id_monkeys: ['#7fbf7a', '#d6efc9', '#3f7f3a', '#6b8f4a', '🐒'], id_bakso: ['#f3c58e', '#ffe6c2', '#b5652f', '#8a4b22', '🍜'],
+  id_uluwatu: ['#6fbff2', '#e2f4ff', '#8a7a5a', '#c9b38a', '🛕'], id_komodo: ['#8fd0f0', '#eef8ff', '#7a9a5a', '#d8c08a', '🦎'],
+  au_outback: ['#f2a65a', '#ffe0b0', '#c9652f', '#d9864a', '🪨'], au_animals: ['#7fc6f0', '#e6f5ff', '#6fa85a', '#9ac27a', '🦘'],
+  au_opera: ['#1c2a5a', '#3d5a9a', '#2a3a6a', '#2b3550', '🎶'], au_bush: ['#8fcff0', '#eef8ff', '#8aa85a', '#c9a86a', '🌳'],
+  hi_surf: ['#5fc4f5', '#e2f6ff', '#3fa0d0', '#1f8fd6', '🌊'], hi_beach: ['#6ec8f5', '#e6f7ff', '#4fa85a', '#f2dfa8', '🌺'],
+  hi_market: ['#8fd4f0', '#f0faff', '#5fa85a', '#e9d39a', '🍍'], hi_volcano: ['#f59a5a', '#ffd9b0', '#5a4a4a', '#3a3a3a', '🌋'],
+  mx_tulum: ['#5fc8f5', '#e6f8ff', '#a8c87a', '#f2dfb0', '🏝️'], mx_kitchen: ['#f5c58e', '#ffe6c2', '#c0612f', '#8a4b22', '🥑'],
+  mx_muertos: ['#3a1f5a', '#a04a8a', '#7a3a2a', '#5a3a2a', '💀'], mx_whales: ['#6fc0f2', '#e6f6ff', '#2f88c9', '#1f6fae', '🐋'],
 };   // Farben + Wahrzeichen für den allgemeinen Platzhalter: [Himmel oben, Himmel unten, Hügel, Boden, Emoji]
 function shade(hex, d) { const n = parseInt(hex.slice(1), 16), c = v => Math.max(0, Math.min(255, v + d)); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => c(v).toString(16).padStart(2, '0')).join(''); }
 
@@ -3385,6 +3874,7 @@ const Mini = (function () {
   // ---------- Kai (läuft, springt) ----------
   function kaiNew(x) { return { x, y: GY, vx: 0, vy: 0, ground: true, face: 1, dist: 0, blink: 0 }; }
   function kaiFrame(k) {
+    if (D && D.rider && IMG[D.rider]) { const R = IMG[D.rider].frames; return R[Math.floor(k.dist / 40) % R.length]; }   // z. B. Kai auf dem Surfbrett (Hawaii)
     const J = IMG.kai_jump.frames;
     if (!k.ground) return k.vy < -420 ? J[2] : k.vy < -120 ? J[3] : k.vy < 160 ? J[4] : J[5];
     if (Math.abs(k.vx) < 30) return IMG.kai_stand.frames[0];
@@ -3662,6 +4152,7 @@ const Mini = (function () {
       for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
       // Ziel
       if (S.len > L && S.len < R) { ctx.fillStyle = '#fff'; ctx.fillRect(S.len, GY - 200, 10, 200); emoji('🏁', S.len + 40, GY - 150, 70); }
+      if (D.rider && !IMG[D.rider]) drawBoard(S.kai, now);   // Platzhalter: Surfbrett unter Kai, bis das Bild da ist
       drawKai(S.kai); drawFloats();
       ctx.restore();
       lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
@@ -3670,7 +4161,13 @@ const Mini = (function () {
       byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
     },
   };
-  function hurt() { const k = S.kai; if (k.blink > 0) return; S.hits++; k.blink = 1.1; SFX.hit(); const l = Math.min(3, S.score); S.score -= l; float(l ? '−' + l : t('ouch'), k.x, k.y - 200, '#ff8a8a'); }
+  function drawBoard(k, now) {
+    const y = k.y + 4 + Math.sin(now / 180) * 3;
+    ctx.save(); ctx.translate(k.x, y); ctx.rotate(-0.04); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(0, 0, 95, 13, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ff6b3d'; ctx.fillRect(-95, -2, 190, 4); ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(k.x - 90 - i * 18, y + 8 - Math.abs(Math.sin(now / 120 + i)) * 10, 7 - i, 0, 7); ctx.fill(); }
+  }
+  function hurt() { const k = S.kai; if (k.blink > 0) return; S.hits++; k.blink = 1.1; SFX.hit(); const l = Math.min(3, S.score); S.score -= l; float(l ? '−' + l : t('ouch'), k.x, Math.max(70, k.y - 200), '#ff8a8a'); }
   function drawObstacle(o) {
     const art = D.obstacles && IMG[D.obstacles[o.kind % D.obstacles.length]];
     if (art) { drawSprite(art.frames[0], o.x, GY + 4, false, 1, o.h * 1.25 / art.frames[0].h); return; }
@@ -3785,9 +4282,111 @@ const Mini = (function () {
   addEventListener('resize', layoutMem);
 
   // =====================================================================
+  // SWIM: Kai taucht/schnorchelt von allein nach rechts, mit ⬆/⬇ hoch und runter, sammelt Dinge,
+  // weicht Quallen & Co. aus (Raja Ampat, Hawaii). cave: true = Tropfsteinhöhle mit Stalaktiten oben und Stalagmiten unten (Cenote).
+  // =====================================================================
+  const WT = 130;   // Wasseroberfläche (oben)
+  const swim = {
+    btn: [{ ic: '⬇', lb: 'btnDown' }, { ic: '⬆', lb: 'btnUp' }], move: false, canvas: true, down: true,
+    setup() {
+      const L = D.length || 12000, hz = D.hazards || ['🪼']; S.len = L; S.t = 0; S.hits = 0;
+      const k = S.kai = kaiNew(200); k.y = (WT + GY) / 2; k.vy = 0; k.vx = D.speed || 360;
+      S.haz = []; S.pick = []; S.rocks = [];
+      let x = 1000, i = 0;
+      while (x < L - 600) {
+        let mid;
+        if (D.cave) {   // abwechselnd ein Tropfstein von oben bzw. von unten, Sammelsachen im freien Teil
+          const top = i % 2 === 0, h = 180 + rnd(i * 1.7 + 2) * 120; S.rocks.push({ x, top, h, w: 150 });
+          mid = top ? (WT + h + GY) / 2 + 20 : (WT + GY - h) / 2 - 20;
+          if (D.hazards && rnd(i * 4.1) < 0.35) S.haz.push({ x: x + 260, y: (WT + GY) / 2, ph: rnd(i) * 6, e: hz[i % hz.length], amp: 120 });
+        } else {
+          mid = WT + 90 + rnd(i * 2.9 + 1) * (GY - WT - 180);
+          if (rnd(i * 2.3 + 1) < 0.75) S.haz.push({ x: x + 40, y: WT + 90 + rnd(i * 5.1) * (GY - WT - 180), ph: rnd(i) * 6, e: hz[i % hz.length], amp: 40 + rnd(i * 3) * 60 });
+        }
+        for (let j = 0; j < 4; j++) S.pick.push({ x: x - 200 + j * 90 + (D.cave ? 0 : -60), y: mid + Math.sin(j * 1.3 + i) * 40 });
+        x += (D.cave ? 600 : 520) + rnd(i * 1.3) * 300; i++;
+      }
+      S.coins = []; for (let j = 0; j < COINS; j++) { const cx = 1500 + (L - 2400) * (j + 0.5) / COINS; S.coins.push({ id: coinId(j), x: cx, y: WT + 70 + rnd(j * 7.7) * 120 }); }
+      S.bub = []; S.total = S.pick.length;
+    },
+    update(dt) {
+      const k = S.kai; S.t += dt; k.blink = Math.max(0, k.blink - dt);
+      for (const b of S.bub) { b.y -= 70 * dt; b.x += Math.sin(S.t * 4 + b.p) * 20 * dt; b.t += dt; }
+      S.bub = S.bub.filter(b => b.t < 2.5 && b.y > WT);
+      if (Math.random() < dt * 3) S.bub.push({ x: k.x + 70, y: k.y - 10, p: Math.random() * 6, t: 0, r: 3 + Math.random() * 5 });
+      if (S.done) { k.x += k.vx * dt; S.doneT += dt; if (S.doneT > 1.4) finish(); return; }
+      const tv = INPUT.act ? -320 : INPUT.duck ? 320 : 50;   // ohne Taste sinkt Kai ganz langsam
+      k.vy += (tv - k.vy) * Math.min(1, dt * 5); k.y = Math.max(WT + 45, Math.min(GY - 40, k.y + k.vy * dt));
+      k.x += k.vx * dt; k.dist += k.vx * dt;
+      for (const h of S.haz) { const hy = h.y + Math.sin(S.t * 1.8 + h.ph) * h.amp; if (!h.hit && Math.abs(h.x - k.x) < 64 && Math.abs(hy - k.y) < 44) { h.hit = true; hurt(); } }
+      for (const r of S.rocks) {
+        const d = Math.abs(k.x + 40 - r.x); if (d > r.w / 2) continue;
+        const hh = r.h * (1 - d / (r.w / 2));   // Höhe des Tropfsteins an dieser Stelle (Spitze in der Mitte)
+        if (!r.hit && (r.top ? k.y - 28 < WT + hh : k.y + 28 > GY - hh)) { r.hit = true; hurt(); }
+      }
+      for (const p of S.pick) if (!p.got && Math.abs(p.x - k.x) < 60 && Math.abs(p.y - k.y) < 48) { p.got = true; S.score++; tone(1400 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const c of S.coins) if (!coinTaken(c.id) && Math.abs(c.x - k.x) < 60 && Math.abs(c.y - k.y) < 50 && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
+    },
+    draw(now) {
+      const k = S.kai, cam = k.x - VW * 0.25; drawScene(D.scene, cam, now, 0.5);
+      ctx.save(); ctx.translate(-cam, 0);
+      const L = cam - 200, R = cam + VW + 200;
+      if (D.manta) for (let mx = 1600; mx < S.len; mx += 3200) { const x = mx + Math.sin(now / 3000 + mx) * 300 + (k.x - mx) * 0.55; if (x > L - 300 && x < R + 300) drawManta(x, WT + 150 + Math.sin(now / 1400 + mx) * 40, now); }   // grosser Manta gleitet im Hintergrund vorbei
+      for (const r of S.rocks) if (r.x > L && r.x < R) drawStalactite(r);
+      for (const p of S.pick) if (!p.got && p.x > L && p.x < R) emoji(D.pick || '🐚', p.x, p.y + 24 + Math.sin(now / 300 + p.x) * 5, 48);
+      for (const h of S.haz) if (!h.hit && h.x > L && h.x < R) emoji(h.e, h.x, h.y + 36 + Math.sin(S.t * 1.8 + h.ph) * h.amp, 74, Math.sin(now / 400 + h.ph) * 0.15);
+      for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      if (S.len > L && S.len < R + 200) drawGoal(S.len + 120, now);
+      ctx.fillStyle = 'rgba(255,255,255,.6)'; for (const b of S.bub) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }
+      drawSwimmer(k, now); drawFloats();
+      ctx.restore();
+      lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
+      byId('hudTime').textContent = `${D.icon || D.pick || '🐚'} ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, k.x / S.len * 100) + '%';
+    },
+  };
+  function drawSwimmer(k, now) {   // eigenes Bild 'kai_swim' (schwimmt nach rechts), sonst das Stehbild flach gelegt + Taucherbrille
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, tilt = Math.max(-0.35, Math.min(0.35, k.vy / 900));
+    const A = IMG.kai_swim;
+    if (A) { const f = A.frames[Math.floor(now / 110) % A.frames.length]; ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(tilt); drawSprite(f, 0, f.h / 2, false, vis); ctx.restore(); return; }
+    ctx.save(); ctx.globalAlpha = vis; ctx.translate(k.x, k.y); ctx.rotate(Math.PI / 2 + tilt + Math.sin(now / 200) * 0.05);
+    drawSprite(IMG.kai_stand.frames[0], 0, 85, false, vis); ctx.restore();
+    ctx.save(); ctx.globalAlpha = vis; emoji('🤿', k.x + 72, k.y + 20, 38); ctx.restore();
+  }
+  function drawManta(x, y, now) {   // Platzhalter-Manta (bis ein Bild da ist): breite Flügel, die langsam schlagen
+    const A = IMG.manta; if (A) { drawSprite(A.frames[Math.floor(now / 160) % A.frames.length], x, y + 60, false, 0.85); return; }
+    const f = Math.sin(now / 500) * 26;
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = '#2c3e5c';
+    ctx.beginPath(); ctx.moveTo(x + 120, y); ctx.quadraticCurveTo(x + 20, y - 40 - f, x - 150, y - 70 - f); ctx.quadraticCurveTo(x - 60, y - 10, x - 90, y);
+    ctx.quadraticCurveTo(x - 60, y + 10, x - 150, y + 60 + f * 0.4); ctx.quadraticCurveTo(x + 20, y + 30, x + 120, y); ctx.fill();
+    ctx.strokeStyle = '#2c3e5c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - 90, y); ctx.quadraticCurveTo(x - 160, y + 10, x - 230, y - 6); ctx.stroke();
+    ctx.fillStyle = '#e9eef5'; ctx.beginPath(); ctx.ellipse(x + 60, y + 6, 22, 6, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + 98, y - 8, 4, 0, 7); ctx.fill(); ctx.restore();
+  }
+  function drawStalactite(r) {   // Tropfstein: Spitze zeigt zur Mitte der Höhle
+    const y0 = r.top ? WT - 40 : GY + 80, y1 = r.top ? WT + r.h : GY - r.h, w = r.w / 2;
+    const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#5c4a3a'); g.addColorStop(1, '#b39a7c');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(r.x - w, y0); ctx.quadraticCurveTo(r.x - w * 0.3, (y0 + y1) / 2, r.x, y1); ctx.quadraticCurveTo(r.x + w * 0.3, (y0 + y1) / 2, r.x + w, y0); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(r.x - w * 0.4, y0); ctx.lineTo(r.x - 4, y1 + (r.top ? -20 : 20)); ctx.stroke();
+  }
+  function drawGoal(x, now) {   // Ziel unter Wasser: Schatz (Cenote) oder Fahne
+    if (D.goal === 'chest') {
+      ctx.fillStyle = '#7a4a1e'; ctx.beginPath(); ctx.roundRect(x - 60, GY - 70, 120, 70, 10); ctx.fill();
+      ctx.fillStyle = '#9a5f28'; ctx.beginPath(); ctx.roundRect(x - 64, GY - 105, 128, 42, [24, 24, 6, 6]); ctx.fill();
+      ctx.fillStyle = '#e8b84a'; ctx.fillRect(x - 64, GY - 68, 128, 8); ctx.fillRect(x - 8, GY - 80, 16, 26);
+      const gl = 0.5 + 0.5 * Math.sin(now / 250); ctx.fillStyle = `rgba(255,220,90,${0.25 + gl * 0.3})`; ctx.beginPath(); ctx.ellipse(x, GY - 105, 90, 30, 0, 0, 7); ctx.fill();
+      emoji('💎', x - 30, GY - 98, 34); emoji('👑', x + 20, GY - 102, 38);
+      return;
+    }
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - 60, WT + 40, 8, GY - WT - 40); emoji('🏁', x - 20, WT + 120, 70);
+  }
+
+  // =====================================================================
   // Ablauf (für alle Arten gleich)
   // =====================================================================
-  const KINDS = { chase, catch: catcher, run: runner, photo, memory };
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim };
   let K = null;
   function loop(now) {
     if (!running) return;
@@ -3807,7 +4406,7 @@ const Mini = (function () {
     byId('hud').classList.toggle('on', on); byId('pauseBtn').classList.toggle('on', on);
     byId('movePad').classList.toggle('on', on && !!K.move);
     byId('actBtn').classList.toggle('on', on && !K.noAct && !K.dom);
-    byId('duckBtn').classList.toggle('on', on && !!K.both && false);
+    byId('duckBtn').classList.toggle('on', on && !!K.down);   // ⬇-Knopf nur beim Tauchen
     if (!on) { hudCoins(); Lys.hide(); byId('memGrid').classList.remove('on'); byId('memGrid').innerHTML = ''; }
     cv.style.display = on ? 'block' : 'none'; applyTexts();
   }
@@ -3839,7 +4438,7 @@ const Mini = (function () {
   }
   function rating() {
     if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
-    const max = D.kind === 'run' ? S.total : D.kind === 'photo' ? S.total : null;
+    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
   }
@@ -3934,6 +4533,65 @@ const COUNTRY_DEF = {
       { id: 'butter', kind: 'catch', scene: 'in_kitchen', time: 40, r: [16, 26], icon: '🍗', lys: [0.9], badRaw: true,
         good: [{ e: '🍗' }, { e: '🍅' }, { e: '🧈' }, { e: '🧅' }, { e: '🍚' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
       { id: 'tajmahal', kind: 'photo', scene: 'in_taj', stars: ['🦚', '🐘', '🐒', '🐅', '🐄', '🦜'], lys: [0.07] },
+    ],
+  },  // ----- ab hier: China, Indonesien, Australien, Hawaii, Mexiko (Buchseiten 10–14) -----
+  china: {
+    photo: 'mountains',
+    sections: [
+      { id: 'wall', kind: 'run', scene: 'cn_wall', length: 13000, speed: 440, pick: '🦇', icon: '🦇', flyer: false, lys: [640], obstEmoji: ['🧱', '🏮', '🪨'] },
+      { id: 'bamboo', kind: 'catch', scene: 'cn_bamboo', time: 40, r: [16, 26], icon: '🎋', lys: [0.9], badRaw: true,
+        good: [{ e: '🎋' }, { e: '🌿' }, { e: '🍃' }, { e: '🐟' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'beijing', kind: 'memory', scene: 'cn_beijing',
+        cards: [{ e: '🍜', n: 'cn_noodles' }, { e: '🍚', n: 'it_rice' }, { e: '🥟', n: 'cn_dumplings' }, { e: '🏮', n: 'cn_lantern' }, { e: '🐉', n: 'cn_dragon' }, { e: '🐼', n: 'cn_panda' }] },
+      { id: 'newyear', kind: 'chase', scene: 'cn_newyear', time: 40, r: [40, 55], icon: '🐲', target: '🐲', touch: '🧧', targetSize: 66, lys: [0.85], flee: [4, 7], combo: true },   // kleine Glücksdrachen, Kai bringt jedem einen roten Umschlag
+      { id: 'mountains', kind: 'photo', scene: 'cn_mountains', stars: ['🐼', '🐒', '🦇', '🦜', '🦌', '🐿️'], lys: [0.07] },
+    ],
+  },
+  indonesia: {
+    photo: 'komodo',
+    sections: [
+      { id: 'monkeys', kind: 'chase', scene: 'id_monkeys', time: 40, r: [40, 55], icon: '🐒', target: '🐒', touch: '🍌', targetSize: 66, lys: [0.85], flee: [4, 7], combo: true },   // Affenwald Ubud: Affen kommen von den Bäumen, Kai bringt Früchte
+      { id: 'bakso', kind: 'catch', scene: 'id_bakso', time: 40, r: [16, 26], icon: '🍜', lys: [0.9], badRaw: true,
+        good: [{ e: '🍜' }, { e: '🧆' }, { e: '🥚' }, { e: '🥬' }, { e: '🧅' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'uluwatu', kind: 'run', scene: 'id_uluwatu', length: 13000, speed: 440, pick: '🌺', icon: '🌺', flyer: false, lys: [640], obstEmoji: ['🪨', '🐒', '🪵'] },
+      { id: 'rajaampat', kind: 'swim', scene: 'id_reef', length: 12000, speed: 360, pick: '🐚', icon: '🐚', hazards: ['🪼', '🐡'], lys: [700] },
+      { id: 'komodo', kind: 'photo', scene: 'id_komodo', stars: ['🦎', '🐒', '🦜', '🐗', '🦌', '🐢'], lys: [0.07] },
+    ],
+  },
+  australia: {
+    photo: 'reef',
+    sections: [
+      { id: 'outback', kind: 'run', scene: 'au_outback', length: 13000, speed: 450, pick: '🪃', icon: '🪃', flyer: false, lys: [640], obstEmoji: ['🪨', '🪵', '🐍'] },
+      { id: 'animals', kind: 'memory', scene: 'au_animals',
+        cards: [{ e: '🦘', n: 'au_kangaroo' }, { e: '🐨', n: 'au_koala' }, { e: '🦎', n: 'au_lizard' }, { e: '🐍', n: 'it_snake' }, { e: '🦜', n: 'au_cockatoo' }, { e: '🐊', n: 'au_croc' }] },
+      { id: 'opera', kind: 'catch', scene: 'au_opera', time: 40, r: [16, 26], icon: '🎻', lys: [0.9], badRaw: true,
+        good: [{ e: '🎻' }, { e: '🥁' }, { e: '🎺' }, { e: '🎷' }, { e: '🎸' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'kangaroos', kind: 'chase', scene: 'au_bush', time: 40, r: [40, 55], icon: '🦘', target: '🦘', touch: '+1', targetSize: 74, lys: [0.85], flee: [4, 7], combo: true },
+      { id: 'reef', kind: 'photo', scene: 'au_reef', stars: ['🐢', '🐠', '🐙', '🦈', '🐬', '🐡'], lys: [0.07] },
+    ],
+  },
+  hawaii: {
+    photo: 'volcano',
+    sections: [
+      { id: 'surf', kind: 'run', scene: 'hi_surf', length: 13000, speed: 470, pick: '🌺', icon: '🌺', flyer: false, lys: [640], obstEmoji: ['🪨', '🪸', '🐡'], rider: 'kai_surf' },   // Kai surft (Platzhalter: Surfbrett gezeichnet)
+      { id: 'aloha', kind: 'memory', scene: 'hi_beach',
+        cards: [{ e: '🌺', n: 'hi_hibiscus' }, { e: '🍍', n: 'hi_pineapple' }, { e: '🥥', n: 'hi_coconut' }, { e: '🏄', n: 'hi_surfer' }, { e: '🐢', n: 'hi_turtle' }, { e: '🌋', n: 'hi_volcano' }] },
+      { id: 'manta', kind: 'swim', scene: 'hi_snorkel', length: 12000, speed: 360, pick: '🐠', icon: '🐠', hazards: ['🪼'], manta: true, lys: [700] },
+      { id: 'fruit', kind: 'catch', scene: 'hi_market', time: 40, r: [16, 26], icon: '🍍', lys: [0.9], badRaw: true,
+        good: [{ e: '🍍' }, { e: '🥥' }, { e: '🍌' }, { e: '🥭' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'volcano', kind: 'photo', scene: 'hi_volcano', stars: ['🐢', '🐬', '🐋', '🦀', '🦜', '🐠'], lys: [0.07] },
+    ],
+  },
+  mexico: {
+    photo: 'whales',
+    sections: [
+      { id: 'tulum', kind: 'chase', scene: 'mx_tulum', time: 40, r: [40, 55], icon: '⚽', target: '⚽', touch: '⚽', targetSize: 56, lys: [0.85], flee: [4, 7], combo: true, bike: { sprite: 'crab', emoji: '🦀', size: 80 } },   // Fussball am Strand mit Luna; ein Krebs krabbelt quer über den Strand
+      { id: 'guacamole', kind: 'catch', scene: 'mx_kitchen', time: 40, r: [16, 26], icon: '🥑', lys: [0.9], badRaw: true,
+        good: [{ e: '🥑' }, { e: '🍅' }, { e: '🧅' }, { e: '🌶️' }, { e: '🍋' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'cenote', kind: 'swim', scene: 'mx_cenote', length: 11000, speed: 330, pick: '💎', icon: '💎', cave: true, goal: 'chest', lys: [700] },   // Tropfsteinhöhle unter Wasser, am Ende der Schatz
+      { id: 'muertos', kind: 'memory', scene: 'mx_muertos',
+        cards: [{ e: '💀', n: 'mx_catrina' }, { e: '🌼', n: 'mx_marigold' }, { e: '🍞', n: 'mx_pan' }, { e: '🕯️', n: 'mx_candle' }, { e: '🎸', n: 'mx_guitar' }, { e: '🌮', n: 'mx_taco' }] },
+      { id: 'whales', kind: 'photo', scene: 'mx_whales', stars: ['🐋', '🐳', '🐬', '🐢', '🦭', '🦈'], lys: [0.07] },
     ],
   },
 };

@@ -3,6 +3,7 @@
 // (abwechselnd normal/gespiegelt aneinandergehängt, damit keine Naht entsteht). Fehlt es, wird ein einfacher Platzhalter gezeichnet.
 // Figuren genauso: gibt es ein Sprite (tools/sprites.json, z. B. "pigeon"), wird es benutzt, sonst ein gezeichneter Platzhalter.
 const BG_IMG = {};
+const WATER_SCENES = ['id_reef', 'hi_snorkel', 'mx_cenote', 'au_reef'];   // Unterwasser-Platzhalter (bis das Bild da ist)
 const BG_FOCUS = { it_sanmarco: 0.4 };   // stehende Bilder: welche Stelle (0 = links, 1 = rechts) in der Bildschirmmitte steht – sonst 0.5
 let SCENE_TITLE = '';   // Name des Abschnitts (für den Platzhalter-Hinweis unten links)
 function bgImage(name) {
@@ -22,7 +23,7 @@ function drawBgImage(img, camX, par, mitte) {   // mitte = Bild steht still (Zah
 function drawScene(name, camX, now, par) {
   const img = bgImage(name);
   if (img) { drawBgImage(img, camX || 0, par === undefined ? 0.4 : par, !camX && par === undefined ? (BG_FOCUS[name] || 0.5) : 0); return; }
-  (SCENE[name] || SCENE._generic)(camX || 0, now, name);
+  (SCENE[name] || (WATER_SCENES.includes(name) ? SCENE._water : SCENE._generic))(camX || 0, now, name);
 }
 function emoji(ch, x, y, size, rot, alpha) {   // Emoji als Platzhalter-Figur (unten in der Mitte = x/y)
   ctx.save(); if (alpha !== undefined) ctx.globalAlpha = alpha;
@@ -123,6 +124,19 @@ const SCENE = {
     ctx.fillStyle = '#2a2335'; ctx.fillRect(0, 650, VW, VH - 650);
     label('Filmfestival Cannes');
   },
+  // Unter Wasser (Platzhalter für die Tauch-Abschnitte): Wasseroberfläche oben, Lichtstrahlen, Sand und Korallen unten
+  _water(camX, now, name) {
+    const cave = name === 'mx_cenote', top = cave ? '#0e4f57' : '#39b6e6', bot = cave ? '#03161c' : '#0a4f8c';
+    const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    if (cave) { ctx.fillStyle = '#2b2119'; ctx.beginPath(); ctx.moveTo(0, 0); for (let x = 0; x <= VW + 40; x += 40) ctx.lineTo(x, 70 + Math.sin((x + camX * 0.3) / 70) * 25 + Math.sin((x + camX * 0.3) / 23) * 10); ctx.lineTo(VW, 0); ctx.fill(); }
+    else { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, 126, VW, 4); ctx.fillStyle = '#9ad9f5'; ctx.fillRect(0, 0, VW, 126); }
+    ctx.save(); ctx.globalAlpha = cave ? 0.18 : 0.12; ctx.fillStyle = '#fff';   // Lichtstrahlen
+    for (let i = 0; i < 6; i++) { const x = ((i * 260 - camX * 0.15) % (VW + 300) + VW + 300) % (VW + 300) - 150, w = 40 + (i % 3) * 25; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + w, 0); ctx.lineTo(x + w + 160, VH); ctx.lineTo(x + 100, VH); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = cave ? '#3a3126' : '#e8d29a'; ctx.beginPath(); ctx.moveTo(0, VH); for (let x = 0; x <= VW + 40; x += 40) ctx.lineTo(x, 650 + Math.sin((x + camX * 0.5) / 90) * 12); ctx.lineTo(VW, VH); ctx.fill();
+    if (!cave) { const C = ['🪸', '🌿', '🪸', '🐚']; for (let i = -1; i < VW / 180 + 2; i++) { const wx = Math.floor(camX * 0.5 / 180) + i; emoji(C[((wx % 4) + 4) % 4], wx * 180 - camX * 0.5 + 40, 680, 70 + (wx % 3) * 14); } }
+    label(SCENE_TITLE || name);
+  },
   // Allgemeiner Platzhalter (Farben je nach Land)
   _generic(camX, now, name) {
     const P = SCENE_PAL[name] || ['#7ec8f5', '#d8efff', '#8fbf6a', '#c9b37e', ''];
@@ -146,6 +160,17 @@ const SCENE_PAL = {
   in_holi: ['#ffd1e8', '#fff4c2', '#f08ac0', '#f5c06a', '🎉'], in_market: ['#f6b26b', '#ffe0b0', '#d9534f', '#c9905a', '🏮'],
   in_street: ['#f4c27a', '#ffe7c0', '#c9824a', '#d9a86c', '🧺'], in_kitchen: ['#f3c58e', '#ffe2b8', '#b5652f', '#8a4b22', '🍛'],
   in_taj: ['#8fcff7', '#eaf7ff', '#5f9e4f', '#e9e2d0', '🕌'],
+  cn_wall: ['#8cc8f2', '#e9f5ff', '#6f9e5a', '#a89a86', '🏮'], cn_bamboo: ['#a9dca0', '#e9f7e4', '#4f8f45', '#7aa65a', '🎋'],
+  cn_beijing: ['#f2b8a0', '#ffe9d9', '#c0392b', '#d9b48a', '🏮'], cn_newyear: ['#5a1a2a', '#b23a3a', '#7a1f1f', '#b0402e', '🏮'],
+  cn_mountains: ['#9fd0f0', '#f0f8ff', '#5e8f5a', '#7fa86c', '⛰️'],
+  id_monkeys: ['#7fbf7a', '#d6efc9', '#3f7f3a', '#6b8f4a', '🐒'], id_bakso: ['#f3c58e', '#ffe6c2', '#b5652f', '#8a4b22', '🍜'],
+  id_uluwatu: ['#6fbff2', '#e2f4ff', '#8a7a5a', '#c9b38a', '🛕'], id_komodo: ['#8fd0f0', '#eef8ff', '#7a9a5a', '#d8c08a', '🦎'],
+  au_outback: ['#f2a65a', '#ffe0b0', '#c9652f', '#d9864a', '🪨'], au_animals: ['#7fc6f0', '#e6f5ff', '#6fa85a', '#9ac27a', '🦘'],
+  au_opera: ['#1c2a5a', '#3d5a9a', '#2a3a6a', '#2b3550', '🎶'], au_bush: ['#8fcff0', '#eef8ff', '#8aa85a', '#c9a86a', '🌳'],
+  hi_surf: ['#5fc4f5', '#e2f6ff', '#3fa0d0', '#1f8fd6', '🌊'], hi_beach: ['#6ec8f5', '#e6f7ff', '#4fa85a', '#f2dfa8', '🌺'],
+  hi_market: ['#8fd4f0', '#f0faff', '#5fa85a', '#e9d39a', '🍍'], hi_volcano: ['#f59a5a', '#ffd9b0', '#5a4a4a', '#3a3a3a', '🌋'],
+  mx_tulum: ['#5fc8f5', '#e6f8ff', '#a8c87a', '#f2dfb0', '🏝️'], mx_kitchen: ['#f5c58e', '#ffe6c2', '#c0612f', '#8a4b22', '🥑'],
+  mx_muertos: ['#3a1f5a', '#a04a8a', '#7a3a2a', '#5a3a2a', '💀'], mx_whales: ['#6fc0f2', '#e6f6ff', '#2f88c9', '#1f6fae', '🐋'],
 };   // Farben + Wahrzeichen für den allgemeinen Platzhalter: [Himmel oben, Himmel unten, Hügel, Boden, Emoji]
 function shade(hex, d) { const n = parseInt(hex.slice(1), 16), c = v => Math.max(0, Math.min(255, v + d)); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => c(v).toString(16).padStart(2, '0')).join(''); }
 
