@@ -396,50 +396,78 @@ const Mini = (function () {
   const photo = {
     btn: [{ ic: '📷', lb: 'btnPhoto' }, { ic: '📷', lb: 'btnPhoto' }], move: false, canvas: true, both: true,
     setup() {
-      S.stars = (D.stars || ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼']).map((e, i) => ({ e, x: -120, i, st: 'wait' }));
-      S.cur = 0; S.gap = 1.2; S.flash = 0; S.best = null; S.shots = []; S.total = S.stars.length * 2;
+      S.pool = D.stars || ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'];
+      const idx = S.pool.map((_, i) => i).sort(() => Math.random() - 0.5); S.want = idx.slice(0, 3);   // 3 Wunsch-Stars, oben in der Leiste
+      S.wi = 0; S.film = D.film || 5; S.n = 0; S.since = 0; S.walker = null; S.gap = 1.2; S.flash = 0; S.qShift = 0; S.best = null; S.total = S.want.length * 2;
       S.coinsShown = []; for (let i = 0; i < COINS; i++) S.coinsShown.push({ id: coinId(i), x: 120 + i * (VW - 240) / (COINS - 1), y: 120 + rnd(i) * 60 });
     },
     update(dt) {
-      S.flash = Math.max(0, S.flash - dt * 2.5);
+      S.flash = Math.max(0, S.flash - dt * 2.5); S.qShift = Math.max(0, S.qShift - dt * 5);
+      if (S.end) { S.endT += dt; if (S.endT > 1.3) finish(); return; }
       S.gap -= dt;
-      const s = S.stars[S.cur];
-      if (!s) { if (S.gap < -1.2) finish(); return; }
-      if (s.st === 'wait' && S.gap <= 0) { s.st = 'walk'; s.dir = Math.random() < 0.5 ? 1 : -1; s.x = s.dir > 0 ? -110 : VW + 110; s.v = 340 + S.cur * 40; s.t = 0; }   // mal von links, mal von rechts, jeder etwas schneller
-      if (s.st === 'walk') { s.t += dt; s.x += s.dir * s.v * dt; if (s.x > VW + 120 || s.x < -120) { s.st = 'gone'; S.cur++; S.gap = 0.5; } }   // gleich schnell, kein Abbremsen vor der Kamera
+      if (!S.walker && S.gap <= 0) {   // nächster Star: spätestens jeder 3. ist der gesuchte
+        let i = Math.floor(Math.random() * S.pool.length); if (S.since >= 2) i = S.want[S.wi];
+        S.since = i === S.want[S.wi] ? 0 : S.since + 1;
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        S.walker = { e: S.pool[i], i, dir, x: dir > 0 ? -110 : VW + 110, v: 340 + S.n * 25, t: 0 }; S.n++;
+      }
+      const s = S.walker;
+      if (s) { s.t += dt; s.x += s.dir * s.v * dt; if (s.x > VW + 120 || s.x < -120) { S.walker = null; S.gap = 0.4; } }
+      if (S.n > 30 && !S.walker) { S.end = true; S.endT = 0; }   // Sicherheit, falls niemand mehr drückt
     },
     draw(now) {
       drawScene(D.scene, 0, now);
       for (const c of S.coinsShown) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 44, 'coin', c.x);
-      const s = S.stars[S.cur];
-      if (s && s.st === 'walk') {
+      const s = S.walker;
+      if (s) {
         const bob = Math.abs(Math.sin(s.t * 6)) * 10, wave = Math.sin(s.t * 4) * 0.15;
         ctx.save(); const g = ctx.createRadialGradient(s.x, 600, 10, s.x, 600, 160); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - 170, 420, 340, 240); ctx.restore();
         emoji(s.e, s.x, 615 - bob, D.starSize || 150, wave); if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
       }
-      if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher und Blitz darüber kommen
+      if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher, Leiste und Blitz darüber kommen
       lysAt(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
       // Sucher
       const x1 = VW / 2 - 150, x2 = VW / 2 + 150, y1 = 380, y2 = 660, l = 44;
       ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
       [[x1, y1, 1, 1], [x2, y1, -1, 1], [x1, y2, 1, -1], [x2, y2, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x, y + sy * l); ctx.lineTo(x, y); ctx.lineTo(x + sx * l, y); ctx.stroke(); });
       ctx.beginPath(); ctx.arc(VW / 2, (y1 + y2) / 2, 14, 0, 7); ctx.stroke(); ctx.restore();
+      drawWant(now);
       if (S.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${S.flash})`; ctx.fillRect(0, 0, VW, VH); }
       drawFloats();
-      byId('hudTime').textContent = `📷 ${S.score} / ${S.total}`;
-      byId('hudStars').textContent = `★ ${Math.min(S.cur + 1, S.stars.length)} / ${S.stars.length}`;
-      byId('hudProg').style.width = (S.cur / S.stars.length * 100) + '%';
+      byId('hudTime').textContent = `🎞️ ${S.film}`;
+      byId('hudStars').textContent = `★ ${S.wi} / ${S.want.length}`;
+      byId('hudProg').style.width = (S.wi / S.want.length * 100) + '%';
     },
     shoot() {
-      if (S.flash > 0.5) return;
-      S.flash = 1; tone(1400, 0.05, 'square', 0.08); setTimeout(() => tone(700, 0.08, 'square', 0.07), 60);
-      const s = S.stars[S.cur]; if (!s || s.st !== 'walk' || s.shot) { float(t('photoMiss'), VW / 2, 330, '#ffb3b3'); return; }
-      const dx = Math.abs(s.x - VW / 2);
-      if (dx < 45) { s.shot = 2; S.score += 2; float(t('photoPerfect'), VW / 2, 330, '#ffe28a'); SFX.star(); S.grabDx = dx; const c = S.coinsShown.find(c => !coinTaken(c.id)); if (c && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d'); }
-      else if (dx < 110) { s.shot = 1; S.score += 1; float(t('photoOk'), VW / 2, 330, '#bff59a'); tone(880, 0.12, 'triangle', 0.1); S.grabDx = dx; }
-      else float(t('photoMiss'), VW / 2, 330, '#ffb3b3');
+      if (S.flash > 0.5 || S.end || S.film <= 0) return;
+      S.film--; S.flash = 1; tone(1400, 0.05, 'square', 0.08); setTimeout(() => tone(700, 0.08, 'square', 0.07), 60);
+      const s = S.walker, dx = s ? Math.abs(s.x - VW / 2) : 999;
+      if (!s || s.shot || dx >= 110) float(t('photoMiss'), VW / 2, 330, '#ffb3b3');
+      else if (s.i !== S.want[S.wi]) { s.shot = 1; S.score = Math.max(0, S.score - 1); SFX.wrong(); float(t('photoWrong'), VW / 2, 330, '#ffc98a'); }   // falscher Star
+      else {
+        s.shot = 1; S.grabDx = dx; S.wi++; S.qShift = 1;
+        if (dx < 45) { S.score += 2; float(t('photoPerfect'), VW / 2, 330, '#ffe28a'); SFX.star(); const c = S.coinsShown.find(c => !coinTaken(c.id)); if (c && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d'); }
+        else { S.score += 1; float(t('photoOk'), VW / 2, 330, '#bff59a'); tone(880, 0.12, 'triangle', 0.1); }
+      }
+      if (S.wi >= S.want.length || S.film <= 0) { S.end = true; S.endT = 0; }
     },
   };
+  function drawWant(now) {   // Leiste oben: die 3 Wunsch-Stars; der mit dem goldenen Rahmen ist jetzt dran, erledigte bekommen ✓
+    const n = S.want.length, sw = 96, w = sw * n + 24, x0 = VW / 2 - w / 2, y0 = 92, h = 104;
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 20); ctx.fill();
+    for (let i = 0; i < n; i++) {
+      const cx = x0 + 12 + sw * (i + 0.5), cy = y0 + h / 2, done = i < S.wi, cur = i === S.wi && !S.end;
+      if (cur) { const p = 1 + 0.06 * Math.sin(now / 160); ctx.strokeStyle = '#f2b632'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 42 * p, cy - 42 * p, 84 * p, 84 * p, 16); ctx.stroke(); }
+      ctx.globalAlpha = done ? 0.35 : cur ? 1 : 0.6; emoji(S.pool[S.want[i]], cx, cy + 24, cur ? 66 : 54); ctx.globalAlpha = 1;
+      if (done) emoji('✅', cx + 26, cy + 34, 34);
+    }
+    ctx.restore();
+    emoji('📸', x0 - 34, y0 + h / 2 + 18, 44);
+    for (let i = 0; i < (D.film || 5); i++) {   // Filmrolle: so viele Fotos sind noch übrig
+      const fx = x0 + w + 22 + i * 26, on = i < S.film; ctx.fillStyle = on ? '#2b2b2b' : 'rgba(43,43,43,.25)'; ctx.beginPath(); ctx.roundRect(fx, y0 + 30, 22, 44, 4); ctx.fill();
+      ctx.fillStyle = on ? '#9fd8ff' : 'rgba(255,255,255,.2)'; ctx.fillRect(fx + 4, y0 + 40, 14, 24);
+    }
+  }
   function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken (das beste kommt ins Album)
     if (S.best && S.best.dx <= dx) return;
     try {
