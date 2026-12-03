@@ -354,3 +354,72 @@ Motiv: Ein gemütlicher, heller Souvenirladen in Paris. In der Mitte eine hölze
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Eine hübsche, freundliche junge Französin, Verkäuferin in einem Souvenirladen in Paris: schwarze Baskenmütze, dunkle Haare, rot-weiss gestreiftes Oberteil, dunkelblaue Schürze, fröhliches Lächeln. Immer ganz von Kopf bis Fuss zu sehen, von vorne, in allen Bildern gleich gross und auf derselben Höhe. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand dazwischen: 1. steht und lächelt, 2. winkt zur Begrüssung, 3. zeigt mit der Hand nach links, 4. zeigt mit der Hand nach rechts, 5. klatscht fröhlich in die Hände, 6. Daumen hoch, 7. reicht mit beiden Händen eine kleine Papiertüte nach vorne, 8. überlegt mit der Hand am Kinn. Keine Theke, keine Möbel, keine Schrift, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. In der Figur darf kein Grün vorkommen.
 ```
+
+---
+
+## H – Schweiz (02.12.) – alles in `Game Assets\Schweiz\`
+
+Neue Reihenfolge: 1 Uetliberg (Laufen) · 2 Bernhardiner · 3 Käsefondue (NEU: Brot tunken) · 4 Klettern am Eiger (NEU) · 5 Matterhorn (Foto) · dazu Souvenirladen (Verkäufer = Matts Vater in Tracht, Fotos bei ChatGPT mit hochladen).
+Souvenirs: Schokolade 5, Postkarte Matterhorn 6, Kuhglocke 8, Käselaib 10, Kuh-Plüschtier 12, Taschenmesser 15, Mini-Alphorn 18, Schweizer Uhr 25.
+
+**H1 `Background - Uetliberg.png`** (`ch_hike`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Tiere, keine Schrift, keine Buchstaben. Der linke und der rechte Rand sollen ruhig sein (Wiese, Himmel), damit man das Bild nahtlos aneinanderreihen kann.
+
+Motiv: Wanderweg auf dem Uetliberg bei Zürich. Grüne Wiesen mit Blumen, ein paar Tannen, unten in der Ferne die Stadt Zürich und der blaue Zürichsee, ganz hinten schneebedeckte Alpen. Blauer Himmel. Unten verläuft quer durch das ganze Bild ein flacher Wanderweg aus Erde.
+```
+
+**H2 `Background - Grosser St. Bernhard.png`** (`ch_snow`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Tiere, keine Schrift, keine Buchstaben.
+
+Motiv: Verschneiter Bergpass in den Schweizer Alpen (Grosser St. Bernhard). In der Mitte, etwas weiter hinten, ein altes Steinhaus (Hospiz) mit einer Schweizer Fahne, daneben ein kleiner zugefrorener Bergsee, hohe Schneeberge, blauer Himmel. Unten flacher, glatter Schnee.
+```
+
+**H3 `Background - Käsefondue Stube.png`** (`ch_fondue`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Tiere, keine Schrift, keine Buchstaben.
+
+Motiv: Gemütliche Schweizer Holzstube in einem Chalet, warmes Licht. Genau in der Mitte steht auf einem Holztisch mit rot-weiss karierter Tischdecke ein grosser Fonduetopf (Caquelon) voll mit geschmolzenem gelbem Käse über einer kleinen Flamme. Der Tisch geht über die ganze Bildbreite, die Tischkante ist im unteren Drittel. Über dem Topf ist viel freier Platz (dort hängt später die Fonduegabel). Hinten ein Fenster mit Blick auf Schneeberge, Kuhglocken und ein Holzschrank an der Wand. Keine Gabeln, kein Brot auf dem Tisch.
+```
+
+**H4 `Background - Kletterwand Eiger.png`** (`ch_climb`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Querformat 16:9. Keine Personen, keine Tiere, keine Schrift, keine Seile, keine Kletterhaken.
+
+Motiv: Man schaut gerade auf eine steile, graue Felswand am Eiger in den Schweizer Alpen, die Wand füllt das ganze Bild. Ganz links und ganz rechts sieht man an den Rändern ein Stück blauen Himmel und weit unten grüne Täler. Die Felswand hat nur kleine Risse und Kanten, keine grossen Vorsprünge. WICHTIG: Der obere und der untere Bildrand müssen genau zusammenpassen, damit man das Bild nahtlos übereinander stapeln kann.
+```
+
+**H5 `Background - Matterhorn.png`** (`ch_matterhorn`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Tiere, keine Schrift, keine Buchstaben.
+
+Motiv: Das Matterhorn mit Schnee vor blauem Himmel, gross in der Mitte. Davor eine grüne Blumenwiese und ein kleiner, ruhiger Bergsee, in dem sich der Berg spiegelt. Unten flache Wiese.
+```
+
+**H6 `Souvenirladen Schweiz.png`** (`ch_shop`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Im untersten Achtel ein flacher, freier Holzboden. Keine Personen, keine Schrift, keine Buchstaben, keine Preisschilder.
+
+Motiv: Ein gemütlicher Schweizer Souvenirladen in einem Holzchalet. In der Mitte eine hölzerne Verkaufstheke, dahinter ist niemand – hinter der Theke ist eine ruhige, leere Holzwand, weil dort später ein Verkäufer hinkommt. Links und rechts von der Theke Holzregale und Tischchen. Darauf stehen gut sichtbar, gross genug und mit Abstand zueinander genau diese 8 Souvenirs, jedes nur einmal: 1. eine Tafel Schweizer Schokolade in rotem Papier, 2. ein Ständer mit Postkarten vom Matterhorn, 3. eine kleine Kuhglocke an einem bunten Lederband, 4. ein runder Käselaib mit Löchern, 5. eine schwarz-weisse Kuh als Plüschtier, 6. ein rotes Schweizer Taschenmesser, aufgeklappt, 7. ein kleines Alphorn aus Holz, 8. eine elegante Armbanduhr auf einem kleinen Kissen. Im Fenster sieht man Schneeberge. Warmes, freundliches Licht.
+```
+
+**H7 `Verkäufer Schweiz.png`** (Sprite-Sheet, `seller_ch`) – **die Fotos von Matts Vater mit hochladen**
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Mann wie auf den hochgeladenen Fotos: gleiches Gesicht, gleiche weisse Haare, gleicher Schnurrbart, gleiche Brille, freundliches Lachen. Er ist Verkäufer in einem Schweizer Souvenirladen und trägt eine Schweizer Sennen-Tracht: kurze dunkelblaue Jacke (Edelweiss-Hemd darunter, weiss mit kleinen Edelweiss-Blumen), rotes Halstuch, dunkle Hose. Immer ganz von Kopf bis Fuss zu sehen, von vorne, in allen Bildern gleich gross und auf derselben Höhe. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand dazwischen: 1. steht und lächelt, 2. winkt zur Begrüssung, 3. zeigt mit der Hand nach links, 4. zeigt mit der Hand nach rechts, 5. klatscht fröhlich in die Hände, 6. Daumen hoch, 7. reicht mit beiden Händen eine kleine Papiertüte nach vorne, 8. überlegt mit der Hand am Kinn. Keine Theke, keine Möbel. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In der Figur darf kein Grün vorkommen.
+```
+
+**H8 `Kai klettert.png`** (Sprite-Sheet, `kai_climb`) – **`Kai\KAI Charactersheet 01.png` mit hochladen**
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Junge wie auf dem hochgeladenen Bild: gleiche Haare, gleiche Kleidung, gleicher Rucksack, gleicher Stil. Er klettert eine Felswand hoch, man sieht ihn von hinten. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand – ein Kletterzyklus: 1. rechte Hand oben, linkes Bein oben, 2. beide Hände auf gleicher Höhe, 3. linke Hand oben, rechtes Bein oben, 4. beide Hände auf gleicher Höhe. Keine Felswand, keine Seile. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In der Figur darf kein Grün vorkommen.
+```
+
+**H9 `Fallende Steine.png`** (Sprite-Sheet, `rock_fall`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 4 verschiedene graue Felsbrocken (Steinschlag in den Bergen), etwa gleich gross, rundlich-kantig, nebeneinander in einer Reihe mit viel Abstand. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Stein darf kein Grün vorkommen.
+```
+
+**H10 `Fonduegabel.png`** (Sprite-Sheet, `fondue_fork`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Eine lange Fonduegabel mit rotem Holzgriff, senkrecht, Spitze nach unten. 3 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand, die Gabel ist in allen Bildern genau gleich: 1. ein Brotwürfel steckt auf der Gabel, 2. derselbe Brotwürfel, jetzt mit gelbem, geschmolzenem Käse überzogen, lange Käsefäden hängen herunter, 3. die Gabel ohne Brot. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In der Gabel und im Brot darf kein Grün vorkommen.
+```

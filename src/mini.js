@@ -1,5 +1,6 @@
 // ===== Minispiele für alle neuen Länder (ein Baukasten, über COUNTRY_DEF in countries.js eingestellt) =====
-// Arten: chase (Tauben verscheuchen), catch (Dinge auffangen), run (Laufen + Springen), memory (Paare finden), photo (Foto im richtigen Moment)
+// Arten: chase (Tauben verscheuchen), catch (Dinge auffangen), run (Laufen + Springen), memory (Paare finden), photo (Foto im richtigen Moment),
+// swim (Tauchen), climb (Felswand hochklettern), dunk (Käsefondue: Brot tunken)
 // Jeder Abschnitt: Einleitung -> 3-2-1 -> Spiel -> Ergebnis mit Sternen -> Quiz -> "Schon gewusst?" -> zurück zur Länderseite.
 // 5 Münzen pro Abschnitt (jede nur einmal), Lys mit einer Frage in jedem Abschnitt.
 // Texte: <land>_<abschnitt>_intro / _help / _quizQ / _quizA / _fact und lys_<land>_<abschnitt>_q / _a (in i18n_more.js).
@@ -81,6 +82,8 @@ const Mini = (function () {
     const off = tw > VW ? Math.max(0, Math.min(tw - VW, tw * m - VW / 2)) : (tw - VW) / 2;
     return [fx * tw - off, fy * VH];
   }
+  // Lys an eine passende Stelle im echten Hintergrundbild setzen (D.lysImg = [x, unten] als Bruchteile des Bildes); ohne Bild: Ersatzstelle
+  function lysImgOr(x, y, h) { const p = D.lysImg && bgPt(D.lysImg[0], D.lysImg[1]); if (p) lysAt(p[0], p[1], h); else lysAt(x, y, h); }
   function lysAt(x, y, h) { if (x > -60 && x < VW + 60) Lys.at(`${C}_${D.id}`, x * SC, y * SC, (h || 80) * SC, HOOK); else Lys.hide(); }
   function timeHud(left) { byId('hudTime').textContent = `⏱ ${Math.max(0, Math.ceil(left))} s`; }
 
@@ -180,7 +183,7 @@ const Mini = (function () {
     draw(now) {
       drawScene(D.scene, 0, now);
       for (const c of S.coins) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
-      lysAt(D.lys ? D.lys[0] * VW : VW * 0.62, GY - 2, 80);
+      lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.62, GY - 2, 80);
       for (const d of S.drops) {   // Schatten am Boden (wird grösser, je näher es kommt) bzw. Fleck am Boden
         if (d.splat !== undefined) { ctx.globalAlpha = d.splat < 1 ? 1 : Math.max(0, 2 - d.splat); ctx.fillStyle = '#f4f4ee'; ctx.beginPath(); ctx.ellipse(d.x, GY - 2, 16, 5, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(d.x + 11, GY - 1, 6, 3, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; continue; }
         const near = Math.max(0, Math.min(1, d.y / GY)); ctx.fillStyle = `rgba(30,30,40,${0.15 + near * 0.3})`; ctx.beginPath(); ctx.ellipse(d.x, GY - 1, 6 + near * 14, 2 + near * 4, 0, 0, 7); ctx.fill();
@@ -255,7 +258,7 @@ const Mini = (function () {
     },
     draw(now) {
       drawScene(D.scene, 0, now);
-      { const p = D.lysImg && bgPt(D.lysImg[0], D.lysImg[1]); if (p) lysAt(p[0], p[1], 80); else lysAt(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80); }   // lysImg = Stelle im Bild (z. B. Baguette-Korb)
+      lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80);   // lysImg = Stelle im Bild (z. B. Baguette-Korb)
       drawKai(S.kai);
       drawBasket(S.kai.x, S.kai.y - 168);   // Korb über dem Kopf (darin fängt Kai die Sachen)
       for (const o of S.items) {
@@ -341,7 +344,7 @@ const Mini = (function () {
       if (S.kai.fly > 0) drawButterfly(S.kai.x + 6, S.kai.y - 200, now, 1.6);   // Kai hält sich am Schmetterling fest   // Platzhalter: Surfbrett unter Kai, bis das Bild da ist
       drawKai(S.kai); drawFloats();
       ctx.restore();
-      lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
+      lysAt((D.lys ? D.lys[0] : 620) - cam, D.lys && D.lys[1] ? D.lys[1] : GY - 2, 80);   // lys: [x in der Strecke, unten (optional, z. B. auf einem Busch)]
       byId('hudTime').textContent = `${D.icon || '💜'} ${S.score} / ${S.total}`;
       byId('hudStars').textContent = `💥 ${S.hits}`;
       byId('hudProg').style.width = Math.min(100, S.kai.x / S.len * 100) + '%';
@@ -432,7 +435,7 @@ const Mini = (function () {
         emoji(s.e, s.x, 615 - bob, D.starSize || 150, wave); if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
       }
       if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher, Leiste und Blitz darüber kommen
-      lysAt(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
+      lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
       // Sucher
       const x1 = VW / 2 - 150, x2 = VW / 2 + 150, y1 = 380, y2 = 660, l = 44;
       ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
@@ -585,7 +588,7 @@ const Mini = (function () {
       ctx.fillStyle = 'rgba(255,255,255,.6)'; for (const b of S.bub) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }
       drawSwimmer(k, now); drawFloats();
       ctx.restore();
-      lysAt((D.lys ? D.lys[0] : 620) - cam, GY - 2, 80);
+      lysAt((D.lys ? D.lys[0] : 620) - cam, D.lys && D.lys[1] ? D.lys[1] : GY - 2, 80);   // lys: [x in der Strecke, unten (optional, z. B. auf einem Busch)]
       byId('hudTime').textContent = `${D.icon || D.pick || '🐚'} ${S.score} / ${S.total}`;
       byId('hudStars').textContent = `💥 ${S.hits}`;
       byId('hudProg').style.width = Math.min(100, k.x / S.len * 100) + '%';
@@ -628,9 +631,221 @@ const Mini = (function () {
   }
 
   // =====================================================================
+  // CLIMB: Kai klettert von allein eine Felswand hoch (Eiger). Mit ◀ ▶ zur Seite: Edelweiss sammeln,
+  // Steinschlag ausweichen (rotes „!“ oben warnt vorher). Oben am Gipfel ist das Ziel.
+  // Bild 'ch_climb' (Felswand, oben/unten nahtlos) wird senkrecht gestapelt; Sprites 'kai_climb' und 'rock_fall' werden benutzt, wenn da.
+  // =====================================================================
+  const climb = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true, noAct: true,
+    wall() { const w = Math.min(VW * 0.42, 560); return [VW / 2 - w, VW / 2 + w]; },
+    setup() {
+      const L = D.length || 7000; S.len = L; S.t = 0;
+      const [a, b] = climb.wall(), k = S.kai = kaiNew(VW / 2); k.alt = 0; k.y = CY;
+      S.pick = []; S.rocks = []; S.rockT = 2.2;
+      for (let alt = 500, i = 0; alt < L - 300; alt += 230 + rnd(i * 2.1) * 120, i++) {   // Edelweiss in kleinen Gruppen, mal links, mal rechts
+        const x = a + 70 + rnd(i * 5.3 + 1) * (b - a - 140);
+        S.pick.push({ x, alt });
+        if (rnd(i * 3.3) < 0.45) S.pick.push({ x: Math.max(a + 60, Math.min(b - 60, x + (rnd(i) < 0.5 ? -90 : 90))), alt: alt + 70 });
+      }
+      S.total = S.pick.length;
+      S.coins = []; for (let j = 0; j < COINS; j++) S.coins.push({ id: coinId(j), x: a + 90 + rnd(j * 9.1 + 4) * (b - a - 180), alt: 900 + (L - 1500) * (j + 0.5) / COINS });
+    },
+    update(dt) {
+      const k = S.kai, [a, b] = climb.wall(); S.t += dt; k.blink = Math.max(0, k.blink - dt);
+      if (S.done) { S.doneT += dt; if (S.doneT > 1.4) finish(); return; }
+      const dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0); if (dir) k.face = dir;
+      k.x = Math.max(a + 50, Math.min(b - 50, k.x + dir * 430 * dt));
+      const sp = (D.speed || 240) * (k.blink > 0 ? 0.5 : 1); k.alt += sp * dt; k.dist += sp * dt + Math.abs(dir) * 120 * dt;
+      // Steinschlag: zuerst rotes „!“ oben, dann fällt der Stein senkrecht herunter (je höher, desto öfter)
+      S.rockT -= dt;
+      if (S.rockT <= 0 && k.alt < S.len - 650) {   // kurz vor dem Gipfel kein Steinschlag mehr
+        const p = k.alt / S.len; S.rockT = Math.max(0.9, 2.3 - p * 1.3) * (0.8 + Math.random() * 0.4);
+        const x = Math.random() < 0.55 ? Math.max(a + 50, Math.min(b - 50, k.x + (Math.random() - 0.5) * 120)) : a + 50 + Math.random() * (b - a - 100);
+        S.rocks.push({ x, y: -90, warn: 1.0, vy: 560 + p * 220, rot: 0, n: S.rocks.length });
+      }
+      for (const r of S.rocks) {
+        if (r.warn > 0) { r.warn -= dt; continue; }
+        r.y += r.vy * dt; r.rot += dt * 4;
+        if (!r.hit && Math.abs(r.x - k.x) < 62 && Math.abs(r.y - (CY - 90)) < 75) { r.hit = true; k.y = CY; hurt(); }
+      }
+      S.rocks = S.rocks.filter(r => r.y < VH + 100);
+      for (const p of S.pick) { const sy = CY - (p.alt - k.alt); if (!p.got && Math.abs(p.x - k.x) < 62 && Math.abs(sy - (CY - 90)) < 70) { p.got = true; S.score++; tone(1300 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); } }
+      for (const c of S.coins) { const sy = CY - (c.alt - k.alt); if (!coinTaken(c.id) && Math.abs(c.x - k.x) < 62 && Math.abs(sy - (CY - 90)) < 70 && takeCoin(c.id, 1)) float('+1', c.x, sy - 30, '#ffd34d'); }
+      if (k.alt >= S.len) { k.alt = S.len; S.rocks = []; S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('summit'), 1200); }
+    },
+    draw(now) {
+      const k = S.kai, [a, b] = climb.wall(), img = bgImage(D.scene);
+      if (img && img.naturalWidth) {   // echtes Bild: senkrecht gestapelt, scrollt mit Kai nach unten
+        const sc = VW / img.naturalWidth, th = img.naturalHeight * sc, off = (k.alt * 0.9) % th;
+        for (let y = off - th; y < VH; y += th) ctx.drawImage(img, 0, Math.floor(y), VW, Math.ceil(th) + 1);
+      } else drawClimbWall(k.alt, a, b);
+      const sy = alt => CY - (alt - k.alt);
+      if (sy(S.len) > -200) drawSummit(sy(S.len), a, b, now);
+      for (const p of S.pick) { const y = sy(p.alt); if (!p.got && y > -60 && y < VH + 60) drawEdelweiss(p.x, y, now); }
+      for (const c of S.coins) { const y = sy(c.alt); if (!coinTaken(c.id) && y > -60 && y < VH + 60) drawCoin(c.x, y, now, 46, 'coin', c.x); }
+      const L = D.lys ? D.lys[0] : 260; lysAt(b - 70, sy(L), 80);   // Lys sitzt auf einem Felsvorsprung rechts an der Wand
+      if (sy(L) > -100 && sy(L) < VH + 100) { ctx.fillStyle = '#7d7466'; ctx.beginPath(); ctx.ellipse(b - 70, sy(L) + 4, 60, 12, 0, 0, 7); ctx.fill(); }
+      drawClimber(k, now);
+      for (const r of S.rocks) {
+        if (r.warn > 0) { if (Math.floor(r.warn * 8) % 2 === 0) drawWarn(r.x, 46); continue; }
+        const A = IMG.rock_fall;
+        if (A) { const f = A.frames[r.n % A.frames.length]; ctx.save(); ctx.translate(r.x, r.y); ctx.rotate(r.rot); drawSprite(f, 0, f.h / 2, false, 1, 90 / f.h); ctx.restore(); }
+        else emoji('🪨', r.x, r.y + 36, 76, r.rot);
+      }
+      drawFloats();
+      byId('hudTime').textContent = `${D.icon || '🌼'} ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, k.alt / S.len * 100) + '%';
+    },
+  };
+  const CY = 560;   // Kletterspiel: hier (Bildschirmhöhe) sind Kais Füsse
+  function drawWarn(x, y) {
+    ctx.fillStyle = '#e8322a'; ctx.beginPath(); ctx.arc(x, y, 26, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '900 36px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', x, y + 2); ctx.textBaseline = 'alphabetic';
+  }
+  function drawClimbWall(alt, a, b) {   // Platzhalter: Himmel, Täler unten an den Seiten, graue Felswand mit Rissen und Griffen
+    const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#7fb8ec'); g.addColorStop(1, '#cfe6fb'); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    ctx.fillStyle = '#9ccf7a'; ctx.fillRect(0, VH - 90, VW, 90);
+    const w = ctx.createLinearGradient(a - 60, 0, b + 60, 0); w.addColorStop(0, '#6f6a63'); w.addColorStop(0.5, '#9a948a'); w.addColorStop(1, '#6f6a63');
+    ctx.fillStyle = w; ctx.beginPath(); ctx.moveTo(a - 40, 0);
+    for (let y = 0; y <= VH; y += 40) ctx.lineTo(a - 40 - Math.sin((y + alt) / 90) * 18, y);
+    ctx.lineTo(b + 40, VH); for (let y = VH; y >= 0; y -= 40) ctx.lineTo(b + 40 + Math.sin((y + alt) / 110) * 18, y); ctx.closePath(); ctx.fill();
+    const s0 = Math.floor((alt - 200) / 70);
+    for (let i = s0; i < s0 + Math.ceil(VH / 70) + 6; i++) {   // Griffe und Risse, fest an der Wand (scrollen mit)
+      const y = CY - (i * 70 - alt), x = a + 30 + rnd(i * 1.37) * (b - a - 60);
+      ctx.fillStyle = '#5c564f'; ctx.beginPath(); ctx.ellipse(x, y, 16 + rnd(i) * 10, 9, rnd(i * 2) - 0.5, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(x - 3, y - 3, 9, 4, 0, 0, 7); ctx.fill();
+      if (rnd(i * 4.1) < 0.35) { ctx.strokeStyle = 'rgba(40,35,30,.45)'; ctx.lineWidth = 3; ctx.beginPath(); const cx = a + rnd(i * 6.6) * (b - a); ctx.moveTo(cx, y); ctx.lineTo(cx + 30, y + 40); ctx.lineTo(cx + 10, y + 80); ctx.stroke(); }
+    }
+  }
+  function drawSummit(y, a, b, now) {   // Gipfel: Schnee oben, Gipfelkreuz
+    const g = ctx.createLinearGradient(0, 0, 0, Math.max(1, y + 40)); g.addColorStop(0, '#5fa3e6'); g.addColorStop(1, '#bfe0ff');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, Math.max(0, y + 40));   // über dem Gipfel nur noch Himmel
+    ctx.fillStyle = '#f4f8ff'; ctx.beginPath(); ctx.moveTo(a - 60, y + 40); ctx.lineTo(VW / 2 - 60, y - 60); ctx.lineTo(VW / 2 + 70, y - 40); ctx.lineTo(b + 60, y + 40); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6b4a2b'; ctx.fillRect(VW / 2 - 6, y - 190, 12, 150); ctx.fillRect(VW / 2 - 40, y - 160, 80, 12);
+    emoji('🚩', VW / 2 + 60, y - 120 + Math.sin(now / 300) * 3, 60);
+  }
+  function drawEdelweiss(x, y, now) {   // weisses Edelweiss (Stern aus Blütenblättern, gelbe Mitte)
+    const s = 1 + Math.sin(now / 300 + x) * 0.06;
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(120,130,140,.6)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 7; i++) { ctx.save(); ctx.rotate(i / 7 * Math.PI * 2); ctx.beginPath(); ctx.ellipse(0, -16, 7, 15, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    ctx.fillStyle = '#f1d14a'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 7); ctx.fill(); ctx.restore();
+  }
+  function drawClimber(k, now) {   // eigenes Bild 'kai_climb' (von hinten), sonst das Stehbild, das hin und her wackelt
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.kai_climb;
+    if (A) { drawSprite(A.frames[Math.floor(k.dist / 45) % A.frames.length], k.x, CY, false, vis); return; }
+    const ph = Math.sin(k.dist / 30);
+    ctx.save(); ctx.translate(k.x, CY + Math.abs(ph) * 6); ctx.rotate(ph * 0.06); drawSprite(IMG.kai_stand.frames[0], 0, 0, false, vis); ctx.restore();
+  }
+
+  // =====================================================================
+  // DUNK: Käsefondue – die Gabel mit dem Brotwürfel schwingt über dem Tisch hin und her.
+  // 1. Drücken = Gabel runter (nur über dem Topf landet das Brot im Käse, sonst fällt es auf den Tisch: −1).
+  // 2. Drücken = wieder raus: im grünen Bereich +2, sonst +1; zu lange drin = Brot verloren (−1). Mit jedem Brot schwingt die Gabel schneller.
+  // Bild 'ch_fondue' (Topf in der Mitte, Stelle = D.pot als Bruchteile des Bildes), Sprite 'fondue_fork' (1 Brot, 2 mit Käse, 3 leer).
+  // =====================================================================
+  const DIP = { short: 0.35, good: [0.6, 1.15], lost: 1.7 };
+  const dunk = {
+    btn: [{ ic: '🍞', lb: 'btnDip' }, { ic: '🍞', lb: 'btnDip' }], move: false, canvas: true,
+    pot() { const p = D.pot && bgPt(D.pot[0], D.pot[1]); return p ? { x: p[0], y: p[1], r: D.potR || 110 } : { x: VW / 2, y: 520, r: 115 }; },
+    setup() {
+      S.time = D.time || 40; S.sp = 300; S.n = 0; S.drops = []; S.coinN = 0; S.coinList = [];
+      S.fork = { x: VW / 2 - 300, dir: 1, st: 'swing', t: 0, y: 0, cheese: false };
+    },
+    shoot() {
+      const f = S.fork;
+      if (f.st === 'swing') { f.st = 'down'; f.t = 0; tone(420, 0.08, 'sine', 0.06, 260); }
+      else if (f.st === 'in') {
+        const tm = f.t;
+        if (tm < DIP.short) { float(t('dipShort'), f.x, dunk.pot().y - 200, '#ffe08a'); f.st = 'up'; f.t = 0; f.cheese = false; return; }   // zu kurz: kein Käse dran, nochmal
+        const good = tm >= DIP.good[0] && tm <= DIP.good[1], pts = good ? 2 : 1;
+        S.score += pts; S.n++; S.sp = Math.min(760, S.sp * 1.07); f.cheese = true; f.st = 'up'; f.t = 0;
+        float((good ? t('dipPerfect') + ' ' : '') + '+' + pts, f.x, dunk.pot().y - 220, '#bff59a'); good ? SFX.star() : tone(1200, 0.08, 'triangle', 0.08);
+      }
+    },
+    update(dt) {
+      const f = S.fork, P = dunk.pot(), span = Math.min(VW * 0.4, 560), lo = P.x - span, hi = P.x + span;
+      f.t += dt;
+      if (f.st === 'swing') { f.x += f.dir * S.sp * dt; if (f.x > hi) { f.x = hi; f.dir = -1; } if (f.x < lo) { f.x = lo; f.dir = 1; } f.y = 0; }
+      else if (f.st === 'down') {
+        f.y = Math.min(1, f.t / 0.22);
+        for (const c of S.coinList) if (!c.got && Math.abs(c.x - f.x) < 55 && !coinTaken(c.id) && takeCoin(c.id, 1)) { c.got = true; float('+1', c.x, c.y - 30, '#ffd34d'); }
+        if (f.t >= 0.22) {
+          if (Math.abs(f.x - P.x) < P.r) { f.st = 'in'; f.t = 0; tone(180, 0.12, 'sine', 0.06); }
+          else { S.score = Math.max(0, S.score - 1); SFX.wrong(); float(t('dipMiss') + ' −1', f.x, P.y - 200, '#ff8a8a'); S.drops.push({ x: f.x, y: P.y - 40, vy: -120, t: 0 }); f.st = 'reload'; f.t = 0; }
+        }
+      }
+      else if (f.st === 'in') { if (f.t > DIP.lost) { S.score = Math.max(0, S.score - 1); SFX.wrong(); float(t('dipLost') + ' −1', f.x, P.y - 200, '#ff8a8a'); f.st = 'reloadUp'; f.t = 0; } }
+      else if (f.st === 'up') { f.y = Math.max(0, 1 - f.t / 0.35); if (f.t > (f.cheese ? 0.9 : 0.35)) { f.st = 'swing'; f.cheese = false; } }
+      else if (f.st === 'reload' || f.st === 'reloadUp') { f.y = Math.max(0, 1 - f.t / 0.3); if (f.t > 0.55) { f.st = 'swing'; } }
+      for (const d of S.drops) { d.t += dt; d.vy += 1400 * dt; d.y = Math.min(P.y + 70, d.y + d.vy * dt); }
+      S.drops = S.drops.filter(d => d.t < 1.6);
+      const el = (D.time || 40) - S.time, next = (S.coinN + 0.7) * (D.time || 40) / (COINS + 0.5);   // Münze schwebt über dem Tisch: runtertunken genau dort holt sie
+      if (S.coinN < COINS && el > next) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coinList.push({ id, x: lo + 40 + Math.random() * (hi - lo - 80), y: P.y - 120, t: 0 }); }
+      for (const c of S.coinList) c.t += dt; S.coinList = S.coinList.filter(c => !c.got && c.t < 6);
+      S.time -= dt; if (S.time <= 0) finish();
+    },
+    draw(now) {
+      const P = dunk.pot(), img = bgImage(D.scene);
+      if (img && img.naturalWidth) drawScene(D.scene, 0, now); else drawFonduePot(P, now);   // Platzhalter: Stube, Tisch + Topf selbst zeichnen
+      lysImgOr(VW - 90, P.y + 40, 80);
+      for (const c of S.coinList) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      for (const d of S.drops) drawBread(d.x, d.y, false, 1);
+      const f = S.fork, top = P.y - 330, tipY = top + 150 + f.y * (P.y - 10 - (top + 150));   // Gabelspitze: oben schwingen, unten im Käse
+      drawFork(f.x, tipY, f, now);
+      if (f.st === 'in') drawDipGauge(f.x + (f.x < VW - 200 ? 120 : -120), P.y - 200, f.t);   // Uhr neben der Gabel
+      drawFloats();
+      timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🧀'} ${S.score}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
+    },
+  };
+  function drawFonduePot(P, now) {
+    const g = ctx.createLinearGradient(0, 0, 0, P.y); g.addColorStop(0, '#6b3d24'); g.addColorStop(1, '#a5673e'); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);   // Holzwand
+    ctx.strokeStyle = 'rgba(60,30,15,.35)'; ctx.lineWidth = 3; for (let x = 40; x < VW; x += 110) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, P.y + 30); ctx.stroke(); }
+    const wx = VW * 0.18, wy = 90; ctx.fillStyle = '#bfe0ff'; ctx.fillRect(wx, wy, 230, 170); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(wx, wy + 170); ctx.lineTo(wx + 80, wy + 70); ctx.lineTo(wx + 140, wy + 120); ctx.lineTo(wx + 190, wy + 60); ctx.lineTo(wx + 230, wy + 110); ctx.lineTo(wx + 230, wy + 170); ctx.fill();   // Fenster mit Schneebergen
+    ctx.strokeStyle = '#4a2c17'; ctx.lineWidth = 10; ctx.strokeRect(wx, wy, 230, 170); ctx.beginPath(); ctx.moveTo(wx + 115, wy); ctx.lineTo(wx + 115, wy + 170); ctx.stroke();
+    emoji('🔔', VW * 0.78, 200, 60, Math.sin(now / 600) * 0.15);
+    ctx.fillStyle = '#c0392b'; ctx.fillRect(0, P.y + 30, VW, VH - P.y - 30);   // rot-weiss karierte Tischdecke
+    ctx.fillStyle = '#fff'; for (let x = 0; x < VW; x += 60) for (let y = P.y + 30; y < VH; y += 60) if (((x + y) / 60) % 2 < 1) ctx.fillRect(x, y, 30, 30);
+    ctx.fillStyle = '#4a2c17'; ctx.fillRect(P.x - 90, P.y + 30, 180, 22);
+    const fl = 0.8 + Math.sin(now / 80) * 0.2; ctx.fillStyle = `rgba(255,140,30,${fl})`; ctx.beginPath(); ctx.ellipse(P.x, P.y + 40, 30 * fl, 14, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#8e2f1b'; ctx.beginPath(); ctx.moveTo(P.x - P.r - 10, P.y); ctx.quadraticCurveTo(P.x - P.r, P.y + 50, P.x - 60, P.y + 40); ctx.lineTo(P.x + 60, P.y + 40); ctx.quadraticCurveTo(P.x + P.r, P.y + 50, P.x + P.r + 10, P.y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f5c842'; ctx.beginPath(); ctx.ellipse(P.x, P.y, P.r + 10, 22, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(P.x - 30, P.y - 4, 26, 6, 0, 0, 7); ctx.fill();
+  }
+  function drawBread(x, y, cheese, a) {
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#e8b866'; ctx.strokeStyle = '#a36d2c'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(x - 22, y - 22, 44, 44, 9); ctx.fill(); ctx.stroke();
+    if (cheese) { ctx.fillStyle = '#f5c842'; ctx.beginPath(); ctx.roundRect(x - 25, y - 6, 50, 30, 10); ctx.fill(); ctx.fillRect(x - 6, y + 20, 8, 26); ctx.fillRect(x + 10, y + 18, 6, 16); }
+    ctx.restore();
+  }
+  function drawFork(x, tipY, f, now) {   // Fonduegabel: Bild 'fondue_fork' (Spitze unten), sonst gezeichnet
+    const brot = !(f.st === 'reload' || f.st === 'reloadUp'), A = IMG.fondue_fork;
+    if (A) { const fr = A.frames[!brot ? 2 : f.cheese ? 1 : 0] || A.frames[0]; drawSprite(fr, x, tipY + 40, false, 1, 330 / fr.h); }
+    else {
+      ctx.fillStyle = '#b0b6bd'; ctx.fillRect(x - 3, tipY - 210, 6, 210);
+      ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.roundRect(x - 9, tipY - 330, 18, 130, 8); ctx.fill();
+      if (brot) drawBread(x, tipY - 10, f.cheese, 1);
+    }
+    if (f.cheese && f.st === 'up') {   // Käsefäden zum Topf
+      ctx.strokeStyle = 'rgba(245,200,66,.9)'; ctx.lineWidth = 4; const P = dunk.pot();
+      ctx.beginPath(); ctx.moveTo(x - 8, tipY + 20); ctx.quadraticCurveTo(x - 14, (tipY + P.y) / 2 + 20, x - 4, P.y); ctx.moveTo(x + 10, tipY + 20); ctx.quadraticCurveTo(x + 18, (tipY + P.y) / 2, x + 8, P.y); ctx.stroke();
+    }
+  }
+  function drawDipGauge(x, y, tm) {   // Uhr über dem Topf: füllt sich; grüner Bereich = jetzt rausziehen
+    const R = 34, a0 = -Math.PI / 2, ang = v => a0 + Math.min(1, v / DIP.lost) * Math.PI * 2;
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(x, y, R + 8, 0, 7); ctx.fill();
+    ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.stroke();
+    ctx.strokeStyle = '#4cd964'; ctx.beginPath(); ctx.arc(x, y, R, ang(DIP.good[0]), ang(DIP.good[1])); ctx.stroke();
+    ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(x, y, R, a0, ang(tm)); ctx.stroke();
+    emoji('🧀', x, y + 16, 30);
+  }
+
+  // =====================================================================
   // Ablauf (für alle Arten gleich)
   // =====================================================================
-  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim };
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk };
   let K = null;
   function loop(now) {
     if (!running) return;
@@ -682,7 +897,7 @@ const Mini = (function () {
   }
   function rating() {
     if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
-    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' ? S.total : null;
+    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
   }

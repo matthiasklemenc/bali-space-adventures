@@ -20,12 +20,10 @@ const COUNTRY_DEF = {
   switzerland: {
     photo: 'matterhorn',
     sections: [
-      { id: 'bern', kind: 'memory', scene: 'ch_bern',
-        cards: [{ e: '🧀', n: 'it_cheese' }, { e: '🍫', n: 'it_chocolate' }, { e: '⌚', n: 'it_watch' }, { e: '🐄', n: 'it_cow' }, { e: '🔪', n: 'it_knife' }, { e: '🚂', n: 'it_train' }] },
       { id: 'uetliberg', kind: 'run', scene: 'ch_hike', length: 13000, speed: 430, pick: '🌼', icon: '🌼', flyer: false, lys: [640], obstEmoji: ['🪨', '🪵', '🐄'] },
       { id: 'stbernard', kind: 'chase', scene: 'ch_snow', time: 40, r: [10, 18], icon: '❤️', target: '🥶', touch: '❤️', targetSize: 64, lys: [0.85] },
-      { id: 'fondue', kind: 'catch', scene: 'ch_fondue', time: 40, r: [16, 26], icon: '🧀', lys: [0.9], badRaw: true,
-        good: [{ e: '🧀' }, { e: '🍞' }, { e: '🥔' }, { e: '🍫' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'fondue', kind: 'dunk', scene: 'ch_fondue', time: 40, r: [14, 24], icon: '🧀' },   // NEU: Brot ins Fondue tunken (D.pot = Topf im echten Bild, kommt mit dem Bild)
+      { id: 'eiger', kind: 'climb', scene: 'ch_climb', length: 7000, speed: 240, icon: '🌼', lys: [260] },   // NEU: Klettern am Eiger, Edelweiss sammeln, Steinschlag ausweichen
       { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🐄', '🐐', '🐕', '🦌', '🐑', '🐿️'], lys: [0.07] },
     ],
   },
