@@ -336,3 +336,21 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 ```
 
 Später möglich (jetzt Emojis): Glücksdrachen (China), Affen (Indonesien), Kängurus (Australien) – je stehen/hüpfen/weglaufen wie die Tauben.
+
+---
+
+## G – Frankreich: Souvenirladen (02.12.)
+
+Speichern in `Game Assets\Frankreich\`. 8 Souvenirs (Preis): Baguette-Schlüsselanhänger 5, Postkarte Eiffelturm 6, Lavendelsäckchen 8, Baskenmütze 10, Croissant-Plüschtier 12, Ringel-Shirt 15, Schneekugel Eiffelturm 18, Eiffelturm-Modell 25.
+
+**G1 `Game Assets\Frankreich\Background - Souvenirladen Paris.png`** (`fr_shop`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Holzboden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben, keine Preisschilder.
+
+Motiv: Ein gemütlicher, heller Souvenirladen in Paris. In der Mitte eine hölzerne Verkaufstheke, dahinter ist niemand – hinter der Theke ist eine ruhige, leere Wand, weil dort später eine Verkäuferin hinkommt. Links und rechts von der Theke Holzregale und Tischchen. Darauf stehen gut sichtbar, gross genug und mit Abstand zueinander genau diese 8 Souvenirs, jedes nur einmal: 1. ein kleiner Schlüsselanhänger in Form eines Baguettes, 2. ein Ständer mit Postkarten vom Eiffelturm, 3. ein Korb mit lila Lavendelsäckchen, 4. eine schwarze Baskenmütze auf einem Hutständer, 5. ein Croissant als Plüschtier mit lachendem Gesicht, 6. ein blau-weiss gestreiftes Ringel-Shirt auf einem Kleiderbügel, 7. eine Schneekugel mit dem Eiffelturm darin, 8. ein grosses Modell vom Eiffelturm aus braunem Metall. Im Fenster sieht man in der Ferne den Eiffelturm. Warmes, freundliches Licht.
+```
+
+**G2 `Game Assets\Frankreich\Verkäuferin Paris.png`** (Sprite-Sheet, `seller_fr`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Eine hübsche, freundliche junge Französin, Verkäuferin in einem Souvenirladen in Paris: schwarze Baskenmütze, dunkle Haare, rot-weiss gestreiftes Oberteil, dunkelblaue Schürze, fröhliches Lächeln. Immer ganz von Kopf bis Fuss zu sehen, von vorne, in allen Bildern gleich gross und auf derselben Höhe. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand dazwischen: 1. steht und lächelt, 2. winkt zur Begrüssung, 3. zeigt mit der Hand nach links, 4. zeigt mit der Hand nach rechts, 5. klatscht fröhlich in die Hände, 6. Daumen hoch, 7. reicht mit beiden Händen eine kleine Papiertüte nach vorne, 8. überlegt mit der Hand am Kinn. Keine Theke, keine Möbel, keine Schrift, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. In der Figur darf kein Grün vorkommen.
+```
