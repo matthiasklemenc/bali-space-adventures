@@ -201,6 +201,14 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 .mcard.up .back{transform:rotateY(180deg)}.mcard.up .front{transform:rotateY(360deg)}
 .mcard.ok .front{border-color:#5fd38a;background:#effff4}
 .stmiss{aspect-ratio:16/9;height:100%;max-width:100%;border-radius:14px;border:3px dashed rgba(255,255,255,.5);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8);font-size:26px;font-weight:600}
+/* Foto aussuchen fürs Album: Fotos nebeneinander, antippen */
+.pickq{display:flex;align-items:center;justify-content:center;gap:10px}.pickq .spk{flex:none;margin-left:0}   /* 🔊 rechts neben der Frage */
+.pickrow{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap;margin-top:10px}
+.pick{background:#fff;border:0;padding:6px 6px 22px;flex:1 1 0;min-width:0;max-width:210px;box-shadow:0 5px 14px rgba(0,0,0,.3);border-radius:2px;cursor:pointer;position:relative;transition:transform .15s}
+.pick:nth-child(odd){transform:rotate(-2deg)}.pick:nth-child(even){transform:rotate(2deg)}.pick:hover,.pick:focus{transform:scale(1.05)}
+.pick div{aspect-ratio:16/10;background-size:cover;background-position:center}
+.pick span{position:absolute;left:0;right:0;bottom:3px;font-size:12px;font-weight:600;color:#555}
+@media (max-height:500px){.pickrow{gap:8px;margin-top:4px}.pick{max-width:170px}.polaroid{width:min(230px,45%);padding:6px 6px 18px;margin:6px auto}}
 /* Handy (niedriger oder schmaler Bildschirm): Spielknöpfe klein und durchsichtig, ohne Beschriftung – damit man das Spiel sieht. Desktop bleibt wie es ist. */
 @media (max-height:500px), (max-width:500px){
   .actbtn{width:62px;height:62px;border-width:3px;background:rgba(95,242,208,.16);bottom:max(8px,env(safe-area-inset-bottom))}
@@ -812,7 +820,7 @@ Object.assign(TEXT.de, {
   story8: 'Und los geht es – ab zum Planeten Erde!',
   story9: 'Die Erde nennt man auch den blauen Planeten. Wusstest du, dass etwa 71 Prozent der Erde mit Wasser bedeckt sind? Wähle auf der Reisekarte, wohin du zuerst fliegst!',
   points: 'Punkte', tries: 'Versuche', combo: 'Bonus!', poopHit: 'Igitt! −1', poopSlip: 'Ausgerutscht! −1',
-  photoPerfect: 'Super Foto!', photoOk: 'Gutes Foto!', photoMiss: 'Daneben!', photoWrong: 'Falsch! −1', photoAlbum: 'Dein bestes Foto kommt ins Fotoalbum für Abu.',
+  photoPerfect: 'Super Foto!', photoOk: 'Gutes Foto!', photoMiss: 'Daneben!', photoWrong: 'Falsch! −1', photoPick: 'Welches Foto soll ins Fotoalbum für Abu? Tipp es an!', photoOld: 'Bisheriges Foto', photoAlbum: 'Dieses Foto kommt ins Fotoalbum für Abu.',
   food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Hummer', food_fish: 'Fisch', food_cake: 'Törtchen',
 
   franceGuide: 'Pierre, die Taube',
@@ -843,7 +851,7 @@ Object.assign(TEXT.de, {
   lys_france_riviera_q: "Weisst du, wo die Côte d'Azur liegt?",
   lys_france_riviera_a: "Die Côte d'Azur liegt an der Südküste von Frankreich, am Meer. Dort liegen die Städte Cannes und Nizza. Nizza spricht man „Nees“ aus.",
   france_cannes_intro: 'In der Stadt Cannes gibt es heute ein Filmfestival, {name}! Die Stars laufen über den roten Teppich. Oben siehst du, welche 3 Stars du fotografieren sollst. Aber Achtung: Im Film von Abus Kamera sind nur 5 Fotos!',
-  france_cannes_help: 'Fotografiere immer den Star mit dem goldenen Rahmen. Drück auf 📷 (oder tippe aufs Bild), wenn er genau in der Mitte ist: ganz genau = 2 Punkte, knapp = 1 Punkt, falscher Star = −1. Du hast nur 5 Fotos – jedes Drücken kostet eins! Dein bestes Foto kommt ins Fotoalbum.',
+  france_cannes_help: 'Fotografiere immer den Star mit dem goldenen Rahmen. Drück auf 📷 (oder tippe aufs Bild), wenn er genau in der Mitte ist: ganz genau = 2 Punkte, knapp = 1 Punkt, falscher Star = −1. Du hast nur 5 Fotos – jedes Drücken kostet eins! Am Schluss suchst du aus, welches Foto ins Fotoalbum kommt.',
   france_cannes_quizQ: 'Was gibt es in der Stadt Cannes?', france_cannes_quizA: ['Ein Filmfestival', 'Den Eiffelturm', 'Die Lavendelfelder von Valensole'],
   france_cannes_fact: 'In der Stadt Cannes organisieren die Menschen ein Filmfestival. Dort laufen die Filmstars über den roten Teppich – und Bali hat dort einen lustigen Zeichentrickfilm geschaut!',
   lys_france_cannes_q: 'Weisst du, was ein roter Teppich ist?',
@@ -861,7 +869,7 @@ Object.assign(TEXT.en, {
   story8: 'And off we go – to Planet Earth!',
   story9: 'Earth is also called the Blue Planet. Did you know that about 71 percent of the Earth is covered with water? Choose on the travel map where you want to fly first!',
   points: 'Points', tries: 'Tries', combo: 'Bonus!', poopHit: 'Yuck! −1', poopSlip: 'Slipped! −1',
-  photoPerfect: 'Super photo!', photoOk: 'Good photo!', photoMiss: 'Missed!', photoWrong: 'Wrong one! −1', photoAlbum: 'Your best photo goes into the photo album for Abu.',
+  photoPerfect: 'Super photo!', photoOk: 'Good photo!', photoMiss: 'Missed!', photoWrong: 'Wrong one! −1', photoPick: 'Which photo should go into the photo album for Abu? Tap it!', photoOld: 'Current photo', photoAlbum: 'This photo goes into the photo album for Abu.',
   food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Lobster', food_fish: 'Fish', food_cake: 'Pastry',
 
   franceGuide: 'Pierre the pigeon',
@@ -892,7 +900,7 @@ Object.assign(TEXT.en, {
   lys_france_riviera_q: "Do you know where the Côte d'Azur is?",
   lys_france_riviera_a: "The Côte d'Azur is on the southern coast of France, by the sea. The cities of Cannes and Nice are there. You say Nice like “Nees”.",
   france_cannes_intro: 'Today there is a film festival in the city of Cannes, {name}! The stars are walking along the red carpet. At the top you can see which 3 stars you should photograph. But careful: Abu’s camera only has 5 photos left on the film!',
-  france_cannes_help: 'Always photograph the star with the golden frame. Press 📷 (or tap the picture) when it is exactly in the middle: spot on = 2 points, close = 1 point, wrong star = −1. You only have 5 photos – every press uses one! Your best photo goes into the photo album.',
+  france_cannes_help: 'Always photograph the star with the golden frame. Press 📷 (or tap the picture) when it is exactly in the middle: spot on = 2 points, close = 1 point, wrong star = −1. You only have 5 photos – every press uses one! At the end you choose which photo goes into the photo album.',
   france_cannes_quizQ: 'What is there in the city of Cannes?', france_cannes_quizA: ['A film festival', 'The Eiffel Tower', 'The lavender fields of Valensole'],
   france_cannes_fact: 'In the city of Cannes the people organize a film festival. Film stars walk along the red carpet there – and Bali watched a funny cartoon movie!',
   lys_france_cannes_q: 'Do you know what a red carpet is?',
@@ -910,7 +918,7 @@ Object.assign(TEXT.es, {
   story8: '¡Y nos vamos al planeta Tierra!',
   story9: 'A la Tierra también la llaman el planeta azul. ¿Sabías que cerca del 71 por ciento de la Tierra está cubierta de agua? ¡Elige en el mapa de viaje a dónde quieres volar primero!',
   points: 'Puntos', tries: 'Intentos', combo: '¡Bono!', poopHit: '¡Puaj! −1', poopSlip: '¡Resbalón! −1',
-  photoPerfect: '¡Foto genial!', photoOk: '¡Buena foto!', photoMiss: '¡Fallaste!', photoWrong: '¡Ese no! −1', photoAlbum: 'Tu mejor foto va al álbum de fotos para Abu.',
+  photoPerfect: '¡Foto genial!', photoOk: '¡Buena foto!', photoMiss: '¡Fallaste!', photoWrong: '¡Ese no! −1', photoPick: '¿Qué foto va al álbum de fotos para Abu? ¡Tócala!', photoOld: 'Foto actual', photoAlbum: 'Esta foto va al álbum de fotos para Abu.',
   food_crepe: 'Crepa', food_croissant: 'Cruasán', food_baguette: 'Baguette', food_lobster: 'Langosta', food_fish: 'Pescado', food_cake: 'Pastelito',
 
   franceGuide: 'Pierre, la paloma',
@@ -941,7 +949,7 @@ Object.assign(TEXT.es, {
   lys_france_riviera_q: '¿Sabes dónde está la Costa Azul?',
   lys_france_riviera_a: 'La Costa Azul está en la costa sur de Francia, junto al mar. Allí están las ciudades de Cannes y Niza (en francés: Nice, se dice «Nis»).',
   france_cannes_intro: '¡Hoy hay un festival de cine en la ciudad de Cannes, {name}! Las estrellas caminan por la alfombra roja. Arriba ves a cuáles 3 estrellas tienes que fotografiar. Pero cuidado: ¡a la cámara de Abu solo le quedan 5 fotos!',
-  france_cannes_help: 'Fotografía siempre a la estrella con el marco dorado. Pulsa 📷 (o toca la imagen) cuando esté justo en el centro: exacto = 2 puntos, cerca = 1 punto, estrella equivocada = −1. ¡Solo tienes 5 fotos y cada vez que pulsas gastas una! Tu mejor foto va al álbum.',
+  france_cannes_help: 'Fotografía siempre a la estrella con el marco dorado. Pulsa 📷 (o toca la imagen) cuando esté justo en el centro: exacto = 2 puntos, cerca = 1 punto, estrella equivocada = −1. ¡Solo tienes 5 fotos y cada vez que pulsas gastas una! Al final eliges qué foto va al álbum.',
   france_cannes_quizQ: '¿Qué hay en la ciudad de Cannes?', france_cannes_quizA: ['Un festival de cine', 'La Torre Eiffel', 'Los campos de lavanda de Valensole'],
   france_cannes_fact: 'En la ciudad de Cannes la gente organiza un festival de cine. Allí las estrellas de cine caminan por la alfombra roja, ¡y Bali vio una película de dibujos animados muy divertida!',
   lys_france_cannes_q: '¿Sabes qué es una alfombra roja?',
@@ -956,7 +964,7 @@ Object.assign(TEXT.de, {
   help_catch: 'Mit ◀ ▶ laufen und unter die fallenden Dinge stellen. Gute Sachen = +1, falsche Sachen = −2. Fang auch die Münzen! Du hast 40 Sekunden.',
   help_chase: 'Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Lauf zu jedem Ziel hin – das gibt einen Punkt. Die Münzen in der Luft erreichst du mit einem Sprung. Du hast 40 Sekunden.',
   help_memory: 'Tippe auf zwei Karten. Sind sie gleich, bleiben sie offen. Wenig Versuche = mehr Sterne. Für jedes Paar gibt es eine Münze (bis zu 5).',
-  help_photo: 'Oben siehst du, welche 3 Tiere du fotografieren sollst – immer das mit dem goldenen Rahmen. Drück auf 📷 (oder tippe aufs Bild), wenn es genau in der Mitte ist: ganz genau = 2 Punkte, knapp = 1 Punkt, falsches Tier = −1. Du hast nur 5 Fotos – jedes Drücken kostet eins! Dein bestes Foto kommt ins Fotoalbum.',
+  help_photo: 'Oben siehst du, welche 3 Tiere du fotografieren sollst – immer das mit dem goldenen Rahmen. Drück auf 📷 (oder tippe aufs Bild), wenn es genau in der Mitte ist: ganz genau = 2 Punkte, knapp = 1 Punkt, falsches Tier = −1. Du hast nur 5 Fotos – jedes Drücken kostet eins! Am Schluss suchst du aus, welches Foto ins Fotoalbum kommt.',
   it_cheese: 'Käse', it_chocolate: 'Schokolade', it_watch: 'Uhr', it_cow: 'Kuh', it_knife: 'Taschenmesser', it_train: 'Zug',
   it_pizza: 'Pizza', it_pasta: 'Pasta', it_gelato: 'Gelato', it_espresso: 'Espresso', it_gondola: 'Gondel', it_colosseum: 'Kolosseum',
   it_camel: 'Kamel', it_snake: 'Schlange', it_vase: 'Krug', it_cat: 'Katze', it_palm: 'Palme', it_crown: 'Krone',
@@ -1080,7 +1088,7 @@ Object.assign(TEXT.en, {
   help_catch: 'Walk with ◀ ▶ and stand under the falling things. Good things = +1, wrong things = −2. Catch the coins too! You have 40 seconds.',
   help_chase: 'Walk with ◀ ▶ and hop with “Jump”. Run to every target – that gives a point. Jump to reach the coins in the air. You have 40 seconds.',
   help_memory: 'Tap two cards. If they match, they stay open. Fewer tries = more stars. Every pair gives you a coin (up to 5).',
-  help_photo: 'At the top you can see which 3 animals you should photograph – always the one with the golden frame. Press 📷 (or tap the picture) when it is exactly in the middle: spot on = 2 points, close = 1 point, wrong animal = −1. You only have 5 photos – every press uses one! Your best photo goes into the photo album.',
+  help_photo: 'At the top you can see which 3 animals you should photograph – always the one with the golden frame. Press 📷 (or tap the picture) when it is exactly in the middle: spot on = 2 points, close = 1 point, wrong animal = −1. You only have 5 photos – every press uses one! At the end you choose which photo goes into the photo album.',
   it_cheese: 'Cheese', it_chocolate: 'Chocolate', it_watch: 'Watch', it_cow: 'Cow', it_knife: 'Swiss knife', it_train: 'Train',
   it_pizza: 'Pizza', it_pasta: 'Pasta', it_gelato: 'Gelato', it_espresso: 'Espresso', it_gondola: 'Gondola', it_colosseum: 'Colosseum',
   it_camel: 'Camel', it_snake: 'Snake', it_vase: 'Jar', it_cat: 'Cat', it_palm: 'Palm tree', it_crown: 'Crown',
@@ -1204,7 +1212,7 @@ Object.assign(TEXT.es, {
   help_catch: 'Camina con ◀ ▶ y ponte debajo de lo que cae. Cosas buenas = +1, cosas equivocadas = −2. ¡Atrapa también las monedas! Tienes 40 segundos.',
   help_chase: 'Camina con ◀ ▶ y salta con «Saltar». Corre hacia cada objetivo: eso te da un punto. Salta para alcanzar las monedas en el aire. Tienes 40 segundos.',
   help_memory: 'Toca dos cartas. Si son iguales, se quedan abiertas. Menos intentos = más estrellas. Cada par te da una moneda (hasta 5).',
-  help_photo: 'Arriba ves a cuáles 3 animales tienes que fotografiar: siempre el del marco dorado. Pulsa 📷 (o toca la imagen) cuando esté justo en el centro: exacto = 2 puntos, cerca = 1 punto, animal equivocado = −1. ¡Solo tienes 5 fotos y cada vez que pulsas gastas una! Tu mejor foto va al álbum.',
+  help_photo: 'Arriba ves a cuáles 3 animales tienes que fotografiar: siempre el del marco dorado. Pulsa 📷 (o toca la imagen) cuando esté justo en el centro: exacto = 2 puntos, cerca = 1 punto, animal equivocado = −1. ¡Solo tienes 5 fotos y cada vez que pulsas gastas una! Al final eliges qué foto va al álbum.',
   it_cheese: 'Queso', it_chocolate: 'Chocolate', it_watch: 'Reloj', it_cow: 'Vaca', it_knife: 'Navaja suiza', it_train: 'Tren',
   it_pizza: 'Pizza', it_pasta: 'Pasta', it_gelato: 'Gelato', it_espresso: 'Espresso', it_gondola: 'Góndola', it_colosseum: 'Coliseo',
   it_camel: 'Camello', it_snake: 'Serpiente', it_vase: 'Jarrón', it_cat: 'Gato', it_palm: 'Palmera', it_crown: 'Corona',
@@ -4316,7 +4324,7 @@ const Mini = (function () {
     setup() {
       S.pool = D.stars || ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'];
       const idx = S.pool.map((_, i) => i).sort(() => Math.random() - 0.5); S.want = idx.slice(0, 3);   // 3 Wunsch-Stars, oben in der Leiste
-      S.wi = 0; S.film = D.film || 5; S.n = 0; S.since = 0; S.walker = null; S.gap = 1.2; S.flash = 0; S.qShift = 0; S.best = null; S.total = S.want.length * 2;
+      S.wi = 0; S.shots = []; S.picked = false; S.film = D.film || 5; S.n = 0; S.since = 0; S.walker = null; S.gap = 1.2; S.flash = 0; S.qShift = 0; S.best = null; S.total = S.want.length * 2;
       S.coinsShown = []; for (let i = 0; i < COINS; i++) S.coinsShown.push({ id: coinId(i), x: 120 + i * (VW - 240) / (COINS - 1), y: 120 + rnd(i) * 60 });
     },
     update(dt) {
@@ -4386,13 +4394,12 @@ const Mini = (function () {
       ctx.fillStyle = on ? '#9fd8ff' : 'rgba(255,255,255,.2)'; ctx.fillRect(fx + 4, y0 + 40, 14, 24);
     }
   }
-  function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken (das beste kommt ins Album)
-    if (S.best && S.best.dx <= dx) return;
+  function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken – am Ende sucht das Kind aus, welches ins Album kommt
     try {
       const k = DPR * SC, w = 300 * k, h = 280 * k, x = (VW / 2 - 150) * k, y = 380 * k;
       const o = document.createElement('canvas'); o.width = 400; o.height = 250; const c2 = o.getContext('2d');
       const sh = w * 250 / 400; c2.drawImage(cv, x, y + (h - sh) / 2, w, sh, 0, 0, 400, 250);
-      S.best = { dx, data: o.toDataURL('image/jpeg', 0.72) };
+      const shot = { dx, data: o.toDataURL('image/jpeg', 0.72) }; S.shots = S.shots || []; S.shots.push(shot); if (!S.best || dx < S.best.dx) S.best = shot;
     } catch (e) {}
   }
 
@@ -4603,11 +4610,16 @@ const Mini = (function () {
     const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
     const val = mem ? S.tries : S.score, better = mem ? !p.best || val < p.best : !p.best || val > p.best;
     if (better) p.best = val; p.rating = Math.max(p.rating || 0, r);
-    if (D.kind === 'photo' && S.best) { SAVE.photos = SAVE.photos || {}; SAVE.photos[C + '_' + D.id] = { data: S.best.data }; }
     store(); SFX.win();
     setTimeout(() => {
       running = false; cancelAnimationFrame(raf);
-      const line = mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`;
+      if (D.kind === 'photo' && S.shots && S.shots.length && !S.picked) { pickPhoto(() => { S.picked = true; result(r, better, line0()); }); return; }
+      result(r, better, line0());
+    }, 700);
+    function line0() { return mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`; }
+  }
+  function result(r, better, line) {
+    {
       const ph = D.kind === 'photo' && S.best ? `<div class="polaroid"><div style="background-image:url(${S.best.data})"></div></div><p class="say" style="font-size:16px">${esc(fill(t('photoAlbum')))}</p>` : '';
       dialog(`<div class="panel" style="text-align:center"><h2 style="text-shadow:none">${esc(t('finish'))}</h2>
         <div class="stars3">${'<b>★</b>'.repeat(r) + '★'.repeat(3 - r)}</div>
@@ -4616,7 +4628,19 @@ const Mini = (function () {
       speak(`${t('finish')} ${line}`);
       byId('rA').onclick = () => { closeDialog(); stop(); open(C, D); };
       byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), { txt: toLand() }, () => { closeDialog(); stop(); Country.open(C); }));
-    }, 700);
+    }
+  }
+  function pickPhoto(done) {   // Kind sucht aus, welches Foto ins Fotoalbum kommt (gelungene Fotos dieser Runde + bisheriges Album-Foto)
+    const k = C + '_' + D.id, old = SAVE.photos && SAVE.photos[k] && SAVE.photos[k].data, q = t('photoPick');
+    const opts = S.shots.map(s => ({ data: s.data })); if (old) opts.push({ data: old, old: true });
+    dialog(`<div class="panel" style="text-align:center"><p class="qline pickq"><span class="say">${esc(q)}</span><span class="spk" role="button" tabindex="0" aria-label="${esc(t('readAloud'))}" data-say="${esc(q)}">🔊</span></p>
+      <div class="pickrow">${opts.map((o, i) => `<button class="pick${o.old ? ' old' : ''}" data-i="${i}"><div style="background-image:url(${o.data})"></div>${o.old ? `<span>${esc(t('photoOld'))}</span>` : ''}</button>`).join('')}</div></div>`);
+    speak(q);
+    byId('dialog').querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+      const o = opts[+b.dataset.i]; SFX.click();
+      SAVE.photos = SAVE.photos || {}; SAVE.photos[k] = { data: o.data }; store(); S.best = { data: o.data };
+      done();
+    }));
   }
   function stop() { running = false; cancelAnimationFrame(raf); if (K) hudOn(false); releaseAll(); INPUT.on = {}; }
   return { open };

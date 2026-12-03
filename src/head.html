@@ -201,6 +201,14 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 .mcard.up .back{transform:rotateY(180deg)}.mcard.up .front{transform:rotateY(360deg)}
 .mcard.ok .front{border-color:#5fd38a;background:#effff4}
 .stmiss{aspect-ratio:16/9;height:100%;max-width:100%;border-radius:14px;border:3px dashed rgba(255,255,255,.5);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.8);font-size:26px;font-weight:600}
+/* Foto aussuchen fürs Album: Fotos nebeneinander, antippen */
+.pickq{display:flex;align-items:center;justify-content:center;gap:10px}.pickq .spk{flex:none;margin-left:0}   /* 🔊 rechts neben der Frage */
+.pickrow{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap;margin-top:10px}
+.pick{background:#fff;border:0;padding:6px 6px 22px;flex:1 1 0;min-width:0;max-width:210px;box-shadow:0 5px 14px rgba(0,0,0,.3);border-radius:2px;cursor:pointer;position:relative;transition:transform .15s}
+.pick:nth-child(odd){transform:rotate(-2deg)}.pick:nth-child(even){transform:rotate(2deg)}.pick:hover,.pick:focus{transform:scale(1.05)}
+.pick div{aspect-ratio:16/10;background-size:cover;background-position:center}
+.pick span{position:absolute;left:0;right:0;bottom:3px;font-size:12px;font-weight:600;color:#555}
+@media (max-height:500px){.pickrow{gap:8px;margin-top:4px}.pick{max-width:170px}.polaroid{width:min(230px,45%);padding:6px 6px 18px;margin:6px auto}}
 /* Handy (niedriger oder schmaler Bildschirm): Spielknöpfe klein und durchsichtig, ohne Beschriftung – damit man das Spiel sieht. Desktop bleibt wie es ist. */
 @media (max-height:500px), (max-width:500px){
   .actbtn{width:62px;height:62px;border-width:3px;background:rgba(95,242,208,.16);bottom:max(8px,env(safe-area-inset-bottom))}

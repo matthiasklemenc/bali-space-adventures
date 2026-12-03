@@ -398,7 +398,7 @@ const Mini = (function () {
     setup() {
       S.pool = D.stars || ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'];
       const idx = S.pool.map((_, i) => i).sort(() => Math.random() - 0.5); S.want = idx.slice(0, 3);   // 3 Wunsch-Stars, oben in der Leiste
-      S.wi = 0; S.film = D.film || 5; S.n = 0; S.since = 0; S.walker = null; S.gap = 1.2; S.flash = 0; S.qShift = 0; S.best = null; S.total = S.want.length * 2;
+      S.wi = 0; S.shots = []; S.picked = false; S.film = D.film || 5; S.n = 0; S.since = 0; S.walker = null; S.gap = 1.2; S.flash = 0; S.qShift = 0; S.best = null; S.total = S.want.length * 2;
       S.coinsShown = []; for (let i = 0; i < COINS; i++) S.coinsShown.push({ id: coinId(i), x: 120 + i * (VW - 240) / (COINS - 1), y: 120 + rnd(i) * 60 });
     },
     update(dt) {
@@ -468,13 +468,12 @@ const Mini = (function () {
       ctx.fillStyle = on ? '#9fd8ff' : 'rgba(255,255,255,.2)'; ctx.fillRect(fx + 4, y0 + 40, 14, 24);
     }
   }
-  function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken (das beste kommt ins Album)
-    if (S.best && S.best.dx <= dx) return;
+  function grab(dx) {   // Bild aus dem Sucher als kleines Foto merken – am Ende sucht das Kind aus, welches ins Album kommt
     try {
       const k = DPR * SC, w = 300 * k, h = 280 * k, x = (VW / 2 - 150) * k, y = 380 * k;
       const o = document.createElement('canvas'); o.width = 400; o.height = 250; const c2 = o.getContext('2d');
       const sh = w * 250 / 400; c2.drawImage(cv, x, y + (h - sh) / 2, w, sh, 0, 0, 400, 250);
-      S.best = { dx, data: o.toDataURL('image/jpeg', 0.72) };
+      const shot = { dx, data: o.toDataURL('image/jpeg', 0.72) }; S.shots = S.shots || []; S.shots.push(shot); if (!S.best || dx < S.best.dx) S.best = shot;
     } catch (e) {}
   }
 
@@ -685,11 +684,16 @@ const Mini = (function () {
     const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
     const val = mem ? S.tries : S.score, better = mem ? !p.best || val < p.best : !p.best || val > p.best;
     if (better) p.best = val; p.rating = Math.max(p.rating || 0, r);
-    if (D.kind === 'photo' && S.best) { SAVE.photos = SAVE.photos || {}; SAVE.photos[C + '_' + D.id] = { data: S.best.data }; }
     store(); SFX.win();
     setTimeout(() => {
       running = false; cancelAnimationFrame(raf);
-      const line = mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`;
+      if (D.kind === 'photo' && S.shots && S.shots.length && !S.picked) { pickPhoto(() => { S.picked = true; result(r, better, line0()); }); return; }
+      result(r, better, line0());
+    }, 700);
+    function line0() { return mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`; }
+  }
+  function result(r, better, line) {
+    {
       const ph = D.kind === 'photo' && S.best ? `<div class="polaroid"><div style="background-image:url(${S.best.data})"></div></div><p class="say" style="font-size:16px">${esc(fill(t('photoAlbum')))}</p>` : '';
       dialog(`<div class="panel" style="text-align:center"><h2 style="text-shadow:none">${esc(t('finish'))}</h2>
         <div class="stars3">${'<b>★</b>'.repeat(r) + '★'.repeat(3 - r)}</div>
@@ -698,7 +702,19 @@ const Mini = (function () {
       speak(`${t('finish')} ${line}`);
       byId('rA').onclick = () => { closeDialog(); stop(); open(C, D); };
       byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), { txt: toLand() }, () => { closeDialog(); stop(); Country.open(C); }));
-    }, 700);
+    }
+  }
+  function pickPhoto(done) {   // Kind sucht aus, welches Foto ins Fotoalbum kommt (gelungene Fotos dieser Runde + bisheriges Album-Foto)
+    const k = C + '_' + D.id, old = SAVE.photos && SAVE.photos[k] && SAVE.photos[k].data, q = t('photoPick');
+    const opts = S.shots.map(s => ({ data: s.data })); if (old) opts.push({ data: old, old: true });
+    dialog(`<div class="panel" style="text-align:center"><p class="qline pickq"><span class="say">${esc(q)}</span><span class="spk" role="button" tabindex="0" aria-label="${esc(t('readAloud'))}" data-say="${esc(q)}">🔊</span></p>
+      <div class="pickrow">${opts.map((o, i) => `<button class="pick${o.old ? ' old' : ''}" data-i="${i}"><div style="background-image:url(${o.data})"></div>${o.old ? `<span>${esc(t('photoOld'))}</span>` : ''}</button>`).join('')}</div></div>`);
+    speak(q);
+    byId('dialog').querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+      const o = opts[+b.dataset.i]; SFX.click();
+      SAVE.photos = SAVE.photos || {}; SAVE.photos[k] = { data: o.data }; store(); S.best = { data: o.data };
+      done();
+    }));
   }
   function stop() { running = false; cancelAnimationFrame(raf); if (K) hudOn(false); releaseAll(); INPUT.on = {}; }
   return { open };
