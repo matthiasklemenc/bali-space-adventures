@@ -767,3 +767,15 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 4 verschiedene venezianische Karnevalsmasken mit fröhlichem Gesicht, jede in einer anderen Hauptfarbe: 1. rot mit Gold, 2. blau mit Silber, 3. gelb mit Gold, 4. lila mit Federn. Darunter dieselben 4 Masken noch einmal, jetzt mit offenem Mund (singend) und leuchtend. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Masken darf kein Grün vorkommen.
 ```
+
+**I5 `Souvenirladen Venedig.png`** (`it_shop`)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Im untersten Achtel ein flacher, freier Boden aus hellen Steinplatten. Keine Personen, keine Schrift, keine Buchstaben, keine Preisschilder.
+
+Motiv: Ein gemütlicher kleiner Souvenirladen in Venedig mit alten Backsteinwänden und Holzregalen, warmes Licht. In der Mitte eine hölzerne Verkaufstheke, dahinter ist niemand – hinter der Theke ist eine ruhige, leere Wand, weil dort später ein Verkäufer hinkommt. Links und rechts von der Theke Regale und Tischchen. Darauf stehen gut sichtbar, gross genug und mit Abstand zueinander genau diese 8 Souvenirs, jedes nur einmal: 1. ein Kühlschrankmagnet in Form einer Pizza, 2. ein Ständer mit Postkarten von Venedig, 3. ein Gondoliere-Strohhut mit rotem Band, 4. eine Packung Spaghetti, 5. eine bunte venezianische Karnevalsmaske, 6. eine kleine schwarze Gondel als Modell, 7. eine bunte Vase aus Murano-Glas, 8. ein Modell vom Kolosseum. Durch ein Fenster sieht man einen Kanal mit einer Gondel. Warmes, freundliches Licht.
+```
+
+**I6 `Gino Gondoliere.png`** (Sprite-Sheet, `seller_it`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Gino, ein fröhlicher italienischer Gondoliere: blau-weiss gestreiftes Hemd, Strohhut mit rotem Band, rotes Halstuch, dunkle Hose, Schnurrbart, freundliches Lachen. Immer ganz von Kopf bis Fuss zu sehen, von vorne, in allen Bildern gleich gross und auf derselben Höhe. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand dazwischen: 1. steht und lächelt, 2. winkt zur Begrüssung, 3. zeigt mit der Hand nach links, 4. zeigt mit der Hand nach rechts, 5. klatscht fröhlich in die Hände, 6. Daumen hoch, 7. reicht mit beiden Händen eine kleine Papiertüte nach vorne, 8. überlegt mit der Hand am Kinn. Keine Theke, keine Möbel, kein Ruder. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In der Figur darf kein Grün vorkommen.
+```

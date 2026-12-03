@@ -15,3 +15,6 @@ Probe ansehen: Spiel öffnen mit `index.html#probe=gondola` bzw. `index.html#pro
 
 Zu entscheiden: Gefallen Gondel + Masken-Musik? Pizza belegen ja/nein? Wer verkauft im Laden?
 Die ChatGPT-Prompts stehen in GRAFIKEN_PROMPTS.md Teil I (erst machen, wenn die Spiele entschieden sind).
+
+
+ENTSCHIEDEN 03.12.: Venedig = Gondel (eingeschaltet). Pizza belegen = Bonusspiel. Laden = Gino der Gondoliere. Masken-Musik: noch offen.

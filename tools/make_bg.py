@@ -30,6 +30,9 @@ BG = {
     'ch_climb': '../Schweiz/Kletterwand Eiger.png',   # Kletterwand: wird senkrecht gestapelt
     'ch_matterhorn': '../Schweiz/Matterhorn.png',
     'ch_shop': '../Schweiz/Souvenirladen Schweiz.png',
+    # Italien (Game Assets\Italien)
+    'it_canal': '../Italien/Kanal Venedig von oben.png',   # Gondel-Spiel: wird senkrecht gestapelt
+    'it_shop': '../Italien/Souvenirladen Venedig.png',
     'it_venice': 'it_venice.png',
     'it_sanmarco': '../Italien/Markusplatz.png',
     'it_pizza': 'it_pizza.png',
