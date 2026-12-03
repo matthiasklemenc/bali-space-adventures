@@ -2771,5 +2771,46 @@
   "hoehe": 150,
   "gruen": true,
   "anker_fuesse": true
+ },
+ "gondola_top": {
+  "bogen": "Italien/Gondel von oben.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 230,
+  "gruen": true,
+  "ganz": true
+ },
+ "canal_obst": {
+  "bogen": "Italien/Kanal Hindernisse von oben.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "hoehe": 200,
+  "gruen": true,
+  "ganz": true
+ },
+ "seller_it": {
+  "bogen": "Italien/Gino Gondoliere.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 300,
+  "gruen": true,
+  "anker_fuesse": true
  }
 }

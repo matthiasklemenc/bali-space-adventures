@@ -17,6 +17,13 @@ const SHOPS = {
     counter: [713, 376, 797, 260],
     top: '#4a2c17',
   },
+  italy: {
+    bg: 'assets/bg/it_shop.jpg', iw: 2160, view: [110, 2120],
+    seller: 'seller_it', who: 'sellerIt', hello: 'shopItHello', merci: 'shopItMerci',
+    mx: 1115, mbot: 650, mh: 520,
+    counter: [650, 446, 930, 232],
+    top: '#4a2c17',
+  },
 };
 const Shop = (function () {
   // Bilder der Verkäuferin (wie im Sprite-Sheet 1–8)

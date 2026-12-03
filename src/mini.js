@@ -258,13 +258,15 @@ const Mini = (function () {
     },
     draw(now) {
       drawScene(D.scene, 0, now);
-      lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80);   // lysImg = Stelle im Bild (z. B. Baguette-Korb)
+      lysImgOr(VW - 110, 330, 80);   // lysImg = Stelle im Bild (z. B. Baguette-Korb); ohne Bild schwebt Lys rechts oben (unten rechts ist der ▶-Knopf)
       drawKai(S.kai);
       drawBasket(S.kai.x, S.kai.y - 168);   // Korb über dem Kopf (darin fängt Kai die Sachen)
       for (const o of S.items) {
         if (o.coin) { drawCoin(o.x, o.y, now, 48, 'coin', o.x); continue; }
         ctx.save(); if (o.bad && !D.badRaw) ctx.filter = 'brightness(.35) sepia(1)';
-        emoji(o.it.e, o.x, o.y + 32, o.it.s || 62, o.rot); ctx.restore();
+        const A = o.it.sp && IMG[o.it.sp], f = A && A.frames[o.it.f];   // echtes Bild (sp + Bildnummer f), sonst Emoji
+        if (f) { const sz = o.it.s || 62, sc = sz * 1.15 / Math.max(f.w, f.h); ctx.translate(o.x, o.y); ctx.rotate(o.rot || 0); drawSprite(f, 0, f.h * sc / 2, false, 1, sc); }
+        else emoji(o.it.e, o.x, o.y + 32, o.it.s || 62, o.rot); ctx.restore();
       }
       if (D.order) drawOrder(now);
       drawFloats();
@@ -1089,7 +1091,8 @@ const Mini = (function () {
   const GY2 = 520;   // Gondel: Bildschirmhöhe der Gondel-Mitte
   const gondola = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true, noAct: true,
-    lane() { const w = Math.min(VW * 0.36, 430); return [VW / 2 - w, VW / 2 + w]; },
+    lane() { const im = bgImage(D.scene); if (im && im.naturalWidth) return [VW * 0.24, VW * 0.75];   // echtes Kanalbild: Wasser liegt bei 24–75 % der Breite
+      const w = Math.min(VW * 0.36, 430); return [VW / 2 - w, VW / 2 + w]; },
     setup() {
       const L = D.length || 9000; S.len = L; S.t = 0; const [a, b] = gondola.lane();
       const k = S.kai = kaiNew(VW / 2); k.alt = 0; S.obst = []; S.pick = []; S.bridges = [];
@@ -1123,7 +1126,7 @@ const Mini = (function () {
       if (img && img.naturalWidth) { const sc = VW / img.naturalWidth, th = img.naturalHeight * sc, off = k.alt % th; for (let y = off - th; y < VH; y += th) ctx.drawImage(img, 0, Math.floor(y), VW, Math.ceil(th) + 1); }
       else drawCanal(k.alt, a, b, now);
       const A = IMG.canal_obst;
-      for (const p of S.pick) { const y = sy(p.alt); if (!p.got && y > -60 && y < VH + 60) { if (A && A.frames[3]) drawSprite(A.frames[3], p.x, y + 26, false, 1, 56 / A.frames[3].h); else drawMask(p.x, y, 26, '#f2c230', now); } }
+      for (const p of S.pick) { const y = sy(p.alt); if (!p.got && y > -60 && y < VH + 60) { if (A && A.frames[3]) drawSprite(A.frames[3], p.x, y + 34, false, 1, 68 / A.frames[3].h); else drawMask(p.x, y, 26, '#f2c230', now); } }
       for (const c of S.coins) { const y = sy(c.alt); if (!coinTaken(c.id) && y > -60 && y < VH + 60) drawCoin(c.x, y, now, 46, 'coin', c.x); }
       for (const o of S.obst) { const y = sy(o.alt); if (y < -150 || y > VH + 150) continue; drawCanalObst(o, y, now); }
       drawGondola(k, now);
@@ -1147,7 +1150,9 @@ const Mini = (function () {
       for (let i = s0; i < s0 + 9; i++) { const y = GY2 - (i * 160 - alt) - 160; ctx.fillStyle = cols[((i % 6) + 6 + side * 3) % 6]; ctx.fillRect(x0, y, w, 156); ctx.fillStyle = 'rgba(0,0,0,.12)'; for (let r = 0; r < 156; r += 14) ctx.fillRect(x0, y + r, w, 3); }
     }
   }
-  function drawBridge(y, a, b) { ctx.fillStyle = '#d8cdb8'; ctx.fillRect(a - 40, y - 45, b - a + 80, 90); ctx.fillStyle = '#b9ab90'; ctx.fillRect(a - 40, y - 45, b - a + 80, 10); ctx.fillRect(a - 40, y + 35, b - a + 80, 10); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(a - 40, y + 45, b - a + 80, 14); }
+  function drawBridge(y, a, b) {
+    const A = IMG.canal_obst, f = A && A.frames[4]; if (f) { const w = (b - a) + 200, sc = w / f.w; drawSprite(f, (a + b) / 2, y + f.h * sc / 2, false, 1, sc); return; }
+    ctx.fillStyle = '#d8cdb8'; ctx.fillRect(a - 40, y - 45, b - a + 80, 90); ctx.fillStyle = '#b9ab90'; ctx.fillRect(a - 40, y - 45, b - a + 80, 10); ctx.fillRect(a - 40, y + 35, b - a + 80, 10); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(a - 40, y + 45, b - a + 80, 14); }
   function drawMask(x, y, r, col, now) {   // Platzhalter-Maske
     ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = '#7a4b00'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r, 0, 0, 7); ctx.fill(); ctx.stroke();
@@ -1155,7 +1160,7 @@ const Mini = (function () {
   }
   function drawCanalObst(o, y, now) {
     const A = IMG.canal_obst, i = o.kind === 'pole' ? 0 : o.kind === 'taxi' ? 1 : 2, f = A && A.frames[i];
-    if (f) { drawSprite(f, o.x, y + f.h / 2 * (o.kind === 'pole' ? 70 / f.h : 200 / f.h), false, 1, o.kind === 'pole' ? 70 / f.h : 200 / f.h); return; }
+    if (f) { const sc = (o.kind === 'pole' ? 90 : 210) / f.h; ctx.save(); ctx.translate(o.x, y); if (o.kind !== 'pole') ctx.rotate(Math.PI); drawSprite(f, 0, f.h * sc / 2, false, 1, sc); ctx.restore(); return; }   // Taxi und Gondel kommen entgegen (Spitze nach unten)
     if (o.kind === 'pole') { for (const dx of [-14, 0, 14]) { ctx.fillStyle = '#6b4a2b'; ctx.beginPath(); ctx.arc(o.x + dx, y + (dx ? 8 : -8), 12, 0, 7); ctx.fill(); ctx.strokeStyle = '#1f5fa8'; ctx.lineWidth = 4; ctx.stroke(); } return; }
     ctx.save(); ctx.translate(o.x, y); ctx.fillStyle = o.kind === 'taxi' ? '#8a5a2b' : '#1b1b1b';
     ctx.beginPath(); ctx.moveTo(0, 100); ctx.quadraticCurveTo(38, 40, 34, -70); ctx.quadraticCurveTo(0, -100, -34, -70); ctx.quadraticCurveTo(-38, 40, 0, 100); ctx.fill();
@@ -1233,9 +1238,128 @@ const Mini = (function () {
   }
 
   // =====================================================================
+  // PIZZERIA (Bonus Italien): Kais Pizzastand mit Steinofen auf der Rialtobrücke.
+  // Ein Gast bestellt (Bilder in der Sprechblase) -> Zutaten antippen (oder Tasten 1–6) -> „Ofen“ -> im goldenen Bereich „Raus!“.
+  // Richtige Pizza = 1 Münze, richtig + perfekt gebacken = 2 Münzen (verdiente Münzen gehen direkt in die Spardose, beliebig oft).
+  // Bilder (wenn da): Hintergrund 'it_rialto' (Stand + Ofen), 'pizza_items' (1 Teig, 2 Tomatensauce, 3 Mozzarella, 4 Salami, 5 Pilze, 6 Oliven, 7 Mais),
+  // 'customers' (1–4 Gäste wartend, 5–8 dieselben glücklich).
+  // =====================================================================
+  const PZ = [{ e: '🍅', n: 'pzSauce' }, { e: '🧀', n: 'pzCheese' }, { e: '🍖', n: 'pzSalami' }, { e: '🍄', n: 'pzMush' }, { e: '🫒', n: 'pzOlive' }, { e: '🌽', n: 'pzCorn' }];   // kein Basilikum: grüne Sachen gehen beim Freistellen verloren
+  const BAKE = { time: 4.2, good: [0.55, 0.8] };
+  const pizzeria = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
+    geo() { return { board: { x: VW * 0.44, y: 545, r: 120 }, oven: { x: VW * 0.8, y: 430, r: 150 }, guest: { x: VW * 0.14, y: 640 }, bins: PZ.map((p, i) => ({ x: VW * 0.25 + i * Math.min(130, VW * 0.085), y: 668, r: 44 })), btnOven: { x: VW * 0.62, y: 560, r: 52 }, btnNew: { x: VW * 0.62, y: 440, r: 40 } }; },
+    setup() { S.time = D.time || 60; S.earned = 0; S.pizza = []; S.oven = null; S.guest = null; S.gT = 0.6; S.gN = 0; S.msg = null; bindPizzaTaps(); },
+    newGuest() { const n = 2 + Math.min(2, Math.floor(S.gN / 2)), pool = [2, 3, 4, 5].sort(() => Math.random() - 0.5); const order = [0, 1].concat(pool.slice(0, n - 1)); S.guest = { who: S.gN % 4, order, t: 0, mood: 0 }; S.gN++; speak(order.map(i => t(PZ[i].n)).join(', ')); },
+    add(i) {
+      if (!S.guest || S.oven || S.over) return;
+      if (S.pizza.includes(i)) return; S.pizza.push(i); tone(500 + i * 60, 0.07, 'sine', 0.06);
+    },
+    toOven() { if (S.oven || !S.pizza.length || S.over) return; S.oven = { top: S.pizza.slice(), b: 0 }; S.pizza = []; tone(220, 0.25, 'sine', 0.06, 160); },
+    takeOut() {
+      const o = S.oven; if (!o || S.over) return; S.oven = null;
+      const g = S.guest, b = o.b / BAKE.time, right = g && o.top.length === g.order.length && g.order.every(x => o.top.includes(x));
+      let coins = 0, txt;
+      if (b < BAKE.good[0]) txt = t('pzRaw');
+      else if (b > 1) txt = t('pzBurnt');
+      if (!right) txt = t('pzWrong');
+      if (right && b >= BAKE.good[0] && b <= 1) { coins = b <= BAKE.good[1] ? 2 : 1; txt = coins === 2 ? t('pzPerfect') : t('pzGood'); }
+      if (coins) { S.score++; S.earned += coins; SAVE.wallet += coins; store(); refreshWallet && refreshWallet(); SFX.cash ? SFX.cash() : SFX.win(); g.mood = 1; float(`${txt} +${coins} 🪙`, VW * 0.3, 300, '#ffe28a'); }
+      else { SFX.wrong(); if (g) g.mood = -1; float(txt, VW * 0.3, 300, '#ff9a8a'); }
+      speak(txt); S.gT = 1.4; if (g) g.leave = true;
+    },
+    update(dt) {
+      if (S.oven) S.oven.b += dt;
+      if (S.oven && S.oven.b > BAKE.time * 1.25) pizzeria.takeOut();   // viel zu lange drin: kommt verbrannt raus
+      if (S.guest) S.guest.t += dt;
+      if (S.gT > 0) { S.gT -= dt; if (S.gT <= 0) { S.guest = null; pizzeria.newGuest(); } }
+      S.time -= dt; if (S.time <= 0) { S.time = 0; finish(); }
+    },
+    draw(now) {
+      const G = pizzeria.geo(), img = bgImage(D.scene);
+      if (img && img.naturalWidth) drawScene(D.scene, 0, now); else drawRialto(G, now);
+      // Gast mit Bestellung
+      const g = S.guest;
+      if (g) {
+        const H = IMG.customers, f = H && H.frames[g.who + (g.mood > 0 ? 4 : 0)];
+        if (f) drawSprite(f, G.guest.x, G.guest.y, false, 1, 300 / H.frames[0].h); else emoji(['🧔', '👩', '👴', '👧'][g.who], G.guest.x, G.guest.y - 20, 150);
+        if (g.mood < 0) emoji('😢', G.guest.x + 60, G.guest.y - 250, 50);
+        if (!g.leave) {   // Sprechblase mit den Zutaten
+          const bx = G.guest.x + 40, by = 150, w = 90 + g.order.length * 70;
+          ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(bx - 40, by - 55, w, 110, 26); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx, by + 55); ctx.lineTo(bx - 10, by + 95); ctx.lineTo(bx + 30, by + 55); ctx.fill();
+          emoji('🍕', bx, by + 18, 54); g.order.forEach((k, j) => { const x = bx + 70 + j * 70; drawItem(k, x, by, 60); if (S.pizza.includes(k) || (S.oven && S.oven.top.includes(k))) emoji('✅', x + 22, by + 34, 26); });
+        }
+      }
+      // Pizza auf dem Brett
+      drawPizza(G.board.x, G.board.y, G.board.r, S.pizza, 0);
+      // Ofen
+      const o = S.oven; ctx.save();
+      if (o) drawPizza(G.oven.x, G.oven.y + 40, 80, o.top, o.b / BAKE.time);
+      ctx.restore();
+      if (!(img && img.naturalWidth)) { const fl = 0.75 + Math.sin(now / 90) * 0.25; ctx.fillStyle = `rgba(255,140,40,${0.25 * fl})`; ctx.beginPath(); ctx.arc(G.oven.x, G.oven.y + 40, 110, 0, 7); ctx.fill(); }
+      if (o) drawBakeBar(G.oven.x, G.oven.y - 150, o.b / BAKE.time);
+      // Knöpfe: Zutaten, Ofen/Raus, Neu
+      G.bins.forEach((p, i) => { ctx.fillStyle = 'rgba(255,248,230,.95)'; ctx.strokeStyle = '#8a5a2b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.stroke(); drawItem(i, p.x, p.y - 2, 58); ctx.fillStyle = '#5a3a1e'; ctx.font = '700 18px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), p.x + p.r - 8, p.y - p.r + 14); });
+      const bo = G.btnOven, label = o ? t('pzOut') : t('pzOven');
+      ctx.fillStyle = o ? '#e8562a' : (S.pizza.length ? '#3cb371' : '#9aa'); ctx.beginPath(); ctx.arc(bo.x, bo.y, bo.r, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '700 20px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(o ? '🔥 ' + label : '➡ ' + label, bo.x, bo.y + 7);
+      if (S.pizza.length && !o) { const bn = G.btnNew; ctx.fillStyle = 'rgba(80,80,80,.85)'; ctx.beginPath(); ctx.arc(bn.x, bn.y, bn.r, 0, 7); ctx.fill(); emoji('🗑️', bn.x, bn.y + 14, 40); }
+      drawFloats(); lysImgOr(VW - 80, 330, 80);
+      timeHud(S.time); byId('hudStars').textContent = `🍕 ${S.score} · ${iconPlain()} +${S.earned}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 60) * 100) + '%';
+    },
+  };
+  function iconPlain() { return '🪙'; }
+  function drawItem(i, x, y, size) { const A = IMG.pizza_items, f = A && A.frames[i + 1]; if (f) { drawSprite(f, x, y + size / 2, false, 1, size / Math.max(f.w, f.h)); return; } emoji(PZ[i].e, x, y + size * 0.35, size); }
+  function drawPizza(x, y, r, tops, bake) {   // Teig + Zutaten; bake 0..1 (goldbraun), >1 (verbrannt)
+    const A = IMG.pizza_items, f = A && A.frames[0];
+    ctx.save(); ctx.translate(x, y);
+    if (f) drawSprite(f, 0, r * 0.6, false, 1, r * 2 / f.w);
+    else { ctx.fillStyle = '#f1d39a'; ctx.strokeStyle = '#d9a95b'; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.6, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+    if (tops.includes(0)) { ctx.fillStyle = '#d23a2a'; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.85, r * 0.5, 0, 0, 7); ctx.fill(); }
+    if (tops.includes(1)) { ctx.fillStyle = '#fff6d8'; for (let j = 0; j < 7; j++) { ctx.beginPath(); ctx.ellipse(Math.cos(j * 2.3) * r * 0.5, Math.sin(j * 2.3) * r * 0.28, r * 0.16, r * 0.1, 0, 0, 7); ctx.fill(); } }
+    tops.filter(k => k >= 2).forEach((k, n) => { for (let j = 0; j < 4; j++) { const a = j * 1.6 + k * 0.9; drawItem(k, Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.27 - r * 0.12, r * 0.32); } });
+    if (bake > 0) { const g = Math.min(1, bake / BAKE.good[0]); ctx.fillStyle = `rgba(190,110,30,${0.28 * g})`; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.6, 0, 0, 7); ctx.fill();
+      if (bake > BAKE.good[1]) { ctx.fillStyle = `rgba(30,15,5,${Math.min(0.75, (bake - BAKE.good[1]) * 1.6)})`; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.6, 0, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  }
+  function drawBakeBar(x, y, b) {   // Backbalken: grüner Bereich = jetzt herausnehmen
+    const w = 220, h = 26; ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.roundRect(x - w / 2 - 6, y - 6, w + 12, h + 12, 12); ctx.fill();
+    ctx.fillStyle = '#f2e2b8'; ctx.fillRect(x - w / 2, y, w * BAKE.good[0], h);
+    ctx.fillStyle = '#4cd964'; ctx.fillRect(x - w / 2 + w * BAKE.good[0], y, w * (BAKE.good[1] - BAKE.good[0]), h);
+    ctx.fillStyle = '#e0a030'; ctx.fillRect(x - w / 2 + w * BAKE.good[1], y, w * (1 - BAKE.good[1]), h);
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - w / 2 + Math.min(1, b) * w - 3, y - 6, 6, h + 12);
+  }
+  function drawRialto(G, now) {   // Platzhalter: Himmel, Canal Grande, Steinbogen der Brücke, Holzstand, Steinofen
+    const g = ctx.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#8fc6f0'); g.addColorStop(1, '#d9eefb'); ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    ctx.fillStyle = '#3aa0a0'; ctx.fillRect(0, 330, VW, 120);
+    ctx.fillStyle = '#e8dcc2'; ctx.beginPath(); ctx.moveTo(0, 470); ctx.quadraticCurveTo(VW / 2, 250, VW, 470); ctx.lineTo(VW, VH); ctx.lineTo(0, VH); ctx.fill();
+    ctx.fillStyle = '#8a5a2b'; ctx.fillRect(VW * 0.24, 600, VW * 0.48, 30); ctx.fillStyle = '#6b4423'; ctx.fillRect(VW * 0.24, 630, VW * 0.48, 90);
+    ctx.fillStyle = '#9a8f80'; ctx.beginPath(); ctx.arc(G.oven.x, G.oven.y + 60, 160, Math.PI, 0); ctx.lineTo(G.oven.x + 160, 640); ctx.lineTo(G.oven.x - 160, 640); ctx.fill();
+    ctx.fillStyle = '#2a1a10'; ctx.beginPath(); ctx.arc(G.oven.x, G.oven.y + 80, 90, Math.PI, 0); ctx.fill();
+  }
+  let pizzaTapBound = false;
+  function bindPizzaTaps() {
+    if (pizzaTapBound) return; pizzaTapBound = true;
+    cv.addEventListener('pointerdown', e => {
+      if (!running || K !== pizzeria || paused || S.over) return;
+      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / SC, y = (e.clientY - r.top) / SC, G = pizzeria.geo(), hit = p => Math.hypot(p.x - x, p.y - y) < p.r * 1.15;
+      G.bins.forEach((p, i) => { if (hit(p)) pizzeria.add(i); });
+      if (hit(G.btnOven) || (S.oven && hit(G.oven))) { S.oven ? pizzeria.takeOut() : pizzeria.toOven(); }
+      else if (S.pizza.length && !S.oven && hit(G.btnNew)) { S.pizza = []; tone(200, 0.1, 'square', 0.04); }
+    });
+    addEventListener('keydown', e => {
+      if (!running || K !== pizzeria || paused) return;
+      const n = '123456'.indexOf(e.key); if (n >= 0) pizzeria.add(n);
+      if (e.key === 'o' || e.key === 'O' || e.key === ' ' || e.key === 'Enter') { S.oven ? pizzeria.takeOut() : pizzeria.toOven(); e.preventDefault(); }
+    });
+  }
+
+  // =====================================================================
   // Ablauf (für alle Arten gleich)
   // =====================================================================
-  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk, bike, search, gondola, masks };
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk, bike, search, gondola, masks, pizzeria };
   let K = null;
   function loop(now) {
     if (!running) return;
@@ -1289,7 +1413,8 @@ const Mini = (function () {
     if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
     const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' || D.kind === 'bike' || D.kind === 'gondola' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
-    return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
+    const r = D.r || [3, 6];   // Sterne-Grenzen (Punkte für 2 und 3 Sterne)
+    return S.score >= r[1] ? 3 : S.score >= r[0] ? 2 : 1;
   }
   function finish() {
     if (S.over) return; S.over = true; releaseAll(); Lys.hide();

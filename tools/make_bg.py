@@ -33,9 +33,10 @@ BG = {
     # Italien (Game Assets\Italien)
     'it_canal': '../Italien/Kanal Venedig von oben.png',   # Gondel-Spiel: wird senkrecht gestapelt
     'it_shop': '../Italien/Souvenirladen Venedig.png',
+    'it_pizza': '../Italien/Pizzeria Rom.png',
+    'it_rialto': '../Italien/Rialto Pizzastand.png',   # Bonus Pizzastand
     'it_venice': 'it_venice.png',
     'it_sanmarco': '../Italien/Markusplatz.png',
-    'it_pizza': 'it_pizza.png',
     'it_rome': 'it_rome.png',
     'it_etna': 'it_etna.png',
     'eg_desert': 'eg_desert.png',

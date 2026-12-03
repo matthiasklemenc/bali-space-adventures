@@ -29,12 +29,13 @@ const COUNTRY_DEF = {
     ],
   },
   italy: {
-    photo: 'etna',
+    photo: 'etna', pageBg: 'it_sanmarco',   // Länderseite: Markusplatz statt Kanal von oben
+    bonus: { id: 'pizzeria', kind: 'pizzeria', scene: 'it_rialto', time: 60, r: [4, 7], tile: 'pizzeriaTile', icon: '🍕' },   // Bonus: Kais Pizzastand auf der Rialtobrücke (Münzen verdienen)
     sections: [
       { id: 'gondola', kind: 'gondola', scene: 'it_canal', length: 9000, speed: 260 },   // NEU: Gondel steuern in Venedig (von oben)
-      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [40, 55], icon: '🐦', lys: [0.85], lysImg: [0.485, 0.39], pigeon: 'pigeon_it', bike: { sprite: 'tourist', emoji: '🧳', size: 90 }, poop: true, flee: [4, 7], combo: true },   // wie Paris; statt Fahrrad ein Tourist mit Rollkoffer (in Venedig ist Velofahren verboten), Tauben ohne Mütze
-      { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 40, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
-        good: [{ e: '🍅' }, { e: '🧀' }, { e: '🍄' }, { e: '🫒' }, { e: '🌿' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
+      { id: 'masks', kind: 'masks', scene: 'it_sanmarco', r: [4, 7], lysImg: [0.485, 0.39] },   // NEU: Masken-Musik (Melodie nachspielen), Lys im Glockenturm
+      { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 30, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
+        good: [{ e: '🍅', sp: 'pizza_fall', f: 0 }, { e: '🧀', sp: 'pizza_fall', f: 1 }, { e: '🍄', sp: 'pizza_fall', f: 2 }, { e: '🫒', sp: 'pizza_fall', f: 3 }, { e: '🍖', sp: 'pizza_fall', f: 4 }], bad: [{ e: '🥾', sp: 'pizza_fall', f: 5 }, { e: '🧦', sp: 'pizza_fall', f: 6 }], badRate: 0.2 },   // Bild 'Pizza Zutaten fallend' (Emojis bis es da ist)
       { id: 'rome', kind: 'memory', scene: 'it_rome',
         cards: [{ e: '🍕', n: 'it_pizza' }, { e: '🍝', n: 'it_pasta' }, { e: '🍦', n: 'it_gelato' }, { e: '☕', n: 'it_espresso' }, { e: '🛶', n: 'it_gondola' }, { e: '🏛️', n: 'it_colosseum' }] },
       { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦅', '🐐', '🦎', '🐕', '🐈', '🦊'], lys: [0.07] },
@@ -133,7 +134,7 @@ const Country = (function () {
   let cur = null;
   function open(id) {
     cur = id; const i = COUNTRY_IDS.indexOf(id), def = COUNTRY_DEF[id];
-    const sc = byId('scrCountry'); sc.style.backgroundImage = `url(assets/bg/${id}_title.jpg), url(assets/bg/${def.sections[0].scene}.jpg), url(assets/countries/${id}.jpg)`;   // Länderseite: eigenes Titelbild, sonst Hintergrund vom 1. Abschnitt (scharf), sonst kleines Kartenbild
+    const sc = byId('scrCountry'); sc.style.backgroundImage = `url(assets/bg/${id}_title.jpg), url(assets/bg/${def.pageBg || def.sections[0].scene}.jpg), url(assets/countries/${id}.jpg)`;   // Länderseite: eigenes Titelbild, sonst Hintergrund vom 1. Abschnitt (scharf), sonst kleines Kartenbild
     show('scrCountry');
     byId('cTitle').textContent = t('countries')[i];
     byId('cFacts').textContent = t(id + 'Facts');
@@ -144,9 +145,10 @@ const Country = (function () {
       return `<button class="tile sect" data-n="${n}"><span class="num">${n + 1}</span>
         ${p.rating ? `<span class="st">${'★'.repeat(p.rating)}</span>` : ''}
         <span class="t">${esc(names[n])}</span><span class="s">${esc(sub)}</span></button>`;
-    }).join('') + (typeof SHOPS !== 'undefined' && SHOPS[id] ? `<button class="tile sect shopt" data-shop="1"><span class="num">🛍</span><span class="t">${esc(t('shop'))}</span><span class="s"></span></button>` : '');   // Souvenirladen als letzte Kachel
+    }).join('') + (def.bonus ? `<button class="tile sect bonust" data-bonus="1"><span class="num">${def.bonus.icon || '⭐'}</span><span class="t">${esc(t(def.bonus.tile))}</span><span class="s">${esc(t('bonus'))}</span></button>` : '') + (typeof SHOPS !== 'undefined' && SHOPS[id] ? `<button class="tile sect shopt" data-shop="1"><span class="num">🛍</span><span class="t">${esc(t('shop'))}</span><span class="s"></span></button>` : '');   // Souvenirladen als letzte Kachel
     byId('cTiles').querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
       if (b.dataset.shop) { SFX.click(); Shop.open(id, () => Country.open(id)); return; }
+      if (b.dataset.bonus) { SFX.click(); speak(t(def.bonus.tile)); Mini.open(id, def.bonus); return; }
       const n = +b.dataset.n; speak(names[n]); SFX.click(); Mini.open(id, def.sections[n]);
     }));
     applyTexts(sc); refreshWallet();

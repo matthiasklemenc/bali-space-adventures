@@ -35,8 +35,17 @@ const SOUVENIRS = {
   ch_knife:     { country: 'switzerland', price: 15, r: [1542, 300, 183, 152] },
   ch_horn:      { country: 'switzerland', price: 18, r: [1760, 298, 225, 157] },
   ch_watch:     { country: 'switzerland', price: 25, r: [1780, 120, 192, 155] },
+  // Italien (Laden in Venedig mit Gino, Bild it_shop.jpg)
+  it_magnet:    { country: 'italy', price: 5,  r: [125, 410, 155, 145] },
+  it_postcard:  { country: 'italy', price: 6,  r: [300, 245, 180, 295] },
+  it_hat:       { country: 'italy', price: 8,  r: [510, 100, 250, 185] },
+  it_spaghetti: { country: 'italy', price: 10, r: [540, 290, 185, 175] },
+  it_mask:      { country: 'italy', price: 12, r: [1475, 65, 250, 210] },
+  it_gondola:   { country: 'italy', price: 15, r: [1468, 315, 282, 140] },
+  it_glass:     { country: 'italy', price: 18, r: [1930, 95, 140, 190] },
+  it_colosseum: { country: 'italy', price: 25, r: [1865, 318, 245, 160] },
 };
-const SHOP_BG = { norway: ['assets/bg/laden.jpg', 2013], france: ['assets/bg/fr_shop.jpg', 2160], switzerland: ['assets/bg/ch_shop.jpg', 2160] };   // Ladenbild und seine Breite bei 720 Höhe
+const SHOP_BG = { norway: ['assets/bg/laden.jpg', 2013], france: ['assets/bg/fr_shop.jpg', 2160], switzerland: ['assets/bg/ch_shop.jpg', 2160], italy: ['assets/bg/it_shop.jpg', 2160] };   // Ladenbild und seine Breite bei 720 Höhe
 // Kleines Bild des Souvenirs: Ausschnitt aus dem Ladenbild (SVG, funktioniert auch, wenn das Spiel direkt als Datei geöffnet wird)
 function svThumb(id) {
   const sv = SOUVENIRS[id], [src, w] = SHOP_BG[sv.country], [x, y, rw, rh] = sv.r;

@@ -779,3 +779,32 @@ Motiv: Ein gemütlicher kleiner Souvenirladen in Venedig mit alten Backsteinwän
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Gino, ein fröhlicher italienischer Gondoliere: blau-weiss gestreiftes Hemd, Strohhut mit rotem Band, rotes Halstuch, dunkle Hose, Schnurrbart, freundliches Lachen. Immer ganz von Kopf bis Fuss zu sehen, von vorne, in allen Bildern gleich gross und auf derselben Höhe. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand dazwischen: 1. steht und lächelt, 2. winkt zur Begrüssung, 3. zeigt mit der Hand nach links, 4. zeigt mit der Hand nach rechts, 5. klatscht fröhlich in die Hände, 6. Daumen hoch, 7. reicht mit beiden Händen eine kleine Papiertüte nach vorne, 8. überlegt mit der Hand am Kinn. Keine Theke, keine Möbel, kein Ruder. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In der Figur darf kein Grün vorkommen.
 ```
+
+**I7 `Pizzeria Rom.png`** (`it_pizza`, Auffangspiel Pizza)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden aus Terrakotta-Fliesen, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Schrift, keine Buchstaben.
+
+Motiv: Eine gemütliche italienische Pizzeria in Rom. Hinten ein grosser gemauerter Holzofen mit Feuer, Regale mit Tomatendosen, Olivenöl-Flaschen und Mehlsäcken, Knoblauchzöpfe an der Wand, ein Fenster mit Blick auf das Kolosseum. Warmes Licht. Die obere Bildhälfte ist eher ruhig (dort fallen später Sachen herunter).
+```
+
+**I8 `Pizza Zutaten fallend.png`** (Sprite-Sheet, `pizza_fall`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 7 Dinge, jedes einzeln, ganz zu sehen, etwa gleich gross, nebeneinander in einer Reihe mit viel Abstand: 1. eine reife rote Tomate ohne grünen Stiel, 2. eine weisse Mozzarella-Kugel, 3. ein brauner Champignon, 4. eine glänzende schwarze Olive, 5. ein Stück Salami (Wurstende mit Anschnitt), 6. ein alter, schmutziger Wanderschuh, 7. eine bunt geringelte Socke mit Loch. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Grün vorkommen.
+```
+
+**I9 `Rialto Pizzastand.png`** (`it_rialto`, Bonus Pizzastand)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Querformat 2:1. Keine Personen, keine Schrift, keine Buchstaben.
+
+Motiv: Hinten die berühmte weisse Rialtobrücke aus Stein über den Canal Grande in Venedig, mit Gondeln auf dem Wasser und bunten Häusern, blauer Himmel. Ganz vorne ein kleiner Pizzastand aus Holz mit rot-weiss gestreiftem Sonnendach: eine hölzerne Theke geht über das untere Viertel des Bildes. Rechts auf der Theke steht ein runder gemauerter Steinofen mit offener Öffnung und leuchtendem Feuer darin. Die Mitte der Theke ist frei (dort liegt später die Pizza), links vor dem Stand ist Platz für einen Gast. Oben links ist der Himmel ruhig (dort kommt später eine Sprechblase hin).
+```
+
+**I10 `Pizza Zutaten von oben.png`** (Sprite-Sheet, `pizza_items`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Alles genau von oben gesehen, jedes Ding einzeln, nebeneinander in einer Reihe mit viel Abstand: 1. ein runder, roher Pizzateig (gross), 2. ein kleines Schälchen mit Tomatensauce, 3. eine Scheibe Mozzarella, 4. eine Scheibe Salami, 5. eine Scheibe Champignon, 6. eine Scheibe schwarze Olive (Ring), 7. ein kleines Häufchen gelbe Maiskörner. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Grün vorkommen.
+```
+
+**I11 `Pizza Gäste.png`** (Sprite-Sheet, `customers`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 4 verschiedene freundliche Gäste in Venedig: 1. ein Mann mit Bart und Mütze, 2. eine Frau mit Sonnenhut, 3. ein Opa mit Gehstock, 4. ein Mädchen mit Zöpfen. Alle immer ganz von Kopf bis Fuss zu sehen, von vorne, gleich gross. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand. Obere Reihe: die 4 Gäste warten gespannt und zeigen auf etwas. Untere Reihe: dieselben 4 Gäste in derselben Reihenfolge, jetzt glücklich mit einer Pizza in der Hand. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Figuren darf kein Grün vorkommen.
+```

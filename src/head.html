@@ -233,6 +233,10 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 .shoparr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(6,20,48,.45);color:#fff;font-size:22px;display:none;pointer-events:auto;z-index:4}
 .shoparr.on{display:block}.shoparr.l{left:max(8px,env(safe-area-inset-left))}.shoparr.r{right:max(8px,env(safe-area-inset-right))}
 #shopCv{cursor:grab}
+/* ◀ ganz links, ▶ ganz rechts – auf ALLEN Bildschirmen, wenn es sonst keinen Knopf gibt (z. B. Auffangen, Bäckerei, Klettern, Gondel) */
+body:not(:has(#actBtn.on)):not(:has(#duckBtn.on)) .movepad{left:0;right:0;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));justify-content:space-between;pointer-events:none}
+body:not(:has(#actBtn.on)):not(:has(#duckBtn.on)) .movepad .mv{pointer-events:auto}
+.sect.bonust{background:linear-gradient(160deg,#e8a33a,#a85a12)}
 .sect.shopt{background:linear-gradient(160deg,#b0436a,#5a1f3f)}
 </style>
 </head>
