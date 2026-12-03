@@ -2812,5 +2812,35 @@
   "hoehe": 300,
   "gruen": true,
   "anker_fuesse": true
+ },
+ "kai_pizza": {
+  "bogen": "Italien/Kai Pizzabäcker.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "hoehe": 300,
+  "gruen": true,
+  "anker_fuesse": true
+ },
+ "pizza_items": {
+  "bogen": "Italien/Pizza Zutaten von oben.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 200,
+  "magenta": true,
+  "ganz": true
  }
 }
