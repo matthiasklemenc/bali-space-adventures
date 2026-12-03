@@ -734,7 +734,10 @@ const Mini = (function () {
   }
   function drawClimber(k, now) {   // eigenes Bild 'kai_climb' (von hinten), sonst das Stehbild, das hin und her wackelt
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.kai_climb;
-    if (A) { drawSprite(A.frames[Math.floor(k.dist / 45) % A.frames.length], k.x, CY, false, vis); return; }
+    if (A) {   // Kletterzyklus: rechter Fuss hoch, Mitte (aus 'Kai klettert 01'), linker Fuss hoch, Mitte (aus 'Kai klettert 02')
+      const F = A.frames.concat(IMG.kai_climb2 ? IMG.kai_climb2.frames : []);
+      drawSprite(F[Math.floor(k.dist / 45) % F.length], k.x, CY, false, vis); return;
+    }
     const ph = Math.sin(k.dist / 30);
     ctx.save(); ctx.translate(k.x, CY + Math.abs(ph) * 6); ctx.rotate(ph * 0.06); drawSprite(IMG.kai_stand.frames[0], 0, 0, false, vis); ctx.restore();
   }

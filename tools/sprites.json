@@ -2637,9 +2637,7 @@
   "bogen": "Schweiz/Kai klettert 01.png",
   "bilder": [
    1,
-   2,
-   3,
-   4
+   2
   ],
   "hoehe": 190,
   "gruen": true,
@@ -2666,5 +2664,15 @@
   "hoehe": 330,
   "gruen": true,
   "ganz": true
+ },
+ "kai_climb2": {
+  "bogen": "Schweiz/Kai klettert 02.png",
+  "bilder": [
+   2,
+   3
+  ],
+  "hoehe": 190,
+  "gruen": true,
+  "anker_fuesse": true
  }
 }
