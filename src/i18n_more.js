@@ -1,6 +1,8 @@
 // ===== Weitere Texte: Vorgeschichte + neue Länder (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten stammen aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
+  sellerFr: 'Amélie', shopFrHello: 'Bonjour, {name}! Ich bin Amélie. Willkommen in meinem Souvenirladen! Tippe auf etwas, das dir gefällt.', shopFrMerci: 'Merci beaucoup! Möchtest du noch etwas?',
+  sv_fr_keychain: 'Baguette-Schlüsselanhänger', sv_fr_postcard: 'Postkarte vom Eiffelturm', sv_fr_lavender: 'Lavendelsäckchen', sv_fr_beret: 'Baskenmütze', sv_fr_croissant: 'Croissant-Plüschtier', sv_fr_shirt: 'Ringel-Shirt', sv_fr_globe: 'Schneekugel mit Eiffelturm', sv_fr_tower: 'Eiffelturm-Modell',
   storyBtn: 'Die Geschichte', skip: 'Überspringen', picSoon: 'Bild folgt',
   story1: 'Weit draussen im All, im Sternbild Löwe, liegt ein unsichtbarer Planet: Aurora 61. Dort gibt es viele Bäume, Flüsse und Wasserfälle. Hier wohnen Bali und {name} mit Opa Abu.',
   story2: 'Eines Abends liest Abu {name} aus einem Buch über einen anderen Planeten vor. Dort soll es eine Mauer geben, die so lang ist, dass man ihr Ende nicht sieht. Und eine Pyramide, so riesig, dass 100 Raumschiffe hineinpassen würden!',
@@ -50,6 +52,8 @@ Object.assign(TEXT.de, {
   lys_france_cannes_a: 'Bei einem Filmfestival laufen die Schauspielerinnen und Schauspieler über einen langen roten Teppich zum Kino. Alle Fotografen machen dann Fotos von ihnen.',
 });
 Object.assign(TEXT.en, {
+  sellerFr: 'Amélie', shopFrHello: "Bonjour, {name}! I'm Amélie. Welcome to my souvenir shop! Tap on something you like.", shopFrMerci: 'Merci beaucoup! Would you like anything else?',
+  sv_fr_keychain: 'Baguette key ring', sv_fr_postcard: 'Eiffel Tower postcard', sv_fr_lavender: 'Lavender bag', sv_fr_beret: 'Beret', sv_fr_croissant: 'Croissant plush toy', sv_fr_shirt: 'Striped shirt', sv_fr_globe: 'Eiffel Tower snow globe', sv_fr_tower: 'Eiffel Tower model',
   storyBtn: 'The story', skip: 'Skip', picSoon: 'Picture coming soon',
   story1: 'Far out in space, in the constellation of Leo, there is an invisible planet: Aurora 61. It has lots of trees, rivers and waterfalls. This is where Bali and {name} live with Grandpa Abu.',
   story2: 'One evening Abu reads {name} a book about another planet. There is supposed to be a wall so long that you cannot even see the end of it. And a pyramid so huge that 100 spaceships would fit inside!',
@@ -99,6 +103,8 @@ Object.assign(TEXT.en, {
   lys_france_cannes_a: 'At a film festival the actors walk along a long red carpet to the cinema. All the photographers then take pictures of them.',
 });
 Object.assign(TEXT.es, {
+  sellerFr: 'Amélie', shopFrHello: '¡Bonjour, {name}! Soy Amélie. ¡Te doy la bienvenida a mi tienda de recuerdos! Toca algo que te guste.', shopFrMerci: '¡Merci beaucoup! ¿Quieres algo más?',
+  sv_fr_keychain: 'Llavero de baguette', sv_fr_postcard: 'Postal de la Torre Eiffel', sv_fr_lavender: 'Saquito de lavanda', sv_fr_beret: 'Boina', sv_fr_croissant: 'Croissant de peluche', sv_fr_shirt: 'Camiseta de rayas', sv_fr_globe: 'Bola de nieve con la Torre Eiffel', sv_fr_tower: 'Torre Eiffel en miniatura',
   storyBtn: 'La historia', skip: 'Saltar', picSoon: 'Imagen próximamente',
   story1: 'Muy lejos en el espacio, en la constelación de Leo, hay un planeta invisible: Aurora 61. Tiene muchos árboles, ríos y cascadas. Aquí viven Bali y {name} con el abuelo Abu.',
   story2: 'Una noche Abu le lee a {name} un libro sobre otro planeta. Dicen que allí hay una muralla tan larga que no se ve su final. ¡Y una pirámide tan enorme que cabrían 100 naves espaciales dentro!',

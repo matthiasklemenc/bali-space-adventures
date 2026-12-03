@@ -22,6 +22,7 @@ BG = {
     'fr_lavender': '../Frankreich/Backtround - Lavendellandschaft mit Gutshof.png',
     'fr_riviera': '../Frankreich/Background - Mediterraner Hafen an der Côte d’Azur.png',
     'fr_cannes': '../Frankreich/Background - Glamour am roten Teppich in Cannes.png',
+    'fr_shop': '../Frankreich/Souvenirladen Paris.png',   # Souvenirladen Paris (Verkäuferin Amélie)
     'ch_bern': 'ch_bern.png',
     'ch_hike': 'ch_hike.png',
     'ch_snow': 'ch_snow.png',

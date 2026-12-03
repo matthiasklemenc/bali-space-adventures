@@ -17,8 +17,17 @@ const SOUVENIRS = {
   helmet:   { country: 'norway', price: 18, r: [72, 52, 206, 268] },
   sweater:  { country: 'norway', price: 20, r: [298, 98, 158, 248] },
   ship:     { country: 'norway', price: 25, r: [628, 188, 292, 216] },
+  // Frankreich (Laden in Paris, Bild fr_shop.jpg)
+  fr_keychain:  { country: 'france', price: 5,  r: [135, 280, 145, 200] },
+  fr_postcard:  { country: 'france', price: 6,  r: [320, 255, 160, 230] },
+  fr_lavender:  { country: 'france', price: 8,  r: [470, 85, 250, 150] },
+  fr_beret:     { country: 'france', price: 10, r: [520, 270, 165, 155] },
+  fr_croissant: { country: 'france', price: 12, r: [1440, 85, 270, 145] },
+  fr_shirt:     { country: 'france', price: 15, r: [1458, 235, 214, 230] },
+  fr_globe:     { country: 'france', price: 18, r: [1692, 280, 165, 190] },
+  fr_tower:     { country: 'france', price: 25, r: [1860, 90, 245, 382] },
 };
-const SHOP_BG = { norway: ['assets/bg/laden.jpg', 2013] };   // Ladenbild und seine Breite bei 720 Höhe
+const SHOP_BG = { norway: ['assets/bg/laden.jpg', 2013], france: ['assets/bg/fr_shop.jpg', 2160] };   // Ladenbild und seine Breite bei 720 Höhe
 // Kleines Bild des Souvenirs: Ausschnitt aus dem Ladenbild (SVG, funktioniert auch, wenn das Spiel direkt als Datei geöffnet wird)
 function svThumb(id) {
   const sv = SOUVENIRS[id], [src, w] = SHOP_BG[sv.country], [x, y, rw, rh] = sv.r;

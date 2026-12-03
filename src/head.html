@@ -222,6 +222,16 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
   /* Springen-Knopf (z. B. Paris) sitzt dann über dem ▶ */
   #movePad.on ~ #actBtn{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 72px)}
 }
+/* Souvenirladen (scrShop): Bild unten, Text-Streifen oben; nur Knöpfe/Blase fangen Klicks, sonst geht der Klick ans Bild */
+#scrShop{padding:0;overflow:hidden}
+#scrShop>.content{pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#scrShop .topbar,#scrShop .topbar *,#scrShop .shopbub,#scrShop .shopbub *{pointer-events:auto}
+#scrShop .topbar{padding-right:58px}
+#shopCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#scrShop .topbar h2,#scrShop .wal{background:rgba(6,20,48,.55);border-radius:999px;padding:4px 14px}
+.shopbub{align-self:center;max-width:min(46%,460px);margin-top:0}
+@media (max-height:500px){.shopbub{padding:6px 12px!important;max-width:56%}.shopbub .speaker{font-size:14px}.shopbub p{font-size:14px;margin-top:2px;line-height:1.25}#scrShop>.content{gap:6px}}
+.sect.shopt{background:linear-gradient(160deg,#b0436a,#5a1f3f)}
 </style>
 </head>
 <body>

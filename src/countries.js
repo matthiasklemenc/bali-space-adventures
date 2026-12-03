@@ -7,14 +7,14 @@ const COUNTRY_DEF = {
   france: {
     photo: 'cannes',
     sections: [
-      { id: 'paris', kind: 'chase', scene: 'fr_paris', time: 40, r: [40, 55], icon: '🐦', lys: [0.62], bike: true, poop: true, flee: [4, 7], combo: true },   // A Fahrrad, B Tauben-Kacke, C Tauben fliegen nach 4–7 s weg, D Bonus für mehrere
+      { id: 'paris', kind: 'chase', scene: 'fr_paris', time: 40, r: [40, 55], icon: '🐦', lys: [0.62], lysImg: [0.585, 0.385], bike: true, poop: true, flee: [4, 7], combo: true },   // A Fahrrad, B Tauben-Kacke, C Tauben fliegen nach 4–7 s weg, D Bonus für mehrere
       { id: 'bakery', kind: 'catch', scene: 'fr_bakery', time: 40, r: [12, 20], icon: '🥖', lys: [0.9], lysImg: [0.272, 0.70], order: true,   // Bestell-Leiste oben: Brote in der richtigen Reihenfolge fangen
         good: [{ e: '🥖' }, { e: '🥐' }, { e: '🍞' }, { e: '🥨' }], bad: [{ e: '🥖' }, { e: '🥐' }], badRate: 0.22 },
-      { id: 'valensole', kind: 'run', scene: 'fr_lavender', length: 13000, speed: 440, pick: 'lavender', icon: '💜', flyer: true, lys: [640], duck: true, butterfly: true,   // Bienenschwärme auf Kopfhöhe (ducken), 2 Schmetterlinge zum Fliegen
+      { id: 'valensole', kind: 'run', scene: 'fr_lavender', length: 13000, speed: 440, pick: 'lavender', icon: '💜', flyer: true, lys: [640, 440], duck: true, butterfly: true,   // Bienenschwärme auf Kopfhöhe (ducken), 2 Schmetterlinge zum Fliegen
         obstEmoji: ['🪨', '🌾', '🪵'] },
       { id: 'riviera', kind: 'memory', scene: 'fr_riviera',
         cards: [{ e: '🥞', n: 'food_crepe' }, { e: '🥐', n: 'food_croissant' }, { e: '🥖', n: 'food_baguette' }, { e: '🦞', n: 'food_lobster' }, { e: '🐟', n: 'food_fish' }, { e: '🍰', n: 'food_cake' }] },
-      { id: 'cannes', kind: 'photo', scene: 'fr_cannes', stars: ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'], shades: true, lys: [0.07] },
+      { id: 'cannes', kind: 'photo', scene: 'fr_cannes', stars: ['🦞', '🐙', '🦩', '🐧', '🦒', '🐼'], shades: true, lys: [0.07], lysImg: [0.47, 0.575] },
     ],
   },
   switzerland: {
@@ -33,7 +33,7 @@ const COUNTRY_DEF = {
     photo: 'etna',
     sections: [
       { id: 'venice', kind: 'run', scene: 'it_venice', length: 13000, speed: 440, pick: '🍦', icon: '🍦', flyer: true, lys: [640], obstEmoji: ['🧳', '🪣', '📦'] },
-      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [40, 55], icon: '🐦', lys: [0.85], pigeon: 'pigeon_it', bike: { sprite: 'tourist', emoji: '🧳', size: 90 }, poop: true, flee: [4, 7], combo: true },   // wie Paris; statt Fahrrad ein Tourist mit Rollkoffer (in Venedig ist Velofahren verboten), Tauben ohne Mütze
+      { id: 'sanmarco', kind: 'chase', scene: 'it_sanmarco', time: 40, r: [40, 55], icon: '🐦', lys: [0.85], lysImg: [0.485, 0.39], pigeon: 'pigeon_it', bike: { sprite: 'tourist', emoji: '🧳', size: 90 }, poop: true, flee: [4, 7], combo: true },   // wie Paris; statt Fahrrad ein Tourist mit Rollkoffer (in Venedig ist Velofahren verboten), Tauben ohne Mütze
       { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 40, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
         good: [{ e: '🍅' }, { e: '🧀' }, { e: '🍄' }, { e: '🫒' }, { e: '🌿' }], bad: [{ e: '🥾' }, { e: '🧦' }], badRate: 0.2 },
       { id: 'rome', kind: 'memory', scene: 'it_rome',
@@ -145,8 +145,9 @@ const Country = (function () {
       return `<button class="tile sect" data-n="${n}"><span class="num">${n + 1}</span>
         ${p.rating ? `<span class="st">${'★'.repeat(p.rating)}</span>` : ''}
         <span class="t">${esc(names[n])}</span><span class="s">${esc(sub)}</span></button>`;
-    }).join('');
+    }).join('') + (typeof SHOPS !== 'undefined' && SHOPS[id] ? `<button class="tile sect shopt" data-shop="1"><span class="num">🛍</span><span class="t">${esc(t('shop'))}</span><span class="s"></span></button>` : '');   // Souvenirladen als letzte Kachel
     byId('cTiles').querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.shop) { SFX.click(); Shop.open(id, () => Country.open(id)); return; }
       const n = +b.dataset.n; speak(names[n]); SFX.click(); Mini.open(id, def.sections[n]);
     }));
     applyTexts(sc); refreshWallet();
