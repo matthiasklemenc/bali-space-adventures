@@ -1,6 +1,18 @@
 // ===== Texte: Schweiz, Italien, Ägypten, Indien (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
+  // PROBE Italien (noch nicht eingeschaltet): Gondel + Masken-Musik
+  italy_gondola_intro: 'Ciao, {name}! Ich bin Gino, ein Gondoliere. In Venedig gibt es statt Strassen Kanäle. Steuere die Gondel durch den Kanal und sammle die goldenen Karnevalsmasken!',
+  italy_gondola_help: 'Die Gondel fährt von allein. Mit ◀ ▶ lenkst du. Weich den Holzpfählen, Wassertaxis und anderen Gondeln aus. Jeder Zusammenstoss kostet 3 Punkte.',
+  italy_gondola_quizQ: 'Womit fährt man in Venedig auf den Kanälen?', italy_gondola_quizA: ['Mit der Gondel', 'Mit dem Hundeschlitten', 'Mit dem Kamel'],
+  italy_gondola_fact: 'Venedig ist auf vielen kleinen Inseln gebaut. Statt Strassen gibt es Kanäle und sehr viele Brücken. Der Gondoliere steht hinten in der Gondel und rudert mit einem einzigen langen Ruder.',
+  lys_italy_gondola_q: 'Weisst du, was ein Gondoliere ist?', lys_italy_gondola_a: 'Ein Gondoliere ist der Mann, der die Gondel in Venedig steuert. Er steht hinten und rudert mit einem langen Ruder.',
+  italy_masks_intro: 'Auf dem Markusplatz feiert man Karneval, {name}! Die Masken singen dir eine Melodie vor. Hör gut zu und tipp die Masken in derselben Reihenfolge an!',
+  italy_masks_help: 'Zuerst leuchten die Masken nacheinander auf und singen. Dann bist du dran: Tipp sie in derselben Reihenfolge an (oder Tasten 1–4). Jede Runde kommt ein Ton dazu. Nach 3 Fehlern ist das Spiel vorbei.',
+  italy_masks_quizQ: 'Wofür ist der Karneval in Venedig berühmt?', italy_masks_quizA: ['Für schöne Masken', 'Für Schneemänner', 'Für Kängurus'],
+  italy_masks_fact: 'Beim Karneval in Venedig tragen viele Menschen prächtige Masken und Kostüme. Der Markusplatz ist der berühmteste Platz der Stadt.',
+  lys_italy_masks_q: 'Weisst du, was man beim Karneval in Venedig trägt?', lys_italy_masks_a: 'Beim Karneval in Venedig tragen die Menschen schöne, bunte Masken und prächtige Kostüme.',
+  maskListen: 'Hör gut zu …', maskYou: 'Jetzt du!', maskWrong: 'Falsch!',
   switzerland_uetliberg_help: '▶ = treten (schneller), ◀ = bremsen, „Springen“ = über Baumstämme, Wurzeln und Steine hüpfen. Auf der Holzschanze „Springen“ drücken = Riesensprung mit Salto und Münzen! Steht eine Kuh auf dem Weg: bremsen, bis sie weggeht. Jeder Sturz kostet 3 Punkte.',
   switzerland_stbernard_help: 'Lauf mit ◀ ▶ zusammen mit Bruno. Die Wellen über Bruno zeigen, wie nah ein Wanderer ist: viele rote Wellen und Bellen = ganz nah! Dann drück „Graben“ beim Schneehaufen. Ein leerer Haufen kostet 3 Sekunden. Finde so viele Wanderer wie möglich!',
   btnDig: 'Graben', digEmpty: 'Leer!', digNothing: 'Hier ist kein Schnee', woof: 'Wuff!', rescued: 'Gefunden!', moreHikers: 'Noch mehr Wanderer!', moo: 'Muh!', splash: 'Platsch!', rampJump: 'Juhu!',
@@ -138,6 +150,17 @@ Object.assign(TEXT.de, {
   lys_india_tajmahal_a: 'Der Taj Mahal ist ein wunderschönes Gebäude aus weissem Marmor. Ein König hat es für seine geliebte Königin bauen lassen – darum ist es ein Zeichen der Liebe.',
 });
 Object.assign(TEXT.en, {
+  italy_gondola_intro: 'Ciao, {name}! I am Gino, a gondolier. In Venice there are canals instead of roads. Steer the gondola through the canal and collect the golden carnival masks!',
+  italy_gondola_help: 'The gondola moves by itself. Steer with ◀ ▶. Avoid the wooden poles, water taxis and other gondolas. Every bump costs 3 points.',
+  italy_gondola_quizQ: 'How do people travel on the canals of Venice?', italy_gondola_quizA: ['By gondola', 'By dog sled', 'By camel'],
+  italy_gondola_fact: 'Venice is built on many small islands. Instead of roads there are canals and lots of bridges. The gondolier stands at the back of the gondola and rows with one single long oar.',
+  lys_italy_gondola_q: 'Do you know what a gondolier is?', lys_italy_gondola_a: 'A gondolier is the man who steers the gondola in Venice. He stands at the back and rows with a long oar.',
+  italy_masks_intro: "On St. Mark's Square people celebrate carnival, {name}! The masks sing you a melody. Listen carefully and tap the masks in the same order!",
+  italy_masks_help: 'First the masks light up one after another and sing. Then it is your turn: tap them in the same order (or keys 1–4). Each round adds one more note. After 3 mistakes the game is over.',
+  italy_masks_quizQ: 'What is the carnival of Venice famous for?', italy_masks_quizA: ['Beautiful masks', 'Snowmen', 'Kangaroos'],
+  italy_masks_fact: "At the carnival of Venice many people wear splendid masks and costumes. St. Mark's Square is the most famous square in the city.",
+  lys_italy_masks_q: 'Do you know what people wear at the carnival in Venice?', lys_italy_masks_a: 'At the carnival in Venice people wear beautiful, colourful masks and splendid costumes.',
+  maskListen: 'Listen carefully …', maskYou: 'Your turn!', maskWrong: 'Wrong!',
   switzerland_uetliberg_help: '▶ = pedal (faster), ◀ = brake, “Jump” = hop over logs, roots and stones. Press “Jump” on the wooden ramp for a giant jump with a flip and coins! If a cow stands on the path: brake until it walks away. Every crash costs 3 points.',
   switzerland_stbernard_help: 'Walk with ◀ ▶ together with Bruno. The waves above Bruno show how close a hiker is: many red waves and barking = very close! Then press “Dig” at the pile of snow. An empty pile costs 3 seconds. Find as many hikers as you can!',
   btnDig: 'Dig', digEmpty: 'Empty!', digNothing: 'No snow here', woof: 'Woof!', rescued: 'Found!', moreHikers: 'More hikers!', moo: 'Moo!', splash: 'Splash!', rampJump: 'Wheee!',
@@ -275,6 +298,17 @@ Object.assign(TEXT.en, {
   lys_india_tajmahal_a: 'The Taj Mahal is a stunning white marble building. A king built it for his beloved queen – that is why it is a symbol of love.',
 });
 Object.assign(TEXT.es, {
+  italy_gondola_intro: '¡Ciao, {name}! Soy Gino, un gondolero. En Venecia hay canales en lugar de calles. ¡Guía la góndola por el canal y recoge las máscaras doradas de carnaval!',
+  italy_gondola_help: 'La góndola avanza sola. Dirige con ◀ ▶. Esquiva los postes de madera, los taxis acuáticos y las otras góndolas. Cada choque cuesta 3 puntos.',
+  italy_gondola_quizQ: '¿En qué se viaja por los canales de Venecia?', italy_gondola_quizA: ['En góndola', 'En trineo de perros', 'En camello'],
+  italy_gondola_fact: 'Venecia está construida sobre muchas islas pequeñas. En lugar de calles hay canales y muchísimos puentes. El gondolero va de pie atrás y rema con un solo remo largo.',
+  lys_italy_gondola_q: '¿Sabes qué es un gondolero?', lys_italy_gondola_a: 'Un gondolero es el hombre que maneja la góndola en Venecia. Va de pie atrás y rema con un remo largo.',
+  italy_masks_intro: '¡En la Plaza de San Marcos se celebra el carnaval, {name}! Las máscaras te cantan una melodía. ¡Escucha bien y toca las máscaras en el mismo orden!',
+  italy_masks_help: 'Primero las máscaras se iluminan una tras otra y cantan. Luego te toca a ti: tócalas en el mismo orden (o teclas 1–4). Cada ronda se agrega una nota. Después de 3 errores se termina el juego.',
+  italy_masks_quizQ: '¿Por qué es famoso el carnaval de Venecia?', italy_masks_quizA: ['Por sus bonitas máscaras', 'Por sus muñecos de nieve', 'Por sus canguros'],
+  italy_masks_fact: 'En el carnaval de Venecia mucha gente usa máscaras y disfraces espléndidos. La Plaza de San Marcos es la plaza más famosa de la ciudad.',
+  lys_italy_masks_q: '¿Sabes qué se usa en el carnaval de Venecia?', lys_italy_masks_a: 'En el carnaval de Venecia la gente usa máscaras bonitas y coloridas y disfraces espléndidos.',
+  maskListen: 'Escucha bien …', maskYou: '¡Te toca!', maskWrong: '¡Incorrecto!',
   switzerland_uetliberg_help: '▶ = pedalear (más rápido), ◀ = frenar, “Saltar” = saltar troncos, raíces y piedras. ¡Pulsa “Saltar” en la rampa de madera para un salto gigante con voltereta y monedas! Si una vaca está en el camino: frena hasta que se vaya. Cada caída cuesta 3 puntos.',
   switzerland_stbernard_help: 'Camina con ◀ ▶ junto con Bruno. Las ondas sobre Bruno muestran qué tan cerca está un excursionista: muchas ondas rojas y ladridos = ¡muy cerca! Entonces pulsa “Cavar” en el montón de nieve. Un montón vacío cuesta 3 segundos. ¡Encuentra a todos los que puedas!',
   btnDig: 'Cavar', digEmpty: '¡Vacío!', digNothing: 'Aquí no hay nieve', woof: '¡Guau!', rescued: '¡Encontrado!', moreHikers: '¡Más excursionistas!', moo: '¡Muuu!', splash: '¡Plaf!', rampJump: '¡Yupi!',

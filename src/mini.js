@@ -1082,9 +1082,160 @@ const Mini = (function () {
   }
 
   // =====================================================================
+  // GONDOLA (PROBE Italien): Blick von oben, die Gondel fährt von allein den Kanal hinauf. ◀ ▶ lenken.
+  // Pfähle, Wassertaxis und Gondeln ausweichen, goldene Masken einsammeln, unter Brücken durch.
+  // Bilder (wenn da): Hintergrund 'it_canal' (oben/unten nahtlos), 'gondola_top' (4 Ruderbilder), 'canal_obst' (Pfähle, Taxi, Gondel, Maske, Brücke).
+  // =====================================================================
+  const GY2 = 520;   // Gondel: Bildschirmhöhe der Gondel-Mitte
+  const gondola = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true, noAct: true,
+    lane() { const w = Math.min(VW * 0.36, 430); return [VW / 2 - w, VW / 2 + w]; },
+    setup() {
+      const L = D.length || 9000; S.len = L; S.t = 0; const [a, b] = gondola.lane();
+      const k = S.kai = kaiNew(VW / 2); k.alt = 0; S.obst = []; S.pick = []; S.bridges = [];
+      for (let alt = 700, i = 0; alt < L - 400; alt += 380 + rnd(i * 1.7) * 260, i++) {
+        const r = rnd(i * 3.1), x = a + 60 + rnd(i * 5.7 + 2) * (b - a - 120);
+        if (i % 6 === 5) { S.bridges.push({ alt }); continue; }
+        S.obst.push({ alt, x, kind: r < 0.45 ? 'pole' : r < 0.75 ? 'taxi' : 'boat', v: r < 0.45 ? 0 : 90 + rnd(i) * 60 });
+        const px = x < (a + b) / 2 ? x + 170 : x - 170; for (let j = 0; j < 3; j++) S.pick.push({ x: Math.max(a + 50, Math.min(b - 50, px)), alt: alt + 40 + j * 70 });
+      }
+      S.total = S.pick.length;
+      S.coins = []; for (let j = 0; j < COINS; j++) S.coins.push({ id: coinId(j), x: a + 70 + rnd(j * 8.3) * (b - a - 140), alt: 1200 + (L - 1800) * (j + 0.5) / COINS });
+    },
+    update(dt) {
+      const k = S.kai, [a, b] = gondola.lane(); S.t += dt; k.blink = Math.max(0, k.blink - dt);
+      if (S.done) { k.alt += 200 * dt; S.doneT += dt; if (S.doneT > 1.4) finish(); return; }
+      const dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0); k.vx += ((dir * 380) - (k.vx || 0)) * Math.min(1, dt * 4);   // Gondel lenkt weich (gleitet etwas nach)
+      k.x = Math.max(a + 45, Math.min(b - 45, k.x + k.vx * dt));
+      const sp = (D.speed || 260) * (k.blink > 0 ? 0.6 : 1); k.alt += sp * dt; k.dist += sp * dt;
+      const sy = alt => GY2 - (alt - k.alt);
+      for (const o of S.obst) {
+        o.alt -= o.v * dt;   // Taxis und Gondeln kommen entgegen
+        const y = sy(o.alt), hw = o.kind === 'pole' ? 30 : 40, hh = o.kind === 'pole' ? 30 : 95;
+        if (!o.hit && Math.abs(o.x - k.x) < hw + 32 && Math.abs(y - GY2) < hh + 70) { o.hit = true; k.y = GY2; hurt(); }
+      }
+      for (const p of S.pick) if (!p.got && Math.abs(p.x - k.x) < 60 && Math.abs(sy(p.alt) - GY2) < 80) { p.got = true; S.score++; tone(1300 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const c of S.coins) if (!coinTaken(c.id) && Math.abs(c.x - k.x) < 60 && Math.abs(sy(c.alt) - GY2) < 80 && takeCoin(c.id, 1)) float('+1', c.x, sy(c.alt) - 30, '#ffd34d');
+      if (k.alt >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
+    },
+    draw(now) {
+      const k = S.kai, [a, b] = gondola.lane(), img = bgImage(D.scene), sy = alt => GY2 - (alt - k.alt);
+      if (img && img.naturalWidth) { const sc = VW / img.naturalWidth, th = img.naturalHeight * sc, off = k.alt % th; for (let y = off - th; y < VH; y += th) ctx.drawImage(img, 0, Math.floor(y), VW, Math.ceil(th) + 1); }
+      else drawCanal(k.alt, a, b, now);
+      const A = IMG.canal_obst;
+      for (const p of S.pick) { const y = sy(p.alt); if (!p.got && y > -60 && y < VH + 60) { if (A && A.frames[3]) drawSprite(A.frames[3], p.x, y + 26, false, 1, 56 / A.frames[3].h); else drawMask(p.x, y, 26, '#f2c230', now); } }
+      for (const c of S.coins) { const y = sy(c.alt); if (!coinTaken(c.id) && y > -60 && y < VH + 60) drawCoin(c.x, y, now, 46, 'coin', c.x); }
+      for (const o of S.obst) { const y = sy(o.alt); if (y < -150 || y > VH + 150) continue; drawCanalObst(o, y, now); }
+      drawGondola(k, now);
+      for (const br of S.bridges) { const y = sy(br.alt); if (y > -120 && y < VH + 120) drawBridge(y, a, b); }   // Brücke über der Gondel (man fährt darunter durch)
+      drawFloats();
+      lysAt(b + 60, 300, 80);
+      byId('hudTime').textContent = `🎭 ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, k.alt / S.len * 100) + '%';
+    },
+  };
+  function drawCanal(alt, a, b, now) {   // Platzhalter von oben: Wasser, Steinweg, bunte Hausdächer
+    ctx.fillStyle = '#3aa9a8'; ctx.fillRect(0, 0, VW, VH);
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 3;
+    for (let i = 0; i < 14; i++) { const y = ((i * 97 + alt * 1) % (VH + 60)) - 30, x = a + 40 + rnd(i) * (b - a - 80); ctx.beginPath(); ctx.moveTo(x - 30, y); ctx.quadraticCurveTo(x, y - 8 + Math.sin(now / 400 + i) * 4, x + 30, y); ctx.stroke(); }
+    const cols = ['#d9694a', '#e8b04b', '#c9573f', '#e3c27a', '#b5523b', '#f0a35e'];
+    for (const side of [0, 1]) {
+      const x0 = side ? b + 30 : 0, w = side ? VW - b - 30 : a - 30;
+      ctx.fillStyle = '#cbbfa8'; ctx.fillRect(side ? b : a - 30, 0, 30, VH);
+      const s0 = Math.floor((alt - 400) / 160);
+      for (let i = s0; i < s0 + 9; i++) { const y = GY2 - (i * 160 - alt) - 160; ctx.fillStyle = cols[((i % 6) + 6 + side * 3) % 6]; ctx.fillRect(x0, y, w, 156); ctx.fillStyle = 'rgba(0,0,0,.12)'; for (let r = 0; r < 156; r += 14) ctx.fillRect(x0, y + r, w, 3); }
+    }
+  }
+  function drawBridge(y, a, b) { ctx.fillStyle = '#d8cdb8'; ctx.fillRect(a - 40, y - 45, b - a + 80, 90); ctx.fillStyle = '#b9ab90'; ctx.fillRect(a - 40, y - 45, b - a + 80, 10); ctx.fillRect(a - 40, y + 35, b - a + 80, 10); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(a - 40, y + 45, b - a + 80, 14); }
+  function drawMask(x, y, r, col, now) {   // Platzhalter-Maske
+    ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = '#7a4b00'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#222'; ctx.beginPath(); ctx.ellipse(-r * 0.6, -r * 0.1, r * 0.38, r * 0.25, 0.2, 0, 7); ctx.ellipse(r * 0.6, -r * 0.1, r * 0.38, r * 0.25, -0.2, 0, 7); ctx.fill(); ctx.restore();
+  }
+  function drawCanalObst(o, y, now) {
+    const A = IMG.canal_obst, i = o.kind === 'pole' ? 0 : o.kind === 'taxi' ? 1 : 2, f = A && A.frames[i];
+    if (f) { drawSprite(f, o.x, y + f.h / 2 * (o.kind === 'pole' ? 70 / f.h : 200 / f.h), false, 1, o.kind === 'pole' ? 70 / f.h : 200 / f.h); return; }
+    if (o.kind === 'pole') { for (const dx of [-14, 0, 14]) { ctx.fillStyle = '#6b4a2b'; ctx.beginPath(); ctx.arc(o.x + dx, y + (dx ? 8 : -8), 12, 0, 7); ctx.fill(); ctx.strokeStyle = '#1f5fa8'; ctx.lineWidth = 4; ctx.stroke(); } return; }
+    ctx.save(); ctx.translate(o.x, y); ctx.fillStyle = o.kind === 'taxi' ? '#8a5a2b' : '#1b1b1b';
+    ctx.beginPath(); ctx.moveTo(0, 100); ctx.quadraticCurveTo(38, 40, 34, -70); ctx.quadraticCurveTo(0, -100, -34, -70); ctx.quadraticCurveTo(-38, 40, 0, 100); ctx.fill();
+    if (o.kind === 'taxi') { ctx.fillStyle = '#e9e2d0'; ctx.fillRect(-22, -40, 44, 50); } else { ctx.fillStyle = '#c33'; ctx.fillRect(-14, -10, 28, 30); }
+    ctx.restore();
+  }
+  function drawGondola(k, now) {   // Bild 'gondola_top', sonst gezeichnete schwarze Gondel mit Kai hinten
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.gondola_top, tilt = (k.vx || 0) / 2500;
+    ctx.save(); ctx.globalAlpha = vis; ctx.translate(k.x, GY2); ctx.rotate(tilt);
+    if (A) { const f = A.frames[Math.floor(k.dist / 60) % A.frames.length]; drawSprite(f, 0, f.h / 2 * (230 / f.h), false, vis, 230 / f.h); ctx.restore(); return; }
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(0, 130, 30, 12, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#151515'; ctx.beginPath(); ctx.moveTo(0, -125); ctx.quadraticCurveTo(36, -60, 32, 60); ctx.quadraticCurveTo(0, 120, -32, 60); ctx.quadraticCurveTo(-36, -60, 0, -125); ctx.fill();
+    ctx.fillStyle = '#b7892f'; ctx.fillRect(-4, -125, 8, 22);
+    ctx.fillStyle = '#7a1f2b'; ctx.fillRect(-20, -20, 40, 36);
+    const ph = Math.sin(k.dist / 60);
+    ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(18, 60); ctx.lineTo(70, 100 + ph * 30); ctx.stroke();   // Ruder
+    ctx.fillStyle = '#2a4d8f'; ctx.beginPath(); ctx.ellipse(0, 62, 22, 16, 0, 0, 7); ctx.fill();   // Kai von oben: Schultern
+    ctx.fillStyle = '#e0b04a'; ctx.beginPath(); ctx.arc(0, 58, 13, 0, 7); ctx.fill();   // Haare
+    ctx.restore();
+  }
+
+  // =====================================================================
+  // MASKS (PROBE Italien, Markusplatz): 4 Karnevalsmasken singen eine Melodie (leuchten nacheinander), das Kind tippt sie nach.
+  // Jede Runde ein Ton mehr. Fehler = ein Herz weg (3 Herzen). Bild (wenn da): 'masks' (1–4 normal, 5–8 singend).
+  // =====================================================================
+  const MASK_COL = ['#e0403a', '#3a7be0', '#f0c53a', '#9a4ad8'], MASK_TONE = [523, 659, 784, 988];
+  const masks = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
+    setup() { S.seq = []; S.pos = 0; S.hearts = 3; S.lit = -1; S.litT = 0; S.phase = 'wait'; S.wait = 1.0; S.flash = []; masks.add(); bindMaskTaps(); },
+    add() { S.seq.push(Math.floor(Math.random() * 4)); S.phase = 'wait'; S.wait = 0.9; S.pos = 0; S.show = 0; },
+    tap(i) {
+      if (S.phase !== 'input' || S.over) return;
+      masks.light(i);
+      if (i === S.seq[S.pos]) { S.pos++; if (S.pos >= S.seq.length) { S.score++; float('+1', VW / 2, 200, '#bff59a'); setTimeout(() => { if (!S.over) masks.add(); }, 500); S.phase = 'done'; } }
+      else { S.hearts--; SFX.wrong(); float(t('maskWrong'), VW / 2, 200, '#ff8a8a'); if (S.hearts <= 0) { S.phase = 'end'; setTimeout(finish, 900); } else { S.phase = 'wait'; S.wait = 1.2; S.pos = 0; S.show = 0; } }
+    },
+    light(i) { S.lit = i; S.litT = 0.35; tone(MASK_TONE[i], 0.3, 'triangle', 0.12); },
+    update(dt) {
+      S.litT -= dt; if (S.litT <= 0) S.lit = -1;
+      if (S.phase === 'wait') { S.wait -= dt; if (S.wait <= 0) { S.phase = 'show'; S.show = 0; S.showT = 0; } }
+      else if (S.phase === 'show') {
+        S.showT -= dt; const gap = Math.max(0.32, 0.62 - S.seq.length * 0.025);
+        if (S.showT <= 0) { if (S.show >= S.seq.length) { S.phase = 'input'; bigMsg(t('maskYou'), 700); } else { masks.light(S.seq[S.show++]); S.showT = gap; } }
+      }
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      ctx.fillStyle = 'rgba(20,10,40,.35)'; ctx.fillRect(0, 0, VW, VH);
+      const pos = maskPos();
+      for (let i = 0; i < 4; i++) {
+        const p = pos[i], on = S.lit === i, A = IMG.masks, sc = on ? 1.12 : 1;
+        if (on) { const g = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r * 1.8); g.addColorStop(0, MASK_COL[i] + 'cc'); g.addColorStop(1, MASK_COL[i] + '00'); ctx.fillStyle = g; ctx.fillRect(p.x - p.r * 2, p.y - p.r * 2, p.r * 4, p.r * 4); }
+        if (A && A.frames[i + (on ? 4 : 0)]) { const f = A.frames[i + (on ? 4 : 0)]; drawSprite(f, p.x, p.y + f.h / 2 * (p.r * 2 * sc / f.h), false, 1, p.r * 2 * sc / f.h); }
+        else drawMask(p.x, p.y, p.r * 0.62 * sc, MASK_COL[i], now);
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '700 28px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), p.x, p.y + p.r + 30);
+      }
+      ctx.font = '700 34px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+      ctx.fillText(S.phase === 'input' ? t('maskYou') : S.phase === 'show' || S.phase === 'wait' ? t('maskListen') : '', VW / 2, 120);
+      drawFloats(); lysImgOr(VW * 0.9, GY - 2, 80);
+      byId('hudTime').textContent = '❤️'.repeat(Math.max(0, S.hearts)) + '🤍'.repeat(3 - Math.max(0, S.hearts));
+      byId('hudStars').textContent = `🎭 ${S.score}`;
+      byId('hudProg').style.width = Math.min(100, S.seq.length / 12 * 100) + '%';
+    },
+  };
+  function maskPos() { const r = Math.min(95, VW / 11), y = 380, gap = Math.min(300, VW / 4.6); return [0, 1, 2, 3].map(i => ({ x: VW / 2 + (i - 1.5) * gap, y, r })); }
+  let maskTapBound = false;
+  function bindMaskTaps() {   // Antippen der Masken (und Tasten 1–4)
+    if (maskTapBound) return; maskTapBound = true;
+    cv.addEventListener('pointerdown', e => {
+      if (!running || K !== masks || paused) return;
+      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / SC, y = (e.clientY - r.top) / SC;
+      maskPos().forEach((p, i) => { if (Math.hypot(p.x - x, p.y - y) < p.r * 1.2) masks.tap(i); });
+    });
+    addEventListener('keydown', e => { if (!running || K !== masks || paused) return; const n = '1234'.indexOf(e.key); if (n >= 0) masks.tap(n); });
+  }
+
+  // =====================================================================
   // Ablauf (für alle Arten gleich)
   // =====================================================================
-  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk, bike, search };
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk, bike, search, gondola, masks };
   let K = null;
   function loop(now) {
     if (!running) return;
@@ -1136,7 +1287,7 @@ const Mini = (function () {
   }
   function rating() {
     if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
-    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' || D.kind === 'bike' ? S.total : null;
+    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' || D.kind === 'bike' || D.kind === 'gondola' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
   }

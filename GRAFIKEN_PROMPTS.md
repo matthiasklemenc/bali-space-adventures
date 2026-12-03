@@ -728,3 +728,42 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 4 verschiedene Wanderer (2 Männer, 2 Frauen, verschiedene Haarfarben) in Winterkleidung mit Mütze, Schal und Rucksack. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand. Obere Reihe: jeder der 4 Wanderer sitzt im Schnee, hat die Arme um sich geschlungen und zittert vor Kälte (blaue Nase, Gänsehaut, aber nicht traurig, kindgerecht). Untere Reihe: dieselben 4 Wanderer in derselben Reihenfolge, jetzt stehend, eine warme rote Decke um die Schultern, lachend und winkend. Kein Schnee im Bild. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Figuren darf kein Grün vorkommen.
 ```
+
+**H15 `Kai Mountainbike.png`** (Sprite-Sheet, `kai_bike`) – **`Kai\KAI Charactersheet 01.png` mit hochladen**
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Junge wie auf dem hochgeladenen Bild: gleiches Gesicht, gleiche Haare, gleiche Kleidung, gleicher Stil, dazu ein blauer Velohelm. Er fährt auf einem roten Mountainbike nach rechts, von der Seite gesehen. Junge und Velo sind in allen Bildern gleich gross. 6 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand: 1.–4. Tretzyklus (die Pedale und Beine in 4 verschiedenen Stellungen, Räder auf derselben Höhe), 5. Sprung: das Velo ist in der Luft, Vorderrad etwas höher, der Junge steht auf den Pedalen und lacht, 6. Bremsen: der Junge lehnt sich weit nach hinten, Hinterrad blockiert. Kein Boden, keine Staubwolken. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In Junge und Velo darf kein Grün vorkommen.
+```
+
+**H16 `Velo Hindernisse.png`** (Sprite-Sheet, `bike_obst`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 5 Dinge auf einem Waldweg in den Schweizer Bergen, jedes von der Seite gesehen, alle stehen auf derselben Bodenhöhe, nebeneinander in einer Reihe mit viel Abstand: 1. ein dicker, umgefallener Baumstamm, quer liegend, mit echter Rinde und hellen Jahresringen an der Schnittfläche, 2. eine knorrige, dicke Baumwurzel, die als Bogen aus dem Boden ragt, 3. ein grosser grauer Stein, 4. eine Holzrampe (Schanze) für Mountainbikes, die nach rechts schräg ansteigt, 5. eine flache braune Wasserpfütze. Kein Gras, keine Pflanzen. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Grün vorkommen.
+```
+
+**H17 `Kuh läuft.png`** (Sprite-Sheet, `cow_walk`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Eine freundliche braun-weisse Schweizer Kuh mit einer grossen Kuhglocke am Lederband, ganz zu sehen, von der Seite, schaut nach rechts, in allen Bildern gleich gross und auf derselben Höhe. 5 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand: 1. steht ruhig und kaut, 2.–5. ein Laufzyklus nach rechts (4 Phasen, die Beine bewegen sich wie beim echten Gehen). Kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In der Kuh darf kein Grün vorkommen.
+```
+
+---
+
+## I – Italien (VORSCHLAG, erst nach Entscheidung machen) – speichern in `Game Assets\Italien\`
+
+**I1 `Kanal Venedig von oben.png`** (`it_canal`, Gondel-Spiel)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Hochformat 9:16. Blick genau von oben auf einen Kanal in Venedig: in der Mitte breites, türkisgrünes Wasser von unten nach oben durch das ganze Bild, links und rechts die Dächer und Ränder von bunten venezianischen Häusern (rote Ziegeldächer, Blumenkästen), am Wasserrand schmale Steinwege. Keine Boote, keine Brücken, keine Personen, keine Schrift. WICHTIG: Der obere und der untere Bildrand müssen genau zusammenpassen, damit man das Bild nahtlos übereinander stapeln kann.
+```
+
+**I2 `Gondel von oben.png`** (`gondola_top`) – **`Kai\KAI Charactersheet 01.png` mit hochladen**
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Blick genau von oben: eine schwarze venezianische Gondel, die nach oben fährt (Spitze oben). Hinten steht der Junge vom hochgeladenen Bild (von oben gesehen: Haare, Schultern, Rucksack) mit einem langen Ruder. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand: das Ruder in 4 Stellungen (Ruderbewegung). Kein Wasser. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In Gondel und Junge darf kein Grün vorkommen.
+```
+
+**I3 `Kanal Hindernisse von oben.png`** (`canal_obst`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Blick genau von oben, 5 Dinge nebeneinander in einer Reihe mit viel Abstand: 1. drei hölzerne Pfähle mit blau-weissen Streifen, zusammengebunden, 2. ein braunes Wassertaxi aus Holz, Spitze nach unten, 3. eine schwarze Gondel mit einem Gondoliere im gestreiften Hemd und Strohhut, Spitze nach unten, 4. eine schwimmende goldene Karnevalsmaske, 5. eine steinerne Brücke quer über das ganze Bild (breit, von oben). Kein Wasser. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Grün vorkommen.
+```
+
+**I4 `Karnevalsmasken.png`** (`masks`, Masken-Musik)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 4 verschiedene venezianische Karnevalsmasken mit fröhlichem Gesicht, jede in einer anderen Hauptfarbe: 1. rot mit Gold, 2. blau mit Silber, 3. gelb mit Gold, 4. lila mit Federn. Darunter dieselben 4 Masken noch einmal, jetzt mit offenem Mund (singend) und leuchtend. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Masken darf kein Grün vorkommen.
+```
