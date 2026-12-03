@@ -216,6 +216,11 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
   .actbtn .ic{font-size:26px}.actbtn .lb{display:none}
   .movepad{left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));gap:8px}
   .actbtn.mv{font-size:24px}
+  /* Handy: ◀ ganz links, ▶ ganz rechts (mit beiden Daumen spielen) */
+  .movepad{left:0;right:0;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));justify-content:space-between;pointer-events:none}
+  .movepad .mv{pointer-events:auto}
+  /* Springen-Knopf (z. B. Paris) sitzt dann über dem ▶ */
+  #movePad.on ~ #actBtn{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 72px)}
 }
 </style>
 </head>
