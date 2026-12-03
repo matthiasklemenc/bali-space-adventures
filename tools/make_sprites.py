@@ -13,16 +13,17 @@ SRC=sys.argv[1]; OUT=os.path.join(ROOT,'docs','assets','sprites'); os.makedirs(O
 cfg=json.load(open(os.path.join(HERE,'sprites.json'),encoding='utf-8'))
 cache={}
 def cut(sheet,n,opt):
-    key=(sheet,opt.get('gruen',False))
+    kmode='magenta' if opt.get('magenta') else opt.get('gruen',False)   # "magenta": true = Hintergrund #FF00FF statt Giftgrün
+    key=(sheet,kmode)
     if key not in cache:
-        a=load(os.path.join(SRC,sheet),opt.get('gruen',False)); cache[key]=(a,)+components(a)
+        a=load(os.path.join(SRC,sheet),kmode); cache[key]=(a,)+components(a)
     a,boxes,lab=cache[key]; b=boxes[n-1]
     sub=a[b['y']:b['y']+b['h'], b['x']:b['x']+b['w']].copy()
     if not opt.get('ganz'):   # ganz=true: alles im Kasten behalten (z. B. lose Muenzen neben der Figur)
         keep=ndi.binary_dilation(lab[b['y']:b['y']+b['h'], b['x']:b['x']+b['w']]==b['lab'],iterations=2)
         sub[...,3]=np.where(keep,sub[...,3],0)
     if opt.get('schatten'): sub=strip_shadow(sub)
-    if not opt.get('gruen') and not opt.get('roh'): sub=clean(sub,white_ok=opt.get('weiss_ok',False))
+    if not opt.get('gruen') and not opt.get('magenta') and not opt.get('roh'): sub=clean(sub,white_ok=opt.get('weiss_ok',False))
     ys,xs=np.where(sub[...,3]>20); bottom=b['y']+ys.max()
     sub=sub[ys.min():ys.max()+1, xs.min():xs.max()+1]
     top=sub[:max(1,int(sub.shape[0]*0.3)),:,3].astype(float); cols=top.sum(0)

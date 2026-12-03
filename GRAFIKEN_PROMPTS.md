@@ -808,3 +808,9 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 4 verschiedene freundliche Gäste in Venedig: 1. ein Mann mit Bart und Mütze, 2. eine Frau mit Sonnenhut, 3. ein Opa mit Gehstock, 4. ein Mädchen mit Zöpfen. Alle immer ganz von Kopf bis Fuss zu sehen, von vorne, gleich gross. 8 Bilder in 2 Reihen zu je 4, gleich gross, mit viel Abstand. Obere Reihe: die 4 Gäste warten gespannt und zeigen auf etwas. Untere Reihe: dieselben 4 Gäste in derselben Reihenfolge, jetzt glücklich mit einer Pizza in der Hand. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Figuren darf kein Grün vorkommen.
 ```
+
+**NEU 03.12. (ersetzt I9 und I10, dazu I12):**
+- I9 `Rialto Pizzastand.png`: wie oben, zusätzlich: „In der Mitte hinter der Theke ist freier Platz (dort steht später der Pizzabäcker) … oben in der Mitte ist Platz für eine Speisekarten-Tafel.“
+- I10 `Pizza Zutaten von oben.png`: jetzt auf MAGENTA (#FF00FF), 8 Dinge: Teig, Tomatensauce, Mozzarella, Salami (kräftig rot), Champignon, schwarze Olive, Basilikumblatt (grün!), Mais. sprites.json: "magenta": true.
+- I12 `Kai Pizzabäcker.png` (`kai_pizza`, Charactersheet mit hochladen): Kochmütze + Schürze, von der Hüfte aufwärts, 6 Bilder: steht/lächelt, belegt, schiebt mit Pizzaschaufel in den Ofen, holt Pizza heraus, gibt Pizza nach vorne, jubelt. Giftgrün.
+- Speisekarte im Spiel: Marinara, Margherita, Salami, Funghi, Salami-Funghi, Pizza Venezia, Pizza Kai.

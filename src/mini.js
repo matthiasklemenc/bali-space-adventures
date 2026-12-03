@@ -1241,21 +1241,27 @@ const Mini = (function () {
   // PIZZERIA (Bonus Italien): Kais Pizzastand mit Steinofen auf der Rialtobrücke.
   // Ein Gast bestellt (Bilder in der Sprechblase) -> Zutaten antippen (oder Tasten 1–6) -> „Ofen“ -> im goldenen Bereich „Raus!“.
   // Richtige Pizza = 1 Münze, richtig + perfekt gebacken = 2 Münzen (verdiente Münzen gehen direkt in die Spardose, beliebig oft).
-  // Bilder (wenn da): Hintergrund 'it_rialto' (Stand + Ofen), 'pizza_items' (1 Teig, 2 Tomatensauce, 3 Mozzarella, 4 Salami, 5 Pilze, 6 Oliven, 7 Mais),
+  // Bilder (wenn da): Hintergrund 'it_rialto' (Stand + Ofen), 'pizza_items' (1 Teig, 2 Tomatensauce, 3 Mozzarella, 4 Salami, 5 Pilze, 6 Oliven, 7 Basilikum, 8 Mais; auf Magenta),
+  // 'kai_pizza' (Kai hinter der Theke: 1 steht, 2 belegt, 3 schiebt in den Ofen, 4 holt heraus, 5 gibt die Pizza, 6 jubelt),
   // 'customers' (1–4 Gäste wartend, 5–8 dieselben glücklich).
   // =====================================================================
-  const PZ = [{ e: '🍅', n: 'pzSauce' }, { e: '🧀', n: 'pzCheese' }, { e: '🍖', n: 'pzSalami' }, { e: '🍄', n: 'pzMush' }, { e: '🫒', n: 'pzOlive' }, { e: '🌽', n: 'pzCorn' }];   // kein Basilikum: grüne Sachen gehen beim Freistellen verloren
+  const PZ = [{ e: '🍅', n: 'pzSauce' }, { e: '🧀', n: 'pzCheese' }, { e: '🍖', n: 'pzSalami' }, { e: '🍄', n: 'pzMush' }, { e: '🫒', n: 'pzOlive' }, { e: '🌿', n: 'pzBasil' }, { e: '🌽', n: 'pzCorn' }];
+  // Speisekarte: Name + Zutaten (Nummern aus PZ). Die ersten sind leicht, später kommen schwierigere dazu.
+  const MENU = [{ n: 'Marinara', t: [0] }, { n: 'Margherita', t: [0, 1, 5] }, { n: 'Salami', t: [0, 1, 2] }, { n: 'Funghi', t: [0, 1, 3] }, { n: 'Salami-Funghi', t: [0, 1, 2, 3] }, { n: 'Pizza Venezia', t: [0, 1, 4, 3, 5] }, { n: 'Pizza Kai', t: [0, 1, 2, 6] }];
   const BAKE = { time: 4.2, good: [0.55, 0.8] };
   const pizzeria = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
-    geo() { return { board: { x: VW * 0.44, y: 545, r: 120 }, oven: { x: VW * 0.8, y: 430, r: 150 }, guest: { x: VW * 0.14, y: 640 }, bins: PZ.map((p, i) => ({ x: VW * 0.25 + i * Math.min(130, VW * 0.085), y: 668, r: 44 })), btnOven: { x: VW * 0.62, y: 560, r: 52 }, btnNew: { x: VW * 0.62, y: 440, r: 40 } }; },
-    setup() { S.time = D.time || 60; S.earned = 0; S.pizza = []; S.oven = null; S.guest = null; S.gT = 0.6; S.gN = 0; S.msg = null; bindPizzaTaps(); },
-    newGuest() { const n = 2 + Math.min(2, Math.floor(S.gN / 2)), pool = [2, 3, 4, 5].sort(() => Math.random() - 0.5); const order = [0, 1].concat(pool.slice(0, n - 1)); S.guest = { who: S.gN % 4, order, t: 0, mood: 0 }; S.gN++; speak(order.map(i => t(PZ[i].n)).join(', ')); },
+    geo() { return { board: { x: VW * 0.44, y: 565, r: 110 }, oven: { x: VW * 0.8, y: 430, r: 150 }, guest: { x: VW * 0.14, y: 640 }, bins: PZ.map((p, i) => ({ x: VW * 0.22 + i * Math.min(118, VW * 0.074), y: 668, r: 42 })), btnOven: { x: VW * 0.62, y: 560, r: 52 }, btnNew: { x: VW * 0.62, y: 440, r: 40 } }; },
+    setup() { S.time = D.time || 60; S.earned = 0; S.pizza = []; S.oven = null; S.guest = null; S.gT = 0.6; S.gN = 0; S.msg = null; S.pose = 0; S.poseT = 0; bindPizzaTaps(); },
+    newGuest() {   // zuerst nur leichte Pizzas, mit jedem Gast kommt eine schwierigere dazu
+      const max = Math.min(MENU.length, 2 + S.gN), m = Math.floor(Math.random() * max);
+      S.guest = { who: S.gN % 4, menu: m, order: MENU[m].t, t: 0, mood: 0 }; S.gN++; speak(fmt(t('pzOrder'), { p: MENU[m].n }));
+    },
     add(i) {
       if (!S.guest || S.oven || S.over) return;
-      if (S.pizza.includes(i)) return; S.pizza.push(i); tone(500 + i * 60, 0.07, 'sine', 0.06);
+      if (S.pizza.includes(i)) return; S.pizza.push(i); tone(500 + i * 60, 0.07, 'sine', 0.06); pose(1, 0.45);
     },
-    toOven() { if (S.oven || !S.pizza.length || S.over) return; S.oven = { top: S.pizza.slice(), b: 0 }; S.pizza = []; tone(220, 0.25, 'sine', 0.06, 160); },
+    toOven() { if (S.oven || !S.pizza.length || S.over) return; S.oven = { top: S.pizza.slice(), b: 0 }; S.pizza = []; tone(220, 0.25, 'sine', 0.06, 160); pose(2, 0.7); },
     takeOut() {
       const o = S.oven; if (!o || S.over) return; S.oven = null;
       const g = S.guest, b = o.b / BAKE.time, right = g && o.top.length === g.order.length && g.order.every(x => o.top.includes(x));
@@ -1264,12 +1270,14 @@ const Mini = (function () {
       else if (b > 1) txt = t('pzBurnt');
       if (!right) txt = t('pzWrong');
       if (right && b >= BAKE.good[0] && b <= 1) { coins = b <= BAKE.good[1] ? 2 : 1; txt = coins === 2 ? t('pzPerfect') : t('pzGood'); }
+      pose(3, 0.45); setTimeout(() => { if (S && !S.over) pose(coins === 2 ? 5 : coins ? 4 : 0, 1.0); }, 450);
       if (coins) { S.score++; S.earned += coins; SAVE.wallet += coins; store(); refreshWallet && refreshWallet(); SFX.cash ? SFX.cash() : SFX.win(); g.mood = 1; float(`${txt} +${coins} 🪙`, VW * 0.3, 300, '#ffe28a'); }
       else { SFX.wrong(); if (g) g.mood = -1; float(txt, VW * 0.3, 300, '#ff9a8a'); }
       speak(txt); S.gT = 1.4; if (g) g.leave = true;
     },
     update(dt) {
       if (S.oven) S.oven.b += dt;
+      if (S.poseT > 0) { S.poseT -= dt; if (S.poseT <= 0) S.pose = 0; }
       if (S.oven && S.oven.b > BAKE.time * 1.25) pizzeria.takeOut();   // viel zu lange drin: kommt verbrannt raus
       if (S.guest) S.guest.t += dt;
       if (S.gT > 0) { S.gT -= dt; if (S.gT <= 0) { S.guest = null; pizzeria.newGuest(); } }
@@ -1285,12 +1293,14 @@ const Mini = (function () {
         if (f) drawSprite(f, G.guest.x, G.guest.y, false, 1, 300 / H.frames[0].h); else emoji(['🧔', '👩', '👴', '👧'][g.who], G.guest.x, G.guest.y - 20, 150);
         if (g.mood < 0) emoji('😢', G.guest.x + 60, G.guest.y - 250, 50);
         if (!g.leave) {   // Sprechblase mit den Zutaten
-          const bx = G.guest.x + 40, by = 150, w = 90 + g.order.length * 70;
-          ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(bx - 40, by - 55, w, 110, 26); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(bx, by + 55); ctx.lineTo(bx - 10, by + 95); ctx.lineTo(bx + 30, by + 55); ctx.fill();
-          emoji('🍕', bx, by + 18, 54); g.order.forEach((k, j) => { const x = bx + 70 + j * 70; drawItem(k, x, by, 60); if (S.pizza.includes(k) || (S.oven && S.oven.top.includes(k))) emoji('✅', x + 22, by + 34, 26); });
+          const bx = G.guest.x + 30, by = 170, name = MENU[g.menu].n; ctx.font = '700 34px Fredoka, sans-serif'; const w = ctx.measureText(name).width + 110;
+          ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(bx - 40, by - 45, w, 90, 26); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx, by + 45); ctx.lineTo(bx - 10, by + 85); ctx.lineTo(bx + 30, by + 45); ctx.fill();
+          emoji('🍕', bx, by + 16, 50); ctx.fillStyle = '#222'; ctx.textAlign = 'left'; ctx.fillText(name, bx + 36, by + 12);
         }
       }
+      drawMenu(G, g, now);
+      drawPizzaKai(G, now);
       // Pizza auf dem Brett
       drawPizza(G.board.x, G.board.y, G.board.r, S.pizza, 0);
       // Ofen
@@ -1311,6 +1321,26 @@ const Mini = (function () {
     },
   };
   function iconPlain() { return '🪙'; }
+  function pose(n, tm) { S.pose = n; S.poseT = tm; }
+  function drawMenu(G, g, now) {   // Speisekarte (Tafel): jede Pizza mit ihren Zutaten; die bestellte leuchtet golden
+    const w = Math.min(VW * 0.42, 600), x0 = Math.max(VW * 0.31, VW * 0.5 - w / 2 - 40), y0 = 66, rh = 56, colW = w / 3, h = 3 * rh + 50;   // 3 Spalten: Name oben, Zutaten darunter
+    ctx.fillStyle = '#6b4423'; ctx.beginPath(); ctx.roundRect(x0 - 10, y0 - 10, w + 20, h + 20, 14); ctx.fill();
+    ctx.fillStyle = '#25392f'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 8); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 26px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🍕 ' + t('pzMenu'), x0 + w / 2, y0 + 32);
+    MENU.forEach((m, i) => {
+      const cx = x0 + 8 + (i % 3) * colW, cy = y0 + 42 + Math.floor(i / 3) * rh, on = g && !g.leave && g.menu === i;
+      if (on) { ctx.save(); ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 4; ctx.shadowColor = '#ffd34d'; ctx.shadowBlur = 12 + Math.sin(now / 150) * 6; ctx.beginPath(); ctx.roundRect(cx - 4, cy, colW - 12, rh - 4, 8); ctx.stroke(); ctx.restore(); }
+      ctx.fillStyle = on ? '#ffe28a' : '#f2f2e6'; ctx.font = `${on ? 700 : 600} 17px Fredoka, sans-serif`; ctx.textAlign = 'left'; ctx.fillText(m.n, cx + 4, cy + 15);
+      m.t.forEach((k, j) => drawItem(k, cx + 16 + j * 27, cy + 34, 22));
+    });
+  }
+  function drawPizzaKai(G, now) {   // Kai hinter der Theke (Bild 'kai_pizza'), sonst das Stehbild, unten von der Theke verdeckt
+    const A = IMG.kai_pizza, top = 600, x = G.board.x;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, top + 10); ctx.clip();
+    if (A) { const f = A.frames[S.pose] || A.frames[0]; drawSprite(f, x, top + 20, false, 1, 230 / A.frames[0].h); }
+    else drawSprite(IMG.kai_stand.frames[0], x, 650 + (S.pose ? Math.sin(now / 60) * 4 : 0), false, 1, 1.25);
+    ctx.restore();
+  }
   function drawItem(i, x, y, size) { const A = IMG.pizza_items, f = A && A.frames[i + 1]; if (f) { drawSprite(f, x, y + size / 2, false, 1, size / Math.max(f.w, f.h)); return; } emoji(PZ[i].e, x, y + size * 0.35, size); }
   function drawPizza(x, y, r, tops, bake) {   // Teig + Zutaten; bake 0..1 (goldbraun), >1 (verbrannt)
     const A = IMG.pizza_items, f = A && A.frames[0];
@@ -1351,7 +1381,7 @@ const Mini = (function () {
     });
     addEventListener('keydown', e => {
       if (!running || K !== pizzeria || paused) return;
-      const n = '123456'.indexOf(e.key); if (n >= 0) pizzeria.add(n);
+      const n = '1234567'.indexOf(e.key); if (n >= 0) pizzeria.add(n);
       if (e.key === 'o' || e.key === 'O' || e.key === ' ' || e.key === 'Enter') { S.oven ? pizzeria.takeOut() : pizzeria.toOven(); e.preventDefault(); }
     });
   }

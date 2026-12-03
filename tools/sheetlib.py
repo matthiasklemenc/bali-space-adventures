@@ -5,6 +5,13 @@ from scipy import ndimage as ndi
 
 def load(path, green=False):
     a=np.array(Image.open(path).convert('RGBA')).astype(np.int16)
+    if green=='magenta':   # Magenta-Hintergrund (#FF00FF) – für Bilder mit grünen Sachen (Basilikum usw.)
+        r,g,b=a[...,0],a[...,1],a[...,2]
+        md=np.minimum(r,b)-g
+        a[...,3]=np.minimum(a[...,3],np.clip(255-(md-40)*4,0,255))
+        edge=ndi.binary_dilation(a[...,3]<200,iterations=2)
+        m=(md>35)|(edge&(md>0)); a[...,0]=np.where(m,np.minimum(r,g+(r-g)//3),r); a[...,2]=np.where(m,np.minimum(b,g+(b-g)//3),b)   # rosa Rand entfärben
+        return np.clip(a,0,255).astype(np.uint8)
     if green:
         r,g,b=a[...,0],a[...,1],a[...,2]
         gd=g-np.maximum(r,b)
