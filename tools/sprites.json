@@ -2674,5 +2674,62 @@
   "hoehe": 190,
   "gruen": true,
   "anker_fuesse": true
+ },
+ "eiger_summit": {
+  "bogen": "Schweiz/Gipfel.png",
+  "bilder": [
+   1
+  ],
+  "hoehe": 380,
+  "gruen": true,
+  "ganz": true
+ },
+ "alp_animals": {
+  "bogen": "Schweiz/Tiere Matterhorn.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "anker_fuesse": true
+ },
+ "bruno": {
+  "bogen": "Schweiz/Bruno Bernhardiner.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 130,
+  "gruen": true,
+  "anker_fuesse": true,
+  "ganz": true
+ },
+ "hikers": {
+  "bogen": "Schweiz/Frierende Wanderer.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 170,
+  "gruen": true,
+  "anker_fuesse": true,
+  "ganz": true
  }
 }

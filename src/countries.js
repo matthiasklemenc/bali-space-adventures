@@ -24,7 +24,7 @@ const COUNTRY_DEF = {
       { id: 'stbernard', kind: 'search', scene: 'ch_snow', time: 60, r: [4, 7], lysImg: [0.485, 0.55] },   // NEU: mit Bruno verirrte Wanderer im Schneesturm finden (Lys beim Hospiz)
       { id: 'fondue', kind: 'dunk', scene: 'ch_fondue', time: 40, r: [14, 24], icon: '🧀', pot: [0.502, 0.549], potR: 150, tableY: 0.8, lysImg: [0.37, 0.8] },   // NEU: Brot ins Fondue tunken (D.pot = Topf im echten Bild, kommt mit dem Bild)
       { id: 'eiger', kind: 'climb', scene: 'ch_climb', length: 7000, speed: 240, icon: '🌼', lys: [260] },   // NEU: Klettern am Eiger, Edelweiss sammeln, Steinschlag ausweichen
-      { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🦫', '🐐', '🐐', '🐑', '🐄', '🦅'], starSprite: 'alp_animals', starFly: [5],   // Murmeltier, Steinbock, Gämse, Schwarznasenschaf, Kuh, Bartgeier (Bild 'Tiere Matterhorn', Emojis nur bis das Bild da ist)
+      { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🦫', '🐐', '🐐', '🐑', '🐄', '🦅'], starSprite: 'alp_animals', starFly: [5], starScale: [0.7, 1.05, 1, 0.8, 1.15, 1.1],   // Murmeltier, Steinbock, Gämse, Schwarznasenschaf, Kuh, Bartgeier (Bild 'Tiere Matterhorn', Emojis nur bis das Bild da ist)
         lys: [0.07], lysImg: [0.6, 0.5] },   // Lys am Matterhorn (unter der Wunsch-Leiste)
     ],
   },

@@ -465,7 +465,7 @@ const Mini = (function () {
   // Star/Tier zeichnen: echtes Bild aus D.starSprite (Bild Nummer i, schaut nach rechts), sonst das Emoji
   function starArt(i, e, x, y, size, rot, flip) {
     const A = D.starSprite && IMG[D.starSprite], f = A && A.frames[i];
-    if (f) { const sc = size / Math.max(f.h, f.w * 0.8); ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot * 0.4); drawSprite(f, 0, 0, flip, ctx.globalAlpha, sc); ctx.restore(); return; }
+    if (f) { const sc = size * (D.starScale && D.starScale[i] || 1) / Math.max(f.h, f.w * 0.6); ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot * 0.4); drawSprite(f, 0, 0, flip, ctx.globalAlpha, sc); ctx.restore(); return; }
     emoji(e, x, y, size, rot);
   }
   function drawWant(now) {   // Leiste oben: die 3 Wunsch-Stars; der mit dem goldenen Rahmen ist jetzt dran, erledigte bekommen ✓
@@ -658,7 +658,7 @@ const Mini = (function () {
     },
     update(dt) {
       const k = S.kai, [a, b] = climb.wall(); S.t += dt; k.blink = Math.max(0, k.blink - dt);
-      if (S.done) { S.doneT += dt; if (S.doneT > 1.4) finish(); return; }
+      if (S.done) { const G = summitGeo(CY, a, b); if (G) k.x += (G.standX - k.x) * Math.min(1, dt * 4); S.doneT += dt; if (S.doneT > 1.8) finish(); return; }   // oben: Kai geht zum Stein neben dem Kreuz
       const dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0); if (dir) k.face = dir;
       k.x = Math.max(a + 50, Math.min(b - 50, k.x + dir * 430 * dt));
       const sp = (D.speed || 240) * (k.blink > 0 ? 0.5 : 1); k.alt += sp * dt; k.dist += sp * dt + Math.abs(dir) * 120 * dt;
@@ -724,7 +724,16 @@ const Mini = (function () {
       if (rnd(i * 4.1) < 0.35) { ctx.strokeStyle = 'rgba(40,35,30,.45)'; ctx.lineWidth = 3; ctx.beginPath(); const cx = a + rnd(i * 6.6) * (b - a); ctx.moveTo(cx, y); ctx.lineTo(cx + 30, y + 40); ctx.lineTo(cx + 10, y + 80); ctx.stroke(); }
     }
   }
-  function drawSummit(y, a, b, now) {   // Gipfel: Schnee oben, Gipfelkreuz
+  // Gipfel: Bild 'eiger_summit' (Felsspitze mit Gipfelkreuz). Der Punkt SUMMIT_STAND im Bild (flacher Stein neben dem Kreuz) liegt dort, wo Kai oben steht.
+  const SUMMIT_STAND = [0.56, 0.66];
+  function summitGeo(y, a, b) { const A = IMG.eiger_summit, f = A && A.frames[0]; if (!f) return null; const w = (b - a) + 120, s = w / f.w, left = VW / 2 - w / 2; return { f, s, left, top: y - SUMMIT_STAND[1] * f.h * s, w, h: f.h * s, standX: left + SUMMIT_STAND[0] * w }; }
+  function drawSummit(y, a, b, now) {
+    const G = summitGeo(y, a, b);
+    if (G && G.f.img.complete && G.f.img.naturalWidth) {
+      const g = ctx.createLinearGradient(0, 0, 0, Math.max(1, G.top + G.h * 0.8)); g.addColorStop(0, '#5fa3e6'); g.addColorStop(1, '#bfe0ff');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, VW, Math.max(0, G.top + G.h * 0.8));   // Himmel hinter der Spitze
+      ctx.drawImage(G.f.img, G.left, G.top, G.w, G.h); return;
+    }
     const g = ctx.createLinearGradient(0, 0, 0, Math.max(1, y + 40)); g.addColorStop(0, '#5fa3e6'); g.addColorStop(1, '#bfe0ff');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, Math.max(0, y + 40));   // über dem Gipfel nur noch Himmel
     ctx.fillStyle = '#f4f8ff'; ctx.beginPath(); ctx.moveTo(a - 60, y + 40); ctx.lineTo(VW / 2 - 60, y - 60); ctx.lineTo(VW / 2 + 70, y - 40); ctx.lineTo(b + 60, y + 40); ctx.closePath(); ctx.fill();
@@ -740,6 +749,7 @@ const Mini = (function () {
   }
   function drawClimber(k, now) {   // eigenes Bild 'kai_climb' (von hinten), sonst das Stehbild, das hin und her wackelt
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.kai_climb;
+    if (S.done && IMG.kai_cheer) { drawSprite(IMG.kai_cheer.frames[0], k.x, CY, false, vis); return; }   // oben am Gipfel: Kai jubelt
     if (A) {   // Kletterzyklus: rechter Fuss hoch, Mitte (aus 'Kai klettert 01'), linker Fuss hoch, Mitte (aus 'Kai klettert 02')
       const F = A.frames.concat(IMG.kai_climb2 ? IMG.kai_climb2.frames : []);
       drawSprite(F[Math.floor(k.dist / 45) % F.length], k.x, CY, false, vis); return;
