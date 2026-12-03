@@ -4323,8 +4323,8 @@ const Mini = (function () {
       S.gap -= dt;
       const s = S.stars[S.cur];
       if (!s) { if (S.gap < -1.2) finish(); return; }
-      if (s.st === 'wait' && S.gap <= 0) { s.st = 'walk'; s.x = -110; s.v = 210 + S.cur * 22; s.t = 0; }
-      if (s.st === 'walk') { s.t += dt; const mid = Math.abs(s.x - VW / 2) < 150; s.x += s.v * (mid ? 0.7 : 1) * dt; if (s.x > VW + 120) { s.st = 'gone'; S.cur++; S.gap = 0.5; } }
+      if (s.st === 'wait' && S.gap <= 0) { s.st = 'walk'; s.dir = Math.random() < 0.5 ? 1 : -1; s.x = s.dir > 0 ? -110 : VW + 110; s.v = 340 + S.cur * 40; s.t = 0; }   // mal von links, mal von rechts, jeder etwas schneller
+      if (s.st === 'walk') { s.t += dt; s.x += s.dir * s.v * dt; if (s.x > VW + 120 || s.x < -120) { s.st = 'gone'; S.cur++; S.gap = 0.5; } }   // gleich schnell, kein Abbremsen vor der Kamera
     },
     draw(now) {
       drawScene(D.scene, 0, now);
