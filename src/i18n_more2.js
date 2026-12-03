@@ -1,7 +1,7 @@
 // ===== Texte: Schweiz, Italien, Ägypten, Indien (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
-  switzerland_uetliberg_help: '▶ = treten (schneller), ◀ = bremsen, „Springen“ = über Baumstämme, Wurzeln und Steine hüpfen. Über die Holzschanze fliegst du hoch! Steht eine Kuh auf dem Weg: bremsen, bis sie weggeht. Jeder Sturz kostet 3 Punkte.',
+  switzerland_uetliberg_help: '▶ = treten (schneller), ◀ = bremsen, „Springen“ = über Baumstämme, Wurzeln und Steine hüpfen. Auf der Holzschanze „Springen“ drücken = Riesensprung mit Salto und Münzen! Steht eine Kuh auf dem Weg: bremsen, bis sie weggeht. Jeder Sturz kostet 3 Punkte.',
   switzerland_stbernard_help: 'Lauf mit ◀ ▶ zusammen mit Bruno. Die Wellen über Bruno zeigen, wie nah ein Wanderer ist: viele rote Wellen und Bellen = ganz nah! Dann drück „Graben“ beim Schneehaufen. Ein leerer Haufen kostet 3 Sekunden. Finde so viele Wanderer wie möglich!',
   btnDig: 'Graben', digEmpty: 'Leer!', digNothing: 'Hier ist kein Schnee', woof: 'Wuff!', rescued: 'Gefunden!', moreHikers: 'Noch mehr Wanderer!', moo: 'Muh!', splash: 'Platsch!', rampJump: 'Juhu!',
   sellerCh: 'Opa Karl', shopChHello: 'Grüezi, {name}! Willkommen in meinem Souvenirladen! Tippe auf etwas, das dir gefällt.', shopChMerci: 'Merci vielmal! Möchtest du noch etwas?',
@@ -138,7 +138,7 @@ Object.assign(TEXT.de, {
   lys_india_tajmahal_a: 'Der Taj Mahal ist ein wunderschönes Gebäude aus weissem Marmor. Ein König hat es für seine geliebte Königin bauen lassen – darum ist es ein Zeichen der Liebe.',
 });
 Object.assign(TEXT.en, {
-  switzerland_uetliberg_help: '▶ = pedal (faster), ◀ = brake, “Jump” = hop over logs, roots and stones. The wooden ramp sends you flying! If a cow stands on the path: brake until it walks away. Every crash costs 3 points.',
+  switzerland_uetliberg_help: '▶ = pedal (faster), ◀ = brake, “Jump” = hop over logs, roots and stones. Press “Jump” on the wooden ramp for a giant jump with a flip and coins! If a cow stands on the path: brake until it walks away. Every crash costs 3 points.',
   switzerland_stbernard_help: 'Walk with ◀ ▶ together with Bruno. The waves above Bruno show how close a hiker is: many red waves and barking = very close! Then press “Dig” at the pile of snow. An empty pile costs 3 seconds. Find as many hikers as you can!',
   btnDig: 'Dig', digEmpty: 'Empty!', digNothing: 'No snow here', woof: 'Woof!', rescued: 'Found!', moreHikers: 'More hikers!', moo: 'Moo!', splash: 'Splash!', rampJump: 'Wheee!',
   sellerCh: 'Grandpa Karl', shopChHello: 'Grüezi, {name}! Welcome to my souvenir shop! Tap on something you like.', shopChMerci: 'Merci vielmal – thank you very much! Would you like anything else?',
@@ -275,7 +275,7 @@ Object.assign(TEXT.en, {
   lys_india_tajmahal_a: 'The Taj Mahal is a stunning white marble building. A king built it for his beloved queen – that is why it is a symbol of love.',
 });
 Object.assign(TEXT.es, {
-  switzerland_uetliberg_help: '▶ = pedalear (más rápido), ◀ = frenar, “Saltar” = saltar troncos, raíces y piedras. ¡La rampa de madera te hace volar! Si una vaca está en el camino: frena hasta que se vaya. Cada caída cuesta 3 puntos.',
+  switzerland_uetliberg_help: '▶ = pedalear (más rápido), ◀ = frenar, “Saltar” = saltar troncos, raíces y piedras. ¡Pulsa “Saltar” en la rampa de madera para un salto gigante con voltereta y monedas! Si una vaca está en el camino: frena hasta que se vaya. Cada caída cuesta 3 puntos.',
   switzerland_stbernard_help: 'Camina con ◀ ▶ junto con Bruno. Las ondas sobre Bruno muestran qué tan cerca está un excursionista: muchas ondas rojas y ladridos = ¡muy cerca! Entonces pulsa “Cavar” en el montón de nieve. Un montón vacío cuesta 3 segundos. ¡Encuentra a todos los que puedas!',
   btnDig: 'Cavar', digEmpty: '¡Vacío!', digNothing: 'Aquí no hay nieve', woof: '¡Guau!', rescued: '¡Encontrado!', moreHikers: '¡Más excursionistas!', moo: '¡Muuu!', splash: '¡Plaf!', rampJump: '¡Yupi!',
   sellerCh: 'Abuelo Karl', shopChHello: '¡Grüezi, {name}! Te doy la bienvenida a mi tienda de recuerdos. Toca algo que te guste.', shopChMerci: '¡Merci vielmal, muchas gracias! ¿Quieres algo más?',

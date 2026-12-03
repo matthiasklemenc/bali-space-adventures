@@ -993,7 +993,7 @@ Object.assign(TEXT.es, {
 // ===== Texte: Schweiz, Italien, Ägypten, Indien (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
-  switzerland_uetliberg_help: '▶ = treten (schneller), ◀ = bremsen, „Springen“ = über Baumstämme, Wurzeln und Steine hüpfen. Über die Holzschanze fliegst du hoch! Steht eine Kuh auf dem Weg: bremsen, bis sie weggeht. Jeder Sturz kostet 3 Punkte.',
+  switzerland_uetliberg_help: '▶ = treten (schneller), ◀ = bremsen, „Springen“ = über Baumstämme, Wurzeln und Steine hüpfen. Auf der Holzschanze „Springen“ drücken = Riesensprung mit Salto und Münzen! Steht eine Kuh auf dem Weg: bremsen, bis sie weggeht. Jeder Sturz kostet 3 Punkte.',
   switzerland_stbernard_help: 'Lauf mit ◀ ▶ zusammen mit Bruno. Die Wellen über Bruno zeigen, wie nah ein Wanderer ist: viele rote Wellen und Bellen = ganz nah! Dann drück „Graben“ beim Schneehaufen. Ein leerer Haufen kostet 3 Sekunden. Finde so viele Wanderer wie möglich!',
   btnDig: 'Graben', digEmpty: 'Leer!', digNothing: 'Hier ist kein Schnee', woof: 'Wuff!', rescued: 'Gefunden!', moreHikers: 'Noch mehr Wanderer!', moo: 'Muh!', splash: 'Platsch!', rampJump: 'Juhu!',
   sellerCh: 'Opa Karl', shopChHello: 'Grüezi, {name}! Willkommen in meinem Souvenirladen! Tippe auf etwas, das dir gefällt.', shopChMerci: 'Merci vielmal! Möchtest du noch etwas?',
@@ -1130,7 +1130,7 @@ Object.assign(TEXT.de, {
   lys_india_tajmahal_a: 'Der Taj Mahal ist ein wunderschönes Gebäude aus weissem Marmor. Ein König hat es für seine geliebte Königin bauen lassen – darum ist es ein Zeichen der Liebe.',
 });
 Object.assign(TEXT.en, {
-  switzerland_uetliberg_help: '▶ = pedal (faster), ◀ = brake, “Jump” = hop over logs, roots and stones. The wooden ramp sends you flying! If a cow stands on the path: brake until it walks away. Every crash costs 3 points.',
+  switzerland_uetliberg_help: '▶ = pedal (faster), ◀ = brake, “Jump” = hop over logs, roots and stones. Press “Jump” on the wooden ramp for a giant jump with a flip and coins! If a cow stands on the path: brake until it walks away. Every crash costs 3 points.',
   switzerland_stbernard_help: 'Walk with ◀ ▶ together with Bruno. The waves above Bruno show how close a hiker is: many red waves and barking = very close! Then press “Dig” at the pile of snow. An empty pile costs 3 seconds. Find as many hikers as you can!',
   btnDig: 'Dig', digEmpty: 'Empty!', digNothing: 'No snow here', woof: 'Woof!', rescued: 'Found!', moreHikers: 'More hikers!', moo: 'Moo!', splash: 'Splash!', rampJump: 'Wheee!',
   sellerCh: 'Grandpa Karl', shopChHello: 'Grüezi, {name}! Welcome to my souvenir shop! Tap on something you like.', shopChMerci: 'Merci vielmal – thank you very much! Would you like anything else?',
@@ -1267,7 +1267,7 @@ Object.assign(TEXT.en, {
   lys_india_tajmahal_a: 'The Taj Mahal is a stunning white marble building. A king built it for his beloved queen – that is why it is a symbol of love.',
 });
 Object.assign(TEXT.es, {
-  switzerland_uetliberg_help: '▶ = pedalear (más rápido), ◀ = frenar, “Saltar” = saltar troncos, raíces y piedras. ¡La rampa de madera te hace volar! Si una vaca está en el camino: frena hasta que se vaya. Cada caída cuesta 3 puntos.',
+  switzerland_uetliberg_help: '▶ = pedalear (más rápido), ◀ = frenar, “Saltar” = saltar troncos, raíces y piedras. ¡Pulsa “Saltar” en la rampa de madera para un salto gigante con voltereta y monedas! Si una vaca está en el camino: frena hasta que se vaya. Cada caída cuesta 3 puntos.',
   switzerland_stbernard_help: 'Camina con ◀ ▶ junto con Bruno. Las ondas sobre Bruno muestran qué tan cerca está un excursionista: muchas ondas rojas y ladridos = ¡muy cerca! Entonces pulsa “Cavar” en el montón de nieve. Un montón vacío cuesta 3 segundos. ¡Encuentra a todos los que puedas!',
   btnDig: 'Cavar', digEmpty: '¡Vacío!', digNothing: 'Aquí no hay nieve', woof: '¡Guau!', rescued: '¡Encontrado!', moreHikers: '¡Más excursionistas!', moo: '¡Muuu!', splash: '¡Plaf!', rampJump: '¡Yupi!',
   sellerCh: 'Abuelo Karl', shopChHello: '¡Grüezi, {name}! Te doy la bienvenida a mi tienda de recuerdos. Toca algo que te guste.', shopChMerci: '¡Merci vielmal, muchas gracias! ¿Quieres algo más?',
@@ -4431,7 +4431,7 @@ const Mini = (function () {
       if (s) {
         const bob = Math.abs(Math.sin(s.t * 6)) * 10, wave = Math.sin(s.t * 4) * 0.15;
         ctx.save(); const g = ctx.createRadialGradient(s.x, 600, 10, s.x, 600, 160); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - 170, 420, 340, 240); ctx.restore();
-        starArt(s.i, s.e, s.x, 615 - bob - (D.starFly && D.starFly.includes(s.i) ? 150 + Math.sin(s.t * 3) * 20 : 0), D.starSize || 150, wave, s.dir < 0);   // starFly = diese fliegen (z. B. Bartgeier) if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
+        starArt(s.i, s.e, s.x, 615 - bob - (D.starFly && D.starFly.includes(s.i) ? 70 + Math.sin(s.t * 3) * 15 : 0), D.starSize || 150, wave, s.dir < 0);   // starFly = diese fliegen (z. B. Bartgeier) if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
       }
       if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher, Leiste und Blitz darüber kommen
       lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
@@ -4489,7 +4489,19 @@ const Mini = (function () {
       const o = document.createElement('canvas'); o.width = 400; o.height = 250; const c2 = o.getContext('2d');
       const sh = w * 250 / 400; c2.drawImage(cv, x, y + (h - sh) / 2, w, sh, 0, 0, 400, 250);
       const shot = { dx, data: o.toDataURL('image/jpeg', 0.72) }; S.shots = S.shots || []; S.shots.push(shot); if (!S.best || dx < S.best.dx) S.best = shot;
-    } catch (e) {}
+    } catch (e) {   // direkt als Datei geöffnet (file://): Bild darf nicht ausgelesen werden -> Foto als Zusammenstellung merken (Hintergrund + Tier/Star)
+      const comp = compShot(); if (comp) { const shot = { dx, comp }; S.shots = S.shots || []; S.shots.push(shot); if (!S.best || dx < S.best.dx) S.best = shot; }
+    }
+  }
+  function compShot() {
+    const s = S.walker; if (!s) return null;
+    const v = [VW / 2 - 150, 380 + (280 - 187.5) / 2, 300, 187.5], parts = [];
+    const img = bgImage(D.scene);
+    if (img && img.naturalWidth) { const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc, m = BG_FOCUS[D.scene] || 0.5, off = tw > VW ? Math.max(0, Math.min(tw - VW, tw * m - VW / 2)) : (tw - VW) / 2; parts.push({ src: 'assets/bg/' + D.scene + '.jpg', x: -off, y: 0, w: tw, h: VH }); }
+    const y = 615 - (D.starFly && D.starFly.includes(s.i) ? 70 : 0), size = D.starSize || 150, A = D.starSprite && IMG[D.starSprite], f = A && A.frames[s.i];
+    if (f) { const sc = size * (D.starScale && D.starScale[s.i] || 1) / Math.max(f.h, f.w * 0.6); parts.push({ src: f.img.getAttribute('src'), cx: s.x, ax: f.ax, w: f.w * sc, h: f.h * sc, yb: y, flip: s.dir < 0 }); }
+    else parts.push({ emo: s.e, x: s.x, y, size });
+    return { v, parts };
   }
 
   // =====================================================================
@@ -4688,8 +4700,7 @@ const Mini = (function () {
       if (sy(S.len) > -200) drawSummit(sy(S.len), a, b, now);
       for (const p of S.pick) { const y = sy(p.alt); if (!p.got && y > -60 && y < VH + 60) drawEdelweiss(p.x, y, now); }
       for (const c of S.coins) { const y = sy(c.alt); if (!coinTaken(c.id) && y > -60 && y < VH + 60) drawCoin(c.x, y, now, 46, 'coin', c.x); }
-      const L = D.lys ? D.lys[0] : 260; lysAt(b - 70, sy(L), 80);   // Lys sitzt auf einem Felsvorsprung rechts an der Wand
-      if (sy(L) > -100 && sy(L) < VH + 100) { ctx.fillStyle = '#7d7466'; ctx.beginPath(); ctx.ellipse(b - 70, sy(L) + 4, 60, 12, 0, 0, 7); ctx.fill(); }
+      lysAt(b - 70, 300, 80);   // Lys klettert mit: bleibt immer auf derselben Höhe rechts an der Wand (sonst wäre sie sofort weg)
       drawClimber(k, now);
       for (const r of S.rocks) {
         if (r.warn > 0) { if (Math.floor(r.warn * 8) % 2 === 0) drawWarn(r.x, 46); continue; }
@@ -4872,7 +4883,7 @@ const Mini = (function () {
       const L = D.length || 15000; S.len = L; S.t = 0;
       const k = S.kai = kaiNew(220); k.vx = 380; k.crash = 0;
       S.obst = []; S.pick = []; S.cows = []; S.fx = [];
-      const kinds = ['log', 'root', 'stone', 'puddle', 'log', 'ramp', 'stone', 'root', 'cow'];
+      const kinds = ['log', 'root', 'ramp', 'puddle', 'log', 'stone', 'ramp', 'root', 'cow'];
       let x = 1300, i = 0;
       while (x < L - 700) {
         const kind = kinds[i % kinds.length];
@@ -4884,7 +4895,7 @@ const Mini = (function () {
         x += 760 + rnd(i * 2.7) * 420; i++;
       }
       S.total = S.pick.length;
-      S.coins = []; for (let j = 0; j < COINS; j++) S.coins.push({ id: coinId(j), x: 1700 + (L - 2600) * (j + 0.5) / COINS, y: GY - 300 });
+      S.coins = []; S.coinN = 0;   // Münzen erscheinen erst beim Riesensprung über einer Schanze (im Bogen beim Herunterfliegen)
     },
     update(dt) {
       const k = S.kai; S.t += dt; k.blink = Math.max(0, k.blink - dt);
@@ -4895,15 +4906,26 @@ const Mini = (function () {
         const target = INPUT.right ? 640 : INPUT.left ? 120 : 400, acc = INPUT.left ? 900 : 380;
         k.brake = INPUT.left && k.vx > 180;
         if (k.ground) k.vx += Math.sign(target - k.vx) * Math.min(Math.abs(target - k.vx), acc * dt);
-        if (INPUT.act && k.ground) { k.ground = false; k.vy = -(820 + k.vx * 0.3); SFX.jump(); }
+        const onRamp = k.ground && S.obst.find(o => o.kind === 'ramp' && !o.done && Math.abs(o.x - k.x) < obW(o) / 0.85 / 2 + 10);   // Kai ist auf der Schanze
+        if (onRamp && INPUT.act) onRamp.boost = true;   // auf der Schanze springen = Riesensprung oben
+        else if (INPUT.act && k.ground) { k.ground = false; k.vy = -(820 + k.vx * 0.3); SFX.jump(); }
       }
       k.x += k.vx * dt; k.dist += k.vx * dt; kaiPhysics(k, dt);
+      if (k.spin !== undefined) { if (k.ground) k.spin = undefined; else { k.spinT += dt; k.spin = -Math.PI * 2 * Math.min(1, Math.max(0, (k.spinT - 0.25) / 1.1)); } }   // Rückwärtssalto in der Luft
       for (const o of S.obst) {
         if (o.done || Math.abs(o.x - k.x) > obW(o) / 2 + 26) continue;
         if (o.kind === 'ramp') {   // Schanze: Kai fährt die Rampe hinauf und fliegt oben ab
           const rw = obW(o) / 0.85, u = (k.x - (o.x - rw / 2)) / rw;
           if (k.ground && u > 0 && u < 0.92) { k.y = GY - o.h * 1.1 * u; continue; }
-          if (k.ground && u >= 0.92) { o.done = true; k.ground = false; k.vy = -(1050 + k.vx * 0.45); k.vx = Math.max(k.vx, 480); float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star(); } continue;
+          if (k.ground && u >= 0.92) {
+            o.done = true; k.ground = false;
+            if (o.boost || INPUT.act) {   // Riesensprung mit Rückwärtssalto, oben aus dem Bild – beim Herunterfliegen Münzen im Bogen
+              k.vx = 520; k.vy = -1900; k.spin = 0; k.spinT = 0; float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star();
+              const x0 = k.x, y0 = k.y;
+              for (const tt of [1.42, 1.52, 1.61]) if (S.coinN < COINS) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coins.push({ id, x: x0 + 520 * tt, y: y0 - 90 - (1900 * tt - 1150 * tt * tt) }); }
+            } else { k.vy = -520; tone(500, 0.1, 'sine', 0.06, 700); }   // ohne Springen: nur ein kleiner Hüpfer
+          }
+          continue;
         }
         if (o.kind === 'puddle') { if (k.ground) { o.done = true; k.vx *= 0.6; float(t('splash'), k.x, GY - 200, '#bfe6ff'); tone(260, 0.2, 'sine', 0.08, 120); for (let j = 0; j < 10; j++) S.fx.push({ x: k.x, y: GY - 6, vx: (Math.random() - 0.3) * 300, vy: -200 - Math.random() * 250, t: 0 }); } continue; }
         if (!o.hit && k.crash <= 0 && k.y > GY - o.h + 8) { o.hit = true; crash(); }
@@ -4968,8 +4990,8 @@ const Mini = (function () {
   function drawBiker(k, now) {   // Bild 'kai_bike', sonst gezeichnetes Velo + Kai
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.kai_bike;
     ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 70 * (1 - Math.min((GY - k.y) / 500, 0.5)), 8, 0, 0, 7); ctx.fill();
-    const tilt = k.crash > 0 ? 1.2 * Math.min(1, (1.1 - k.crash) * 5) : !k.ground ? Math.max(-0.25, Math.min(0.2, k.vy / 2500)) : 0;
-    ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(tilt);
+    const tilt = k.spin !== undefined ? k.spin : k.crash > 0 ? 1.2 * Math.min(1, (1.1 - k.crash) * 5) : !k.ground ? Math.max(-0.25, Math.min(0.2, k.vy / 2500)) : 0;
+    ctx.save(); ctx.translate(k.x, k.y - 90); ctx.rotate(tilt); ctx.translate(0, 90);   // Drehpunkt in der Mitte (für den Salto)
     if (A) { const n = A.frames.length, f = !k.ground && n > 4 ? A.frames[4] : k.brake && n > 5 ? A.frames[5] : A.frames[Math.floor(k.dist / 50) % Math.min(4, n)]; drawSprite(f, 0, 2, false, vis); ctx.restore(); return; }
     ctx.globalAlpha = vis; const r = 34, ph = k.dist / 30;
     ctx.strokeStyle = '#222'; ctx.lineWidth = 6; for (const wx of [-52, 52]) { ctx.beginPath(); ctx.arc(wx, -r, r, 0, 7); ctx.stroke(); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx + Math.cos(ph) * r, -r + Math.sin(ph) * r); ctx.lineTo(wx - Math.cos(ph) * r, -r - Math.sin(ph) * r); ctx.stroke(); ctx.lineWidth = 6; }
@@ -4987,13 +5009,13 @@ const Mini = (function () {
   const search = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⛏️', lb: 'btnDig' }], move: true,
     setup() {
-      S.time = D.time || 60; S.round = 0; S.coinN = 0; S.flakes = [];
+      S.time = D.time || 30; S.round = 0; S.coinN = 0; S.flakes = [];
       for (let i = 0; i < 140; i++) S.flakes.push({ x: Math.random() * 1, y: Math.random() * VH, r: 1.5 + Math.random() * 3.5, v: 60 + Math.random() * 90 });
       const k = S.kai = kaiNew(VW * 0.15); S.bruno = { x: k.x + 110, face: 1, dist: 0, bark: 0, barkT: 0 };
       search.round();
     },
     round() {
-      const n = 7, hide = S.round === 0 ? 3 : 4, ids = [...Array(n).keys()].sort(() => Math.random() - 0.5).slice(0, hide);
+      const n = 6, hide = S.round === 0 ? 2 : 3, ids = [...Array(n).keys()].sort(() => Math.random() - 0.5).slice(0, hide);
       S.mounds = []; for (let i = 0; i < n; i++) S.mounds.push({ x: 150 + (VW - 300) * (i + 0.5) / n + (Math.random() - 0.5) * 40, w: 150 + Math.random() * 40, who: ids.includes(i) ? Math.floor(Math.random() * 4) : -1, dug: 0, t: 0 });
       S.left = hide; S.round++; S.next = 0;
     },
@@ -5001,19 +5023,19 @@ const Mini = (function () {
       const k = S.kai; if (k.dig > 0) return;
       let m = null, best = 140; for (const o of S.mounds) { const d = Math.abs(o.x - k.x); if (!o.dug && d < best) { best = d; m = o; } }
       if (!m) { float(t('digNothing'), k.x, GY - 220, '#fff'); return; }
-      k.dig = 0.7; m.dug = 1; m.t = 0; k.face = m.x >= k.x ? 1 : -1; tone(200, 0.12, 'square', 0.04);
+      k.dig = 0.45; m.dug = 1; m.t = 0; k.face = m.x >= k.x ? 1 : -1; tone(200, 0.12, 'square', 0.04);
       setTimeout(() => {
         if (!S || S.over) return;
         if (m.who >= 0) { S.score++; S.left--; m.happy = 0; float(t('rescued') + ' +1', m.x, GY - 230, '#bff59a'); SFX.star(); if (S.left <= 0) S.next = 1.8; }
         else if (S.coinN < COINS && Math.random() < 0.45) { const id = coinId(S.coinN++); if (!coinTaken(id) && takeCoin(id, 1)) float('+1 🪙', m.x, GY - 220, '#ffd34d'); }
         else { S.time -= 3; SFX.wrong(); float(t('digEmpty') + ' −3 s', m.x, GY - 220, '#ffc98a'); }
-      }, 600);
+      }, 400);
     },
     update(dt) {
       const k = S.kai, b = S.bruno;
       for (const f of S.flakes) { f.y += f.v * dt; f.x += (Math.sin(f.y / 60) * 20 + 40) * dt / VW; if (f.y > VH) { f.y = -10; f.x = Math.random(); } if (f.x > 1) f.x -= 1; }
       if (k.dig > 0) { k.dig -= dt; k.vx = 0; }
-      else { const dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0); k.vx = dir * 380; if (dir) k.face = dir; k.x = Math.max(60, Math.min(VW - 60, k.x + k.vx * dt)); }
+      else { const dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0); k.vx = dir * 470; if (dir) k.face = dir; k.x = Math.max(60, Math.min(VW - 60, k.x + k.vx * dt)); }
       k.dist += Math.abs(k.vx) * dt;
       const bx = Math.max(60, Math.min(VW - 60, k.x + k.face * 120)), bv = (bx - b.x) * Math.min(1, dt * 4); b.x += bv; b.dist += Math.abs(bv); if (Math.abs(bv) > 0.5) b.face = Math.sign(bv);
       // Duft: wie nah ist Bruno am nächsten Wanderer?
@@ -5033,7 +5055,7 @@ const Mini = (function () {
       ctx.fillStyle = 'rgba(255,255,255,.9)'; for (const f of S.flakes) { ctx.beginPath(); ctx.arc(f.x * VW, f.y, f.r, 0, 7); ctx.fill(); }
       drawFloats();
       timeHud(S.time); byId('hudStars').textContent = `🧣 ${S.score}`;
-      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 60) * 100) + '%';
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 30) * 100) + '%';
     },
   };
   function drawMound(o, now) {   // Schneehaufen; nach dem Graben flach, dahinter der Wanderer (zuerst frierend, dann mit Decke winkend)
@@ -5132,7 +5154,7 @@ const Mini = (function () {
   }
   function result(r, better, line) {
     {
-      const ph = D.kind === 'photo' && S.best ? `<div class="polaroid"><div style="background-image:url(${S.best.data})"></div></div><p class="say" style="font-size:16px">${esc(fill(t('photoAlbum')))}</p>` : '';
+      const ph = D.kind === 'photo' && S.best ? `<div class="polaroid">${photoHTML(S.best)}</div><p class="say" style="font-size:16px">${esc(fill(t('photoAlbum')))}</p>` : '';
       dialog(`<div class="panel" style="text-align:center"><h2 style="text-shadow:none">${esc(t('finish'))}</h2>
         <div class="stars3">${'<b>★</b>'.repeat(r) + '★'.repeat(3 - r)}</div>
         <p class="say" style="font-size:20px">${esc(line)} ${better ? '· ' + esc(t('newRecord')) : ''}</p>${ph}</div>
@@ -5142,15 +5164,25 @@ const Mini = (function () {
       byId('rN').onclick = () => quizDialog(key('quizQ'), key('quizA'), C, D.id, () => factDialog(key('fact'), { txt: toLand() }, () => { closeDialog(); stop(); Country.open(C); }));
     }
   }
+  // Foto als HTML: echtes Bild (data) oder Zusammenstellung (comp) als SVG
+  function photoHTML(o) {
+    if (o.data) return `<div style="background-image:url(${o.data})"></div>`;
+    if (!o.comp) return '<div></div>';
+    const [x, y, w, h] = o.comp.v;
+    const inner = o.comp.parts.map(p => p.emo ? `<text x="${p.x}" y="${p.y - p.size * 0.1}" font-size="${p.size}" text-anchor="middle">${p.emo}</text>`
+      : p.cx !== undefined ? `<g transform="translate(${p.cx} 0)${p.flip ? ' scale(-1 1)' : ''}"><image href="${p.src}" x="${-p.w * p.ax}" y="${p.yb - p.h}" width="${p.w}" height="${p.h}"/></g>`
+      : `<image href="${p.src}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>`).join('');
+    return `<div><svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${inner}</svg></div>`;
+  }
   function pickPhoto(done) {   // Kind sucht aus, welches Foto ins Fotoalbum kommt (gelungene Fotos dieser Runde + bisheriges Album-Foto)
-    const k = C + '_' + D.id, old = SAVE.photos && SAVE.photos[k] && SAVE.photos[k].data, q = t('photoPick');
-    const opts = S.shots.map(s => ({ data: s.data })); if (old) opts.push({ data: old, old: true });
+    const k = C + '_' + D.id, old = SAVE.photos && SAVE.photos[k] && (SAVE.photos[k].data || SAVE.photos[k].comp) ? SAVE.photos[k] : null, q = t('photoPick');
+    const opts = S.shots.map(s => ({ data: s.data, comp: s.comp })); if (old) opts.push({ data: old.data, comp: old.comp, old: true });
     dialog(`<div class="panel" style="text-align:center"><p class="qline pickq"><span class="say">${esc(q)}</span><span class="spk" role="button" tabindex="0" aria-label="${esc(t('readAloud'))}" data-say="${esc(q)}">🔊</span></p>
-      <div class="pickrow">${opts.map((o, i) => `<button class="pick${o.old ? ' old' : ''}" data-i="${i}"><div style="background-image:url(${o.data})"></div>${o.old ? `<span>${esc(t('photoOld'))}</span>` : ''}</button>`).join('')}</div></div>`);
+      <div class="pickrow">${opts.map((o, i) => `<button class="pick${o.old ? ' old' : ''}" data-i="${i}">${photoHTML(o)}${o.old ? `<span>${esc(t('photoOld'))}</span>` : ''}</button>`).join('')}</div></div>`);
     speak(q);
     byId('dialog').querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
       const o = opts[+b.dataset.i]; SFX.click();
-      SAVE.photos = SAVE.photos || {}; SAVE.photos[k] = { data: o.data }; store(); S.best = { data: o.data };
+      SAVE.photos = SAVE.photos || {}; SAVE.photos[k] = o.data ? { data: o.data } : { comp: o.comp }; store(); S.best = SAVE.photos[k];
       done();
     }));
   }
@@ -5182,7 +5214,7 @@ const COUNTRY_DEF = {
     photo: 'matterhorn',
     sections: [
       { id: 'uetliberg', kind: 'bike', scene: 'ch_hike', length: 15000, icon: '🌼', lys: [640, 450] },   // NEU: Velo-Abfahrt (treten, bremsen, springen; Kühe auf dem Weg)
-      { id: 'stbernard', kind: 'search', scene: 'ch_snow', time: 60, r: [4, 7], lysImg: [0.485, 0.55] },   // NEU: mit Bruno verirrte Wanderer im Schneesturm finden (Lys beim Hospiz)
+      { id: 'stbernard', kind: 'search', scene: 'ch_snow', time: 30, r: [3, 6], lysImg: [0.485, 0.55] },   // NEU: mit Bruno verirrte Wanderer im Schneesturm finden (Lys beim Hospiz)
       { id: 'fondue', kind: 'dunk', scene: 'ch_fondue', time: 40, r: [14, 24], icon: '🧀', pot: [0.502, 0.549], potR: 150, tableY: 0.8, lysImg: [0.37, 0.8] },   // NEU: Brot ins Fondue tunken (D.pot = Topf im echten Bild, kommt mit dem Bild)
       { id: 'eiger', kind: 'climb', scene: 'ch_climb', length: 7000, speed: 240, icon: '🌼', lys: [260] },   // NEU: Klettern am Eiger, Edelweiss sammeln, Steinschlag ausweichen
       { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🦫', '🐐', '🐐', '🐑', '🐄', '🦅'], starSprite: 'alp_animals', starFly: [5], starScale: [0.7, 1.05, 1, 0.8, 1.15, 1.1],   // Murmeltier, Steinbock, Gämse, Schwarznasenschaf, Kuh, Bartgeier (Bild 'Tiere Matterhorn', Emojis nur bis das Bild da ist)
@@ -5708,7 +5740,11 @@ const Album = (function () {
     const id = COUNTRY_IDS[i], p = PHOTOS[id];
     if (!p) {   // neue Länder: Foto aus dem Foto-Abschnitt, als kleines Bild im Spielstand gespeichert (SAVE.photos.<land>_<abschnitt>.data)
       const def = typeof COUNTRY_DEF !== 'undefined' && COUNTRY_DEF[id]; if (!def || !def.photo) return null;
-      const s = SAVE.photos && SAVE.photos[id + '_' + def.photo]; if (!s || !s.data) return null;
+      const s = SAVE.photos && SAVE.photos[id + '_' + def.photo]; if (!s || !(s.data || s.comp)) return null;
+      if (s.comp) {   // Foto als Zusammenstellung (Spiel direkt als Datei geöffnet): Teile werden einzeln gezeichnet
+        for (const p of s.comp.parts) if (p.src && !photoImg[p.src]) photoImg[p.src] = loadImage(p.src);
+        return { comp: s.comp, b: 0.6, img: { complete: true, naturalWidth: 1 } };
+      }
       if (!photoImg[s.data]) photoImg[s.data] = loadImage(s.data);
       return { img: photoImg[s.data], b: 0.6, cam: 0.5, full: true };
     }
@@ -5751,7 +5787,20 @@ const Album = (function () {
     c2.fillStyle = ph ? '#fffdf8' : 'rgba(255,255,255,.35)';
     c2.fillRect(-PW / 2 - B, -PH / 2 - B, PW + B * 2, PH + B * 2);
     c2.shadowColor = 'transparent';
-    if (ph && ph.img.complete && ph.img.naturalWidth) {
+    if (ph && ph.comp) {
+      const [vx, vy, vw, vh] = ph.comp.v, k = Math.max(PW / vw, PH / vh);
+      c2.save(); c2.beginPath(); c2.rect(-PW / 2, -PH / 2, PW, PH); c2.clip();
+      if ('filter' in c2) c2.filter = 'brightness(1.05) saturate(1.15)';
+      c2.translate(-PW / 2 - (vx + vw / 2) * k + PW / 2, -PH / 2 - (vy + vh / 2) * k + PH / 2); c2.scale(k, k);
+      for (const p of ph.comp.parts) {
+        if (p.emo) { c2.font = `${p.size}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; c2.textAlign = 'center'; c2.fillStyle = '#000'; c2.fillText(p.emo, p.x, p.y - p.size * 0.1); continue; }
+        const im = photoImg[p.src]; if (!im || !im.complete || !im.naturalWidth) continue;
+        if (p.cx !== undefined) { c2.save(); c2.translate(p.cx, 0); if (p.flip) c2.scale(-1, 1); c2.drawImage(im, -p.w * p.ax, p.yb - p.h, p.w, p.h); c2.restore(); }
+        else c2.drawImage(im, p.x, p.y, p.w, p.h);
+      }
+      if ('filter' in c2) c2.filter = 'none';
+      c2.restore();
+    } else if (ph && ph.img.complete && ph.img.naturalWidth) {
       const iw = ph.img.naturalWidth, ih = ph.img.naturalHeight, sh = ph.full ? Math.min(ih, iw * PH / PW) : ih * 0.92, sw = sh * PW / PH;
       const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * ph.cam)), sy = ph.full ? (ih - sh) / 2 : ih * 0.02;
       if ('filter' in c2) c2.filter = `brightness(${(0.9 + ph.b * 0.25).toFixed(2)}) saturate(1.15)`;

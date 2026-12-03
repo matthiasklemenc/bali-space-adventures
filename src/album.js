@@ -20,7 +20,11 @@ const Album = (function () {
     const id = COUNTRY_IDS[i], p = PHOTOS[id];
     if (!p) {   // neue Länder: Foto aus dem Foto-Abschnitt, als kleines Bild im Spielstand gespeichert (SAVE.photos.<land>_<abschnitt>.data)
       const def = typeof COUNTRY_DEF !== 'undefined' && COUNTRY_DEF[id]; if (!def || !def.photo) return null;
-      const s = SAVE.photos && SAVE.photos[id + '_' + def.photo]; if (!s || !s.data) return null;
+      const s = SAVE.photos && SAVE.photos[id + '_' + def.photo]; if (!s || !(s.data || s.comp)) return null;
+      if (s.comp) {   // Foto als Zusammenstellung (Spiel direkt als Datei geöffnet): Teile werden einzeln gezeichnet
+        for (const p of s.comp.parts) if (p.src && !photoImg[p.src]) photoImg[p.src] = loadImage(p.src);
+        return { comp: s.comp, b: 0.6, img: { complete: true, naturalWidth: 1 } };
+      }
       if (!photoImg[s.data]) photoImg[s.data] = loadImage(s.data);
       return { img: photoImg[s.data], b: 0.6, cam: 0.5, full: true };
     }
@@ -63,7 +67,20 @@ const Album = (function () {
     c2.fillStyle = ph ? '#fffdf8' : 'rgba(255,255,255,.35)';
     c2.fillRect(-PW / 2 - B, -PH / 2 - B, PW + B * 2, PH + B * 2);
     c2.shadowColor = 'transparent';
-    if (ph && ph.img.complete && ph.img.naturalWidth) {
+    if (ph && ph.comp) {
+      const [vx, vy, vw, vh] = ph.comp.v, k = Math.max(PW / vw, PH / vh);
+      c2.save(); c2.beginPath(); c2.rect(-PW / 2, -PH / 2, PW, PH); c2.clip();
+      if ('filter' in c2) c2.filter = 'brightness(1.05) saturate(1.15)';
+      c2.translate(-PW / 2 - (vx + vw / 2) * k + PW / 2, -PH / 2 - (vy + vh / 2) * k + PH / 2); c2.scale(k, k);
+      for (const p of ph.comp.parts) {
+        if (p.emo) { c2.font = `${p.size}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; c2.textAlign = 'center'; c2.fillStyle = '#000'; c2.fillText(p.emo, p.x, p.y - p.size * 0.1); continue; }
+        const im = photoImg[p.src]; if (!im || !im.complete || !im.naturalWidth) continue;
+        if (p.cx !== undefined) { c2.save(); c2.translate(p.cx, 0); if (p.flip) c2.scale(-1, 1); c2.drawImage(im, -p.w * p.ax, p.yb - p.h, p.w, p.h); c2.restore(); }
+        else c2.drawImage(im, p.x, p.y, p.w, p.h);
+      }
+      if ('filter' in c2) c2.filter = 'none';
+      c2.restore();
+    } else if (ph && ph.img.complete && ph.img.naturalWidth) {
       const iw = ph.img.naturalWidth, ih = ph.img.naturalHeight, sh = ph.full ? Math.min(ih, iw * PH / PW) : ih * 0.92, sw = sh * PW / PH;
       const sx = Math.max(0, Math.min(iw - sw, (iw - sw) * ph.cam)), sy = ph.full ? (ih - sh) / 2 : ih * 0.02;
       if ('filter' in c2) c2.filter = `brightness(${(0.9 + ph.b * 0.25).toFixed(2)}) saturate(1.15)`;
