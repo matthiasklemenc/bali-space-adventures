@@ -74,6 +74,13 @@ const Mini = (function () {
     ctx.globalAlpha = 1;
   }
   function updFloats(dt) { for (const f of S.floats) { f.t += dt; f.y -= 50 * dt; } S.floats = S.floats.filter(f => f.t < 1.1); }
+  // Punkt im stehenden Hintergrundbild (Bruchteile 0..1) -> Spielkoordinaten (gleiche Rechnung wie drawBgImage in scenes.js)
+  function bgPt(fx, fy) {
+    const img = bgImage(D.scene); if (!img || !img.naturalWidth) return null;
+    const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc, m = BG_FOCUS[D.scene] || 0.5;
+    const off = tw > VW ? Math.max(0, Math.min(tw - VW, tw * m - VW / 2)) : (tw - VW) / 2;
+    return [fx * tw - off, fy * VH];
+  }
   function lysAt(x, y, h) { if (x > -60 && x < VW + 60) Lys.at(`${C}_${D.id}`, x * SC, y * SC, (h || 80) * SC, HOOK); else Lys.hide(); }
   function timeHud(left) { byId('hudTime').textContent = `⏱ ${Math.max(0, Math.ceil(left))} s`; }
 
@@ -248,7 +255,7 @@ const Mini = (function () {
     },
     draw(now) {
       drawScene(D.scene, 0, now);
-      lysAt(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80);
+      { const p = D.lysImg && bgPt(D.lysImg[0], D.lysImg[1]); if (p) lysAt(p[0], p[1], 80); else lysAt(D.lys ? D.lys[0] * VW : VW * 0.9, GY - 2, 80); }   // lysImg = Stelle im Bild (z. B. Baguette-Korb)
       drawKai(S.kai);
       drawBasket(S.kai.x, S.kai.y - 168);   // Korb über dem Kopf (darin fängt Kai die Sachen)
       for (const o of S.items) {
