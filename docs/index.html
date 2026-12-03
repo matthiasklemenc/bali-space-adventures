@@ -2059,7 +2059,7 @@ function refreshToggles() {
   document.getElementById('soundBtn').classList.toggle('on', SAVE.sound);
   document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === SAVE.lang));
 }
-// Vollbild: Knopf auf der Startseite (fsBtn) und kleiner Knopf oben rechts während der Spiele (fsFloat) – beide schalten rein und raus.
+// Vollbild: Knopf auf der Startseite (fsBtn) und kleiner Knopf oben rechts während der Spiele und im Vollbild (fsFloat) – beide schalten rein und raus.
 const FS = (() => {
   const d = document, el = d.documentElement, f = d.getElementById('fsFloat');
   const can = !!(el.requestFullscreen || el.webkitRequestFullscreen) && !!(d.fullscreenEnabled || d.webkitFullscreenEnabled);   // iPhone: nein
@@ -2070,12 +2070,13 @@ const FS = (() => {
       else { const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); const lock = () => { try { const p = screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch (e) {} }; if (r && r.then) r.then(lock).catch(() => {}); else lock(); }
     } catch (e) {}
   };
-  const upd = () => f.classList.toggle('full', isFull());
+  let vis = () => {};
+  const upd = () => { f.classList.toggle('full', isFull()); vis(); };
   d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
   f.addEventListener('click', e => { e.stopPropagation(); f.blur(); toggle(); });
-  // nur zeigen, solange ein Spiel läuft (dann ist der Pause-Knopf sichtbar)
+  // zeigen, solange ein Spiel läuft (Pause-Knopf sichtbar) ODER Vollbild an ist (damit man überall wieder herauskommt)
   const pb = d.querySelector('.pausebtn');
-  const vis = () => f.classList.toggle('on', can && !!pb && pb.classList.contains('on'));
+  vis = () => f.classList.toggle('on', can && (isFull() || (!!pb && pb.classList.contains('on'))));
   if (pb) new MutationObserver(vis).observe(pb, { attributes: true, attributeFilter: ['class'] }); vis();
   return { toggle, can };
 })();
