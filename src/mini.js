@@ -866,7 +866,7 @@ const Mini = (function () {
   // Baumstamm/Wurzel/Stein = springen, Schanze = hoher Sprung, Pfütze = bremst, Kuh auf dem Weg = bremsen, bis sie weggeht.
   // Sprites (wenn da): 'kai_bike' (1–4 treten, 5 Sprung, 6 bremsen), 'bike_obst' (Stamm, Wurzel, Stein, Schanze, Pfütze), 'cow_walk' (1 steht, 2–5 läuft).
   // =====================================================================
-  const OB = { log: { i: 0, w: 120, h: 70 }, root: { i: 1, w: 110, h: 42 }, stone: { i: 2, w: 90, h: 58 }, ramp: { i: 3, w: 170, h: 70 }, puddle: { i: 4, w: 160, h: 14 } };
+  const OB = { log: { i: 0, w: 120, h: 70 }, root: { i: 1, w: 110, h: 55 }, stone: { i: 2, w: 90, h: 58 }, ramp: { i: 3, w: 170, h: 70 }, puddle: { i: 4, w: 160, h: 14 } };
   const bike = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true,
     setup() {
@@ -900,8 +900,12 @@ const Mini = (function () {
       }
       k.x += k.vx * dt; k.dist += k.vx * dt; kaiPhysics(k, dt);
       for (const o of S.obst) {
-        if (o.done || Math.abs(o.x - k.x) > o.w / 2 + 26) continue;
-        if (o.kind === 'ramp') { if (k.ground && k.x > o.x - 20) { o.done = true; k.ground = false; k.vy = -(1050 + k.vx * 0.45); k.vx = Math.max(k.vx, 480); float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star(); } continue; }
+        if (o.done || Math.abs(o.x - k.x) > obW(o) / 2 + 26) continue;
+        if (o.kind === 'ramp') {   // Schanze: Kai fährt die Rampe hinauf und fliegt oben ab
+          const rw = obW(o) / 0.85, u = (k.x - (o.x - rw / 2)) / rw;
+          if (k.ground && u > 0 && u < 0.92) { k.y = GY - o.h * 1.1 * u; continue; }
+          if (k.ground && u >= 0.92) { o.done = true; k.ground = false; k.vy = -(1050 + k.vx * 0.45); k.vx = Math.max(k.vx, 480); float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star(); } continue;
+        }
         if (o.kind === 'puddle') { if (k.ground) { o.done = true; k.vx *= 0.6; float(t('splash'), k.x, GY - 200, '#bfe6ff'); tone(260, 0.2, 'sine', 0.08, 120); for (let j = 0; j < 10; j++) S.fx.push({ x: k.x, y: GY - 6, vx: (Math.random() - 0.3) * 300, vy: -200 - Math.random() * 250, t: 0 }); } continue; }
         if (!o.hit && k.crash <= 0 && k.y > GY - o.h + 8) { o.hit = true; crash(); }
       }
@@ -935,6 +939,7 @@ const Mini = (function () {
       byId('hudProg').style.width = Math.min(100, k.x / S.len * 100) + '%';
     },
   };
+  function obW(o) { const f = IMG.bike_obst && IMG.bike_obst.frames[o.i]; return f && o.kind !== 'puddle' ? f.w * (o.h * 1.15 / f.h) * 0.85 : o.w; }   // so breit ist das Hindernis im Bild
   function crash() { const k = S.kai; k.crash = 1.1; k.ground = true; k.y = GY; k.vy = 0; hurt(); k.blink = 0; }
   function drawBikeObst(o) {
     const A = IMG.bike_obst, f = A && A.frames[o.i];
@@ -964,7 +969,7 @@ const Mini = (function () {
   function drawBiker(k, now) {   // Bild 'kai_bike', sonst gezeichnetes Velo + Kai
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.kai_bike;
     ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 70 * (1 - Math.min((GY - k.y) / 500, 0.5)), 8, 0, 0, 7); ctx.fill();
-    const tilt = k.crash > 0 ? -0.9 * Math.min(1, (1.1 - k.crash) * 5) : !k.ground ? Math.max(-0.25, Math.min(0.2, k.vy / 2500)) : 0;
+    const tilt = k.crash > 0 ? 1.2 * Math.min(1, (1.1 - k.crash) * 5) : !k.ground ? Math.max(-0.25, Math.min(0.2, k.vy / 2500)) : 0;
     ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(tilt);
     if (A) { const n = A.frames.length, f = !k.ground && n > 4 ? A.frames[4] : k.brake && n > 5 ? A.frames[5] : A.frames[Math.floor(k.dist / 50) % Math.min(4, n)]; drawSprite(f, 0, 2, false, vis); ctx.restore(); return; }
     ctx.globalAlpha = vis; const r = 34, ph = k.dist / 30;

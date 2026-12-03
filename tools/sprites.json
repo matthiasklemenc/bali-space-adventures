@@ -2731,5 +2731,45 @@
   "gruen": true,
   "anker_fuesse": true,
   "ganz": true
+ },
+ "kai_bike": {
+  "bogen": "Schweiz/Kai Mountainbike.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "hoehe": 185,
+  "gruen": true,
+  "ganz": true
+ },
+ "bike_obst": {
+  "bogen": "Schweiz/Velo Hindernisse.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "hoehe": 100,
+  "gruen": true,
+  "ganz": true
+ },
+ "cow_walk": {
+  "bogen": "Schweiz/Kuh läuft.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "hoehe": 150,
+  "gruen": true,
+  "anker_fuesse": true
  }
 }
