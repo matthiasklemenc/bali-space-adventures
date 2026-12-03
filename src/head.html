@@ -216,11 +216,10 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
   .actbtn .ic{font-size:26px}.actbtn .lb{display:none}
   .movepad{left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));gap:8px}
   .actbtn.mv{font-size:24px}
-  /* Handy: ◀ ganz links, ▶ ganz rechts (mit beiden Daumen spielen) */
-  .movepad{left:0;right:0;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));justify-content:space-between;pointer-events:none}
-  .movepad .mv{pointer-events:auto}
-  /* Springen-Knopf (z. B. Paris) sitzt dann über dem ▶ */
-  #movePad.on ~ #actBtn{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 72px)}
+  /* Handy: ◀ ganz links, ▶ ganz rechts (mit beiden Daumen) – NUR wenn es sonst keinen Knopf gibt (z. B. Bäckerei, Klettern).
+     Gibt es Springen/Werfen/Ducken, bleiben ◀ ▶ zusammen unten links und der andere Knopf rechts (laufen + springen gleichzeitig). */
+  body:not(:has(#actBtn.on)):not(:has(#duckBtn.on)) .movepad{left:0;right:0;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));justify-content:space-between;pointer-events:none}
+  body:not(:has(#actBtn.on)):not(:has(#duckBtn.on)) .movepad .mv{pointer-events:auto}
 }
 /* Souvenirladen (scrShop): Bild unten, Text-Streifen oben; nur Knöpfe/Blase fangen Klicks, sonst geht der Klick ans Bild */
 #scrShop{padding:0;overflow:hidden}
@@ -229,8 +228,11 @@ body.tts .say{cursor:pointer;text-decoration:underline dotted rgba(36,99,181,.6)
 #scrShop .topbar{padding-right:58px}
 #shopCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #scrShop .topbar h2,#scrShop .wal{background:rgba(6,20,48,.55);border-radius:999px;padding:4px 14px}
-.shopbub{align-self:center;max-width:min(46%,460px);margin-top:0}
+.shopbub{align-self:center;max-width:min(46%,460px);margin-top:auto}   /* Sprechblase unten (über der Theke), damit sie den Verkäufer nicht verdeckt */
 @media (max-height:500px){.shopbub{padding:6px 12px!important;max-width:56%}.shopbub .speaker{font-size:14px}.shopbub p{font-size:14px;margin-top:2px;line-height:1.25}#scrShop>.content{gap:6px}}
+.shoparr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(6,20,48,.45);color:#fff;font-size:22px;display:none;pointer-events:auto;z-index:4}
+.shoparr.on{display:block}.shoparr.l{left:max(8px,env(safe-area-inset-left))}.shoparr.r{right:max(8px,env(safe-area-inset-right))}
+#shopCv{cursor:grab}
 .sect.shopt{background:linear-gradient(160deg,#b0436a,#5a1f3f)}
 </style>
 </head>

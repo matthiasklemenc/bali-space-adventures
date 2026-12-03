@@ -324,7 +324,7 @@ const Mini = (function () {
       if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
     },
     draw(now) {
-      const cam = S.kai.x - VW * 0.25; drawScene(D.scene, cam, now, 0.5);
+      const cam = S.kai.x - VW * 0.25; drawScene(D.scene, cam, now, 1);   // Hintergrund (mit dem Weg) läuft gleich schnell wie die Hindernisse – sonst sieht es aus, als kämen sie entgegen
       ctx.save(); ctx.translate(-cam, 0);
       const L = cam - 150, R = cam + VW + 150;
       for (const o of S.obst) if (o.x > L && o.x < R) drawObstacle(o);
@@ -432,7 +432,7 @@ const Mini = (function () {
       if (s) {
         const bob = Math.abs(Math.sin(s.t * 6)) * 10, wave = Math.sin(s.t * 4) * 0.15;
         ctx.save(); const g = ctx.createRadialGradient(s.x, 600, 10, s.x, 600, 160); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - 170, 420, 340, 240); ctx.restore();
-        emoji(s.e, s.x, 615 - bob, D.starSize || 150, wave); if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
+        starArt(s.i, s.e, s.x, 615 - bob - (D.starFly && D.starFly.includes(s.i) ? 150 + Math.sin(s.t * 3) * 20 : 0), D.starSize || 150, wave, s.dir < 0);   // starFly = diese fliegen (z. B. Bartgeier) if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
       }
       if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher, Leiste und Blitz darüber kommen
       lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
@@ -462,13 +462,19 @@ const Mini = (function () {
       if (S.wi >= S.want.length || S.film <= 0) { S.end = true; S.endT = 0; }
     },
   };
+  // Star/Tier zeichnen: echtes Bild aus D.starSprite (Bild Nummer i, schaut nach rechts), sonst das Emoji
+  function starArt(i, e, x, y, size, rot, flip) {
+    const A = D.starSprite && IMG[D.starSprite], f = A && A.frames[i];
+    if (f) { const sc = size / Math.max(f.h, f.w * 0.8); ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot * 0.4); drawSprite(f, 0, 0, flip, ctx.globalAlpha, sc); ctx.restore(); return; }
+    emoji(e, x, y, size, rot);
+  }
   function drawWant(now) {   // Leiste oben: die 3 Wunsch-Stars; der mit dem goldenen Rahmen ist jetzt dran, erledigte bekommen ✓
     const n = S.want.length, sw = 96, w = sw * n + 24, x0 = VW / 2 - w / 2, y0 = 92, h = 104;
     ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 20); ctx.fill();
     for (let i = 0; i < n; i++) {
       const cx = x0 + 12 + sw * (i + 0.5), cy = y0 + h / 2, done = i < S.wi, cur = i === S.wi && !S.end;
       if (cur) { const p = 1 + 0.06 * Math.sin(now / 160); ctx.strokeStyle = '#f2b632'; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - 42 * p, cy - 42 * p, 84 * p, 84 * p, 16); ctx.stroke(); }
-      ctx.globalAlpha = done ? 0.35 : cur ? 1 : 0.6; emoji(S.pool[S.want[i]], cx, cy + 24, cur ? 66 : 54); ctx.globalAlpha = 1;
+      ctx.globalAlpha = done ? 0.35 : cur ? 1 : 0.6; starArt(S.want[i], S.pool[S.want[i]], cx, cy + 34, cur ? 70 : 58); ctx.globalAlpha = 1;
       if (done) emoji('✅', cx + 26, cy + 34, 34);
     }
     ctx.restore();
@@ -846,9 +852,202 @@ const Mini = (function () {
   }
 
   // =====================================================================
+  // BIKE: Velo-Abfahrt (Uetliberg). Kai fährt von allein, ▶ = treten (schneller), ◀ = bremsen, Springen = über Hindernisse.
+  // Baumstamm/Wurzel/Stein = springen, Schanze = hoher Sprung, Pfütze = bremst, Kuh auf dem Weg = bremsen, bis sie weggeht.
+  // Sprites (wenn da): 'kai_bike' (1–4 treten, 5 Sprung, 6 bremsen), 'bike_obst' (Stamm, Wurzel, Stein, Schanze, Pfütze), 'cow_walk' (1 steht, 2–5 läuft).
+  // =====================================================================
+  const OB = { log: { i: 0, w: 120, h: 70 }, root: { i: 1, w: 110, h: 42 }, stone: { i: 2, w: 90, h: 58 }, ramp: { i: 3, w: 170, h: 70 }, puddle: { i: 4, w: 160, h: 14 } };
+  const bike = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], move: true,
+    setup() {
+      const L = D.length || 15000; S.len = L; S.t = 0;
+      const k = S.kai = kaiNew(220); k.vx = 380; k.crash = 0;
+      S.obst = []; S.pick = []; S.cows = []; S.fx = [];
+      const kinds = ['log', 'root', 'stone', 'puddle', 'log', 'ramp', 'stone', 'root', 'cow'];
+      let x = 1300, i = 0;
+      while (x < L - 700) {
+        const kind = kinds[i % kinds.length];
+        if (kind === 'cow') { S.cows.push({ x, st: 'stand', t: 0, y: GY, sc: 1, warned: false }); x += 1300; i++; continue; }
+        S.obst.push({ x, kind, ...OB[kind] });
+        if (kind === 'ramp') for (let j = 0; j < 6; j++) S.pick.push({ x: x + 260 + j * 110, y: GY - 230 - Math.sin((j + 0.5) / 6 * Math.PI) * 170 });   // Blumenbogen über der Schanze
+        else if (kind !== 'puddle') for (let j = 0; j < 3; j++) S.pick.push({ x: x - 100 + j * 100, y: GY - 60 - Math.sin((j + 0.5) / 3 * Math.PI) * 140 });
+        else for (let j = 0; j < 3; j++) S.pick.push({ x: x + 300 + j * 90, y: GY - 45 });
+        x += 760 + rnd(i * 2.7) * 420; i++;
+      }
+      S.total = S.pick.length;
+      S.coins = []; for (let j = 0; j < COINS; j++) S.coins.push({ id: coinId(j), x: 1700 + (L - 2600) * (j + 0.5) / COINS, y: GY - 300 });
+    },
+    update(dt) {
+      const k = S.kai; S.t += dt; k.blink = Math.max(0, k.blink - dt);
+      for (const f of S.fx) { f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 900 * dt; } S.fx = S.fx.filter(f => f.t < 0.8);
+      if (S.done) { k.vx = Math.max(0, k.vx - 500 * dt); k.x += k.vx * dt; k.dist += k.vx * dt; S.doneT += dt; if (S.doneT > 1.6) finish(); return; }
+      if (k.crash > 0) { k.crash -= dt; k.vx = 0; if (k.crash <= 0) { k.vx = 180; k.blink = 1.2; } }
+      else {
+        const target = INPUT.right ? 640 : INPUT.left ? 120 : 400, acc = INPUT.left ? 900 : 380;
+        k.brake = INPUT.left && k.vx > 180;
+        if (k.ground) k.vx += Math.sign(target - k.vx) * Math.min(Math.abs(target - k.vx), acc * dt);
+        if (INPUT.act && k.ground) { k.ground = false; k.vy = -(820 + k.vx * 0.3); SFX.jump(); }
+      }
+      k.x += k.vx * dt; k.dist += k.vx * dt; kaiPhysics(k, dt);
+      for (const o of S.obst) {
+        if (o.done || Math.abs(o.x - k.x) > o.w / 2 + 26) continue;
+        if (o.kind === 'ramp') { if (k.ground && k.x > o.x - 20) { o.done = true; k.ground = false; k.vy = -(1050 + k.vx * 0.45); k.vx = Math.max(k.vx, 480); float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star(); } continue; }
+        if (o.kind === 'puddle') { if (k.ground) { o.done = true; k.vx *= 0.6; float(t('splash'), k.x, GY - 200, '#bfe6ff'); tone(260, 0.2, 'sine', 0.08, 120); for (let j = 0; j < 10; j++) S.fx.push({ x: k.x, y: GY - 6, vx: (Math.random() - 0.3) * 300, vy: -200 - Math.random() * 250, t: 0 }); } continue; }
+        if (!o.hit && k.crash <= 0 && k.y > GY - o.h + 8) { o.hit = true; crash(); }
+      }
+      for (const c of S.cows) {
+        const d = c.x - k.x;
+        if (c.st === 'stand' && d < 900) { c.st = 'wait'; c.t = 0; if (!c.warned) { c.warned = true; float(t('moo'), c.x, GY - 230, '#fff'); tone(180, 0.5, 'sawtooth', 0.05, 140); } }
+        if (c.st === 'wait') { c.t += dt; if (c.t > 0.7) { c.st = 'leave'; c.t = 0; } }
+        if (c.st === 'leave') { c.t += dt; c.x += 70 * dt; c.y = GY - Math.min(1, c.t / 2.2) * 120; c.sc = 1 - Math.min(1, c.t / 2.2) * 0.4; }
+        const onPath = c.y > GY - 25;
+        if (onPath && !c.hit && k.crash <= 0 && Math.abs(c.x - k.x) < 90 && k.y > GY - 120) { c.hit = true; crash(); }
+      }
+      for (const p of S.pick) if (!p.got && Math.abs(p.x - k.x) < 55 && Math.abs(p.y - (k.y - 90)) < 85) { p.got = true; S.score++; tone(1300 + (S.score % 5) * 120, 0.07, 'triangle', 0.07); }
+      for (const c of S.coins) if (!coinTaken(c.id) && Math.abs(c.x - k.x) < 60 && Math.abs(c.y - (k.y - 90)) < 90 && takeCoin(c.id, 1)) float('+1', c.x, c.y - 30, '#ffd34d');
+      if (k.x >= S.len) { S.done = true; S.doneT = 0; SFX.win(); bigMsg(t('finish'), 1200); }
+    },
+    draw(now) {
+      const k = S.kai, cam = k.x - VW * 0.25; drawScene(D.scene, cam, now, 1);
+      ctx.save(); ctx.translate(-cam, 0);
+      const L = cam - 250, R = cam + VW + 250;
+      for (const o of S.obst) if (o.x > L && o.x < R && !(o.kind === 'puddle' && o.gone)) drawBikeObst(o);
+      for (const c of S.cows) if (c.x > L && c.x < R) drawCow(c, now);
+      for (const p of S.pick) if (!p.got && p.x > L && p.x < R) drawDaisy(p.x, p.y, now);
+      for (const c of S.coins) if (c.x > L && c.x < R && !coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
+      if (S.len > L && S.len < R + 200) { ctx.fillStyle = '#fff'; ctx.fillRect(S.len + 40, GY - 260, 8, 260); emoji('🏁', S.len + 90, GY - 170, 80); }
+      ctx.fillStyle = 'rgba(120,160,220,.9)'; for (const f of S.fx) { ctx.beginPath(); ctx.arc(f.x, f.y, 6, 0, 7); ctx.fill(); }
+      drawBiker(k, now); drawFloats();
+      ctx.restore();
+      lysAt((D.lys ? D.lys[0] : 620) - cam, D.lys && D.lys[1] ? D.lys[1] : GY - 2, 80);
+      byId('hudTime').textContent = `${D.icon || '🌼'} ${S.score} / ${S.total}`;
+      byId('hudStars').textContent = `💥 ${S.hits}`;
+      byId('hudProg').style.width = Math.min(100, k.x / S.len * 100) + '%';
+    },
+  };
+  function crash() { const k = S.kai; k.crash = 1.1; k.ground = true; k.y = GY; k.vy = 0; hurt(); k.blink = 0; }
+  function drawBikeObst(o) {
+    const A = IMG.bike_obst, f = A && A.frames[o.i];
+    if (f) { drawSprite(f, o.x, GY + 6, false, 1, (o.kind === 'puddle' ? o.w / f.w : o.h * 1.15 / f.h)); return; }
+    ctx.save();
+    if (o.kind === 'log') {   // Platzhalter: liegender Stamm mit Rinde und Jahresringen
+      ctx.fillStyle = '#6b4423'; ctx.beginPath(); ctx.roundRect(o.x - o.w / 2, GY - o.h, o.w, o.h, 30); ctx.fill();
+      ctx.strokeStyle = '#4a2e17'; ctx.lineWidth = 3; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(o.x - o.w / 2 + 25, GY - o.h / 2 + i * 12); ctx.lineTo(o.x + o.w / 2 - 40, GY - o.h / 2 + i * 12 + 3); ctx.stroke(); }
+      ctx.fillStyle = '#d9b07a'; ctx.beginPath(); ctx.ellipse(o.x + o.w / 2 - 18, GY - o.h / 2, 18, o.h / 2 - 2, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#a57a48'; ctx.lineWidth = 2; for (const r of [12, 7, 3]) { ctx.beginPath(); ctx.ellipse(o.x + o.w / 2 - 18, GY - o.h / 2, r * 0.6, r * 1.6, 0, 0, 7); ctx.stroke(); }
+    } else if (o.kind === 'root') { ctx.strokeStyle = '#5a3a1e'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(o.x - o.w / 2, GY); ctx.quadraticCurveTo(o.x, GY - o.h * 2, o.x + o.w / 2, GY); ctx.stroke(); }
+    else if (o.kind === 'stone') { ctx.fillStyle = '#8d8a85'; ctx.beginPath(); ctx.ellipse(o.x, GY - o.h / 2 + 4, o.w / 2, o.h / 2 + 4, 0, Math.PI, 0); ctx.lineTo(o.x + o.w / 2, GY); ctx.lineTo(o.x - o.w / 2, GY); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(o.x - 14, GY - o.h + 16, 16, 7, -0.3, 0, 7); ctx.fill(); }
+    else if (o.kind === 'ramp') { ctx.fillStyle = '#b07a3e'; ctx.beginPath(); ctx.moveTo(o.x - o.w / 2, GY); ctx.lineTo(o.x + o.w / 2, GY - o.h); ctx.lineTo(o.x + o.w / 2, GY); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#7d5228'; ctx.lineWidth = 3; for (let i = 1; i < 5; i++) { const x = o.x - o.w / 2 + i * o.w / 5; ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, GY - o.h * i / 5); ctx.stroke(); } }
+    else if (o.kind === 'puddle') { ctx.fillStyle = 'rgba(70,110,170,.75)'; ctx.beginPath(); ctx.ellipse(o.x, GY + 2, o.w / 2, 10, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.ellipse(o.x - 20, GY, 30, 3, 0, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  function drawCow(c, now) {
+    const A = IMG.cow_walk;
+    if (A) { const f = c.st === 'leave' ? A.frames[1 + Math.floor(now / 140) % Math.max(1, A.frames.length - 1)] : A.frames[0]; drawSprite(f, c.x, c.y + 4, false, 1, c.sc * 150 / A.frames[0].h); return; }
+    emoji('🐄', c.x, c.y + 8, 150 * c.sc);
+  }
+  function drawDaisy(x, y, now) {   // Wiesenblume (weiss mit gelber Mitte)
+    const s = 0.9 + Math.sin(now / 300 + x) * 0.06; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = '#fff'; for (let i = 0; i < 8; i++) { ctx.save(); ctx.rotate(i / 8 * Math.PI * 2); ctx.beginPath(); ctx.ellipse(0, -14, 6, 12, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = '#f5c518'; ctx.beginPath(); ctx.arc(0, 0, 8, 0, 7); ctx.fill(); ctx.restore();
+  }
+  function drawBiker(k, now) {   // Bild 'kai_bike', sonst gezeichnetes Velo + Kai
+    const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1, A = IMG.kai_bike;
+    ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 70 * (1 - Math.min((GY - k.y) / 500, 0.5)), 8, 0, 0, 7); ctx.fill();
+    const tilt = k.crash > 0 ? -0.9 * Math.min(1, (1.1 - k.crash) * 5) : !k.ground ? Math.max(-0.25, Math.min(0.2, k.vy / 2500)) : 0;
+    ctx.save(); ctx.translate(k.x, k.y); ctx.rotate(tilt);
+    if (A) { const n = A.frames.length, f = !k.ground && n > 4 ? A.frames[4] : k.brake && n > 5 ? A.frames[5] : A.frames[Math.floor(k.dist / 50) % Math.min(4, n)]; drawSprite(f, 0, 2, false, vis); ctx.restore(); return; }
+    ctx.globalAlpha = vis; const r = 34, ph = k.dist / 30;
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 6; for (const wx of [-52, 52]) { ctx.beginPath(); ctx.arc(wx, -r, r, 0, 7); ctx.stroke(); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx + Math.cos(ph) * r, -r + Math.sin(ph) * r); ctx.lineTo(wx - Math.cos(ph) * r, -r - Math.sin(ph) * r); ctx.stroke(); ctx.lineWidth = 6; }
+    ctx.strokeStyle = '#d0312d'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-52, -r); ctx.lineTo(-8, -r); ctx.lineTo(30, -95); ctx.lineTo(-24, -95); ctx.lineTo(-8, -r); ctx.moveTo(52, -r); ctx.lineTo(34, -110); ctx.lineTo(22, -118); ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.translate(k.x - 6, k.y - 48); ctx.rotate(tilt); drawSprite(IMG.kai_stand.frames[0], 0, 0, false, vis, 0.78); ctx.restore();
+  }
+
+  // =====================================================================
+  // SEARCH: Bernhardiner – im Schneesturm warten verirrte Wanderer hinter Schneehaufen. Bruno findet sie mit der Nase
+  // (Duft-Anzeige über Bruno, ganz nah bellt er). Kai gräbt mit „Graben“: Wanderer gefunden = +1, er bekommt eine Decke und winkt.
+  // Leerer Haufen = 3 Sekunden weg (manchmal liegt eine Münze drin). Sind alle gefunden, kommen neue Haufen. Zeit läuft.
+  // Sprites (wenn da): 'bruno' (1–4 laufen, 5 steht, 6 schnüffelt, 7 bellt, 8 sitzt), 'hikers' (1–4 frierend, 5–8 mit Decke).
+  // =====================================================================
+  const search = {
+    btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⛏️', lb: 'btnDig' }], move: true,
+    setup() {
+      S.time = D.time || 60; S.round = 0; S.coinN = 0; S.flakes = [];
+      for (let i = 0; i < 140; i++) S.flakes.push({ x: Math.random() * 1, y: Math.random() * VH, r: 1.5 + Math.random() * 3.5, v: 60 + Math.random() * 90 });
+      const k = S.kai = kaiNew(VW * 0.15); S.bruno = { x: k.x + 110, face: 1, dist: 0, bark: 0, barkT: 0 };
+      search.round();
+    },
+    round() {
+      const n = 7, hide = S.round === 0 ? 3 : 4, ids = [...Array(n).keys()].sort(() => Math.random() - 0.5).slice(0, hide);
+      S.mounds = []; for (let i = 0; i < n; i++) S.mounds.push({ x: 150 + (VW - 300) * (i + 0.5) / n + (Math.random() - 0.5) * 40, w: 150 + Math.random() * 40, who: ids.includes(i) ? Math.floor(Math.random() * 4) : -1, dug: 0, t: 0 });
+      S.left = hide; S.round++; S.next = 0;
+    },
+    shoot() {
+      const k = S.kai; if (k.dig > 0) return;
+      let m = null, best = 140; for (const o of S.mounds) { const d = Math.abs(o.x - k.x); if (!o.dug && d < best) { best = d; m = o; } }
+      if (!m) { float(t('digNothing'), k.x, GY - 220, '#fff'); return; }
+      k.dig = 0.7; m.dug = 1; m.t = 0; k.face = m.x >= k.x ? 1 : -1; tone(200, 0.12, 'square', 0.04);
+      setTimeout(() => {
+        if (!S || S.over) return;
+        if (m.who >= 0) { S.score++; S.left--; m.happy = 0; float(t('rescued') + ' +1', m.x, GY - 230, '#bff59a'); SFX.star(); if (S.left <= 0) S.next = 1.8; }
+        else if (S.coinN < COINS && Math.random() < 0.45) { const id = coinId(S.coinN++); if (!coinTaken(id) && takeCoin(id, 1)) float('+1 🪙', m.x, GY - 220, '#ffd34d'); }
+        else { S.time -= 3; SFX.wrong(); float(t('digEmpty') + ' −3 s', m.x, GY - 220, '#ffc98a'); }
+      }, 600);
+    },
+    update(dt) {
+      const k = S.kai, b = S.bruno;
+      for (const f of S.flakes) { f.y += f.v * dt; f.x += (Math.sin(f.y / 60) * 20 + 40) * dt / VW; if (f.y > VH) { f.y = -10; f.x = Math.random(); } if (f.x > 1) f.x -= 1; }
+      if (k.dig > 0) { k.dig -= dt; k.vx = 0; }
+      else { const dir = (INPUT.right ? 1 : 0) - (INPUT.left ? 1 : 0); k.vx = dir * 380; if (dir) k.face = dir; k.x = Math.max(60, Math.min(VW - 60, k.x + k.vx * dt)); }
+      k.dist += Math.abs(k.vx) * dt;
+      const bx = Math.max(60, Math.min(VW - 60, k.x + k.face * 120)), bv = (bx - b.x) * Math.min(1, dt * 4); b.x += bv; b.dist += Math.abs(bv); if (Math.abs(bv) > 0.5) b.face = Math.sign(bv);
+      // Duft: wie nah ist Bruno am nächsten Wanderer?
+      let d = 9999; for (const o of S.mounds) if (!o.dug && o.who >= 0) d = Math.min(d, Math.abs(o.x - b.x));
+      b.heat = Math.max(0, 1 - d / 650); b.barkT -= dt; b.bark = Math.max(0, b.bark - dt);
+      if (b.heat > 0.82 && b.barkT <= 0) { b.barkT = 1.3; b.bark = 0.5; float(t('woof'), b.x, GY - 170, '#fff'); tone(320, 0.09, 'square', 0.06, 220); setTimeout(() => tone(300, 0.09, 'square', 0.06, 200), 140); }
+      for (const o of S.mounds) { o.t += dt; if (o.happy !== undefined) o.happy += dt; }
+      if (S.next > 0) { S.next -= dt; if (S.next <= 0) { bigMsg(t('moreHikers'), 1100); search.round(); } }
+      S.time -= dt; if (S.time <= 0) { S.time = 0; finish(); }
+    },
+    draw(now) {
+      drawScene(D.scene, 0, now);
+      ctx.fillStyle = 'rgba(235,242,255,.28)'; ctx.fillRect(0, 0, VW, VH);   // Schneesturm: alles etwas weisser
+      lysImgOr(VW * 0.85, GY - 2, 80);
+      for (const o of S.mounds) drawMound(o, now);
+      drawBruno(S.bruno, now); drawKai(S.kai);
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; for (const f of S.flakes) { ctx.beginPath(); ctx.arc(f.x * VW, f.y, f.r, 0, 7); ctx.fill(); }
+      drawFloats();
+      timeHud(S.time); byId('hudStars').textContent = `🧣 ${S.score}`;
+      byId('hudProg').style.width = Math.max(0, S.time / (D.time || 60) * 100) + '%';
+    },
+  };
+  function drawMound(o, now) {   // Schneehaufen; nach dem Graben flach, dahinter der Wanderer (zuerst frierend, dann mit Decke winkend)
+    const h = o.dug ? Math.max(18, 70 * (1 - Math.min(1, o.t / 0.6))) : 70 + Math.sin(o.x) * 8;
+    if (o.who >= 0 && o.dug && o.t > 0.5) {
+      const H = IMG.hikers, happy = o.happy !== undefined && o.happy > 0.8, wave = happy ? Math.sin(now / 180) * 0.06 : Math.sin(now / 40) * 0.02;
+      if (H) { const f = H.frames[o.who + (happy ? 4 : 0)] || H.frames[0]; ctx.save(); ctx.translate(o.x, GY); ctx.rotate(wave); drawSprite(f, 0, 0, false, 1, 170 / H.frames[0].h); ctx.restore(); }
+      else { emoji(happy ? '🙋' : '🥶', o.x, GY - 10, 110, wave); if (happy) emoji('🧣', o.x + 4, GY - 40, 50); }
+    }
+    ctx.fillStyle = 'rgba(70,100,150,.22)'; ctx.beginPath(); ctx.ellipse(o.x + 10, GY + 8, o.w / 2 + 14, 14, 0, 0, 7); ctx.fill();   // Schatten, damit man den Haufen im Schnee sieht
+    const g = ctx.createLinearGradient(o.x - o.w / 2, GY - h, o.x + o.w / 2, GY); g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#dbe8f8'); g.addColorStop(1, '#9db8dc');
+    ctx.fillStyle = g; ctx.strokeStyle = 'rgba(110,140,185,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(o.x, GY + 4, o.w / 2, h, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(o.x - o.w * 0.15, GY - h * 0.7, o.w * 0.18, h * 0.18, -0.3, 0, 7); ctx.fill();
+  }
+  function drawBruno(b, now) {   // Bruno mit Duft-Anzeige (Wellen über dem Kopf: je mehr und je röter, desto näher)
+    const A = IMG.bruno, moving = Math.abs(S.kai.vx) > 10;
+    if (A) { const n = A.frames.length, f = b.bark > 0 && n > 6 ? A.frames[6] : moving ? A.frames[Math.floor(b.dist / 35) % 4] : b.heat > 0.3 && n > 5 ? A.frames[5] : A.frames[Math.min(4, n - 1)]; drawSprite(f, b.x, GY + 4, b.face < 0, 1, 130 / A.frames[0].h); }
+    else { ctx.save(); ctx.translate(b.x, GY); ctx.scale(b.face > 0 ? -1 : 1, 1); emoji('🐕', 0, 6, 120); ctx.restore(); }
+    const lv = Math.ceil(b.heat * 4), col = b.heat > 0.82 ? '#ff5a4a' : b.heat > 0.5 ? '#ffb020' : '#ffffff';
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 4;
+    for (let i = 0; i < lv; i++) { const r = 14 + i * 12, w = Math.sin(now / 120 + i) * 3; ctx.beginPath(); ctx.arc(b.x + b.face * 40, GY - 150 + w, r, -Math.PI * 0.8, -Math.PI * 0.2); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  // =====================================================================
   // Ablauf (für alle Arten gleich)
   // =====================================================================
-  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk };
+  const KINDS = { chase, catch: catcher, run: runner, photo, memory, swim, climb, dunk, bike, search };
   let K = null;
   function loop(now) {
     if (!running) return;
@@ -900,7 +1099,7 @@ const Mini = (function () {
   }
   function rating() {
     if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
-    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' ? S.total : null;
+    const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' || D.kind === 'bike' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     return S.score >= D.r[1] ? 3 : S.score >= D.r[0] ? 2 : 1;
   }

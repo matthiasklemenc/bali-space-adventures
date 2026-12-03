@@ -1,5 +1,5 @@
 // ===== Souvenirläden der neuen Länder (zuerst Paris mit Amélie) =====
-// Ladenbild steht still; alle Souvenirs sind immer ganz sichtbar (Bild füllt die Breite, oben bleibt ein Streifen für Text).
+// Ladenbild füllt den ganzen Bildschirm; ist es breiter, wischt man seitlich (◀ ▶ am Rand).
 // Souvenirs antippen -> Kaufen-Fenster. Verkäuferin steht hinter der Theke (die Theke wird über sie neu gezeichnet).
 // Masse in Bildpunkten bei 720 Bildhöhe (Bild 2160 x 720).
 const SHOPS = {
@@ -33,34 +33,40 @@ const Shop = (function () {
   }
   function say(txt) { byId('shopText').textContent = txt; byId('shopSpk').dataset.say = txt; speak(txt); }
 
+  // Bild füllt immer den ganzen Bildschirm (Höhe und Breite). Ist es breiter als der Bildschirm, kann man es seitlich wischen
+  // (Maus ziehen / Finger wischen / ◀ ▶ am Rand). cx = welche Stelle des Bildes gerade in der Bildschirmmitte ist.
+  let cx = 0, goal = null, drag = null;
   function resizeCv() {
     const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     cvs.width = Math.round(r.width * d); cvs.height = Math.round(r.height * d);
-    const W = cfg.iw, [a, b] = cfg.view, cw = cvs.width, ch = cvs.height;
-    const s = Math.min(ch / 720, cw / (b - a));
-    let ox = cw / 2 - (a + b) / 2 * s;
-    if (W * s >= cw) ox = Math.min(0, Math.max(cw - W * s, ox)); else ox = (cw - W * s) / 2;
-    view = { s, ox, oy: ch - 720 * s };   // unten bündig
+    place();
   }
+  function place() {
+    const W = cfg.iw, cw = cvs.width, ch = cvs.height, s = Math.max(cw / W, ch / 720);
+    const half = cw / 2 / s; cx = Math.max(half, Math.min(W - half, cx));
+    view = { s, ox: cw / 2 - cx * s, oy: ch - 720 * s };   // unten bündig
+    const can = W * s > cw + 4;
+    byId('shopL').classList.toggle('on', can && cx > half + 4); byId('shopR').classList.toggle('on', can && cx < W - half - 4);
+  }
+  function step(dir) { const half = cvs.width / 2 / view.s; goal = Math.max(half, Math.min(cfg.iw - half, cx + dir * half * 1.2)); }
+  byId('shopL').addEventListener('click', e => { e.stopPropagation(); SFX.click(); step(-1); });
+  byId('shopR').addEventListener('click', e => { e.stopPropagation(); SFX.click(); step(1); });
+  cvs.addEventListener('wheel', e => { if (!on) return; e.preventDefault(); goal = null; cx += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / view.s * Math.min(devicePixelRatio || 1, 2); place(); }, { passive: false });
   function ready(i) { return i && i.complete && i.naturalWidth; }
   function draw(now) {
     if (!on) return;
     const dt = Math.min(0.05, (now - now0) / 1000); now0 = now;
     if (cvs.width !== Math.round(cvs.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2))) resizeCv();
+    if (goal !== null) { cx += (goal - cx) * Math.min(1, dt * 7); if (Math.abs(goal - cx) < 1) { cx = goal; goal = null; } place(); }
     c2.setTransform(1, 0, 0, 1, 0, 0);
     c2.fillStyle = cfg.top; c2.fillRect(0, 0, cvs.width, cvs.height);
-    if (ready(bg) && view.oy > 2) {   // Streifen oben: dasselbe Bild gross, unscharf und dunkler (sieht aus wie der Laden, nur weich)
-      const k = Math.max(cvs.width / cfg.iw, cvs.height / 720) * 1.15;
-      c2.save(); try { c2.filter = 'blur(18px) brightness(0.55)'; } catch (e) {}
-      c2.drawImage(bg, (cvs.width - cfg.iw * k) / 2, -40 * k, cfg.iw * k, 720 * k); c2.restore();
-      c2.fillStyle = 'rgba(40,22,10,.35)'; c2.fillRect(0, 0, cvs.width, view.oy);
-    }
     c2.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
     if (ready(bg)) c2.drawImage(bg, 0, 0, cfg.iw, 720);
     const sp = IMG[cfg.seller], f = sp && sp.frames[frame(dt)];
     if (f && ready(f.img)) {
       const sc = cfg.mh / sp.frames[0].h, w = f.w * sc, h = f.h * sc;
-      c2.drawImage(f.img, cfg.mx - w * f.ax, cfg.mbot - h, w, h);
+      c2.save(); c2.beginPath(); c2.rect(0, 0, cfg.iw, cfg.counter[1] + 30); c2.clip();   // nur der Teil über der Theke (keine Füsse unter der Theke)
+      c2.drawImage(f.img, cfg.mx - w * f.ax, cfg.mbot - h, w, h); c2.restore();
     }
     if (ready(bg)) { const [x, y, w, h] = cfg.counter, k = bg.naturalHeight / 720; c2.drawImage(bg, x * k, y * k, w * k, h * k, x, y, w, h); }
     // Leuchtrahmen: am Anfang kurz um alle Souvenirs (zeigt, dass man sie antippen kann), sonst um das unter der Maus
@@ -81,8 +87,19 @@ const Shop = (function () {
     const x = ((e.clientX - r.left) * d - view.ox) / view.s, y = ((e.clientY - r.top) * d - view.oy) / view.s;
     return items().find(id => { const [a, b, w, h] = SOUVENIRS[id].r; return x > a - 14 && x < a + w + 14 && y > b - 14 && y < b + h + 14; }) || null;
   }
-  cvs.addEventListener('pointermove', e => { if (!on || e.pointerType !== 'mouse') return; hover = hit(e); cvs.style.cursor = hover ? 'pointer' : ''; });
-  cvs.addEventListener('pointerdown', e => { if (!on || byId('overlay').classList.contains('on')) return; const id = hit(e); if (id) { SFX.click(); buy(id); } });
+  // Antippen = kaufen, Ziehen/Wischen = Laden seitlich verschieben
+  cvs.addEventListener('pointerdown', e => { if (!on || byId('overlay').classList.contains('on')) return; drag = { id: e.pointerId, x0: e.clientX, cx0: cx, moved: false }; goal = null; try { cvs.setPointerCapture(e.pointerId); } catch (er) {} });
+  cvs.addEventListener('pointermove', e => {
+    if (!on) return;
+    if (drag && drag.id === e.pointerId) {
+      const dx = e.clientX - drag.x0; if (Math.abs(dx) > 8) drag.moved = true;
+      if (drag.moved) { cx = drag.cx0 - dx * (cvs.width / cvs.getBoundingClientRect().width) / view.s; place(); cvs.style.cursor = 'grabbing'; }
+      return;
+    }
+    if (e.pointerType !== 'mouse') return; hover = hit(e); cvs.style.cursor = hover ? 'pointer' : 'grab';
+  });
+  const up = e => { if (!drag || drag.id !== e.pointerId) return; const d = drag; drag = null; cvs.style.cursor = ''; if (!d.moved) { const id = hit(e); if (id) { SFX.click(); buy(id); } } };
+  cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', () => { drag = null; });
 
   // Kaufen-Fenster (wie in Oslo)
   function tooExp(price) { return fmt(t('tooExpensive'), { have: SAVE.wallet, hc: coinWord(SAVE.wallet), price, pc: coinWord(price) }); }
@@ -112,7 +129,7 @@ const Shop = (function () {
     if (!imgs[id]) imgs[id] = loadImage(cfg.bg); bg = imgs[id];
     show('scrShop'); on = true; hover = null; refreshWallet(); applyTexts(byId('scrShop'));
     byId('shopTitle').textContent = t('shop'); byId('shopWho').textContent = t(cfg.who);
-    resizeCv(); now0 = t0 = performance.now();
+    cx = cfg.mx; goal = null; drag = null; resizeCv(); now0 = t0 = performance.now();   // am Anfang steht der Verkäufer in der Mitte
     play([{ f: WAVE, t: 1.8 }]); say(fmt(t(cfg.hello)));
     cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
   }
