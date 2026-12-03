@@ -1,6 +1,8 @@
 // ===== Texte: Schweiz, Italien, Ägypten, Indien (Deutsch, Englisch, Spanisch) =====
 // Lys-Antworten aus dem Buch (Antwortseiten). Wo das Buch keine Lys-Frage hat, ist die Frage aus dem Buchtext gemacht.
 Object.assign(TEXT.de, {
+  sellerCh: 'Verkäufer', shopChHello: 'Grüezi, {name}! Willkommen in meinem Souvenirladen! Tippe auf etwas, das dir gefällt.', shopChMerci: 'Merci vielmal! Möchtest du noch etwas?',
+  sv_ch_choc: 'Schweizer Schokolade', sv_ch_postcard: 'Postkarte vom Matterhorn', sv_ch_bell: 'Kuhglocke', sv_ch_cheese: 'Käselaib', sv_ch_cow: 'Kuh-Plüschtier', sv_ch_knife: 'Schweizer Taschenmesser', sv_ch_horn: 'Mini-Alphorn', sv_ch_watch: 'Schweizer Uhr',
   help_run: '{name} läuft von allein. Mit „Springen“ (oder Tippen) hüpfst du über Hindernisse. Sammle so viel du kannst! Jeder Zusammenstoss kostet 3 Punkte.',
   help_catch: 'Mit ◀ ▶ laufen und unter die fallenden Dinge stellen. Gute Sachen = +1, falsche Sachen = −2. Fang auch die Münzen! Du hast 40 Sekunden.',
   help_chase: 'Mit ◀ ▶ laufen, mit „Springen“ hüpfen. Lauf zu jedem Ziel hin – das gibt einen Punkt. Die Münzen in der Luft erreichst du mit einem Sprung. Du hast 40 Sekunden.',
@@ -133,6 +135,8 @@ Object.assign(TEXT.de, {
   lys_india_tajmahal_a: 'Der Taj Mahal ist ein wunderschönes Gebäude aus weissem Marmor. Ein König hat es für seine geliebte Königin bauen lassen – darum ist es ein Zeichen der Liebe.',
 });
 Object.assign(TEXT.en, {
+  sellerCh: 'Shopkeeper', shopChHello: 'Grüezi, {name}! Welcome to my souvenir shop! Tap on something you like.', shopChMerci: 'Merci vielmal – thank you very much! Would you like anything else?',
+  sv_ch_choc: 'Swiss chocolate', sv_ch_postcard: 'Matterhorn postcard', sv_ch_bell: 'Cowbell', sv_ch_cheese: 'Wheel of cheese', sv_ch_cow: 'Cow plush toy', sv_ch_knife: 'Swiss army knife', sv_ch_horn: 'Mini alphorn', sv_ch_watch: 'Swiss watch',
   help_run: '{name} runs by himself. Press “Jump” (or tap) to hop over obstacles. Collect as much as you can! Every bump costs 3 points.',
   help_catch: 'Walk with ◀ ▶ and stand under the falling things. Good things = +1, wrong things = −2. Catch the coins too! You have 40 seconds.',
   help_chase: 'Walk with ◀ ▶ and hop with “Jump”. Run to every target – that gives a point. Jump to reach the coins in the air. You have 40 seconds.',
@@ -265,6 +269,8 @@ Object.assign(TEXT.en, {
   lys_india_tajmahal_a: 'The Taj Mahal is a stunning white marble building. A king built it for his beloved queen – that is why it is a symbol of love.',
 });
 Object.assign(TEXT.es, {
+  sellerCh: 'Vendedor', shopChHello: '¡Grüezi, {name}! Te doy la bienvenida a mi tienda de recuerdos. Toca algo que te guste.', shopChMerci: '¡Merci vielmal, muchas gracias! ¿Quieres algo más?',
+  sv_ch_choc: 'Chocolate suizo', sv_ch_postcard: 'Postal del Matterhorn', sv_ch_bell: 'Cencerro', sv_ch_cheese: 'Rueda de queso', sv_ch_cow: 'Vaca de peluche', sv_ch_knife: 'Navaja suiza', sv_ch_horn: 'Cuerno alpino pequeño', sv_ch_watch: 'Reloj suizo',
   help_run: '{name} corre solo. Pulsa «Saltar» (o toca la pantalla) para saltar los obstáculos. ¡Recoge todo lo que puedas! Cada choque cuesta 3 puntos.',
   help_catch: 'Camina con ◀ ▶ y ponte debajo de lo que cae. Cosas buenas = +1, cosas equivocadas = −2. ¡Atrapa también las monedas! Tienes 40 segundos.',
   help_chase: 'Camina con ◀ ▶ y salta con «Saltar». Corre hacia cada objetivo: eso te da un punto. Salta para alcanzar las monedas en el aire. Tienes 40 segundos.',

@@ -773,13 +773,13 @@ const Mini = (function () {
         for (const c of S.coinList) if (!c.got && Math.abs(c.x - f.x) < 55 && !coinTaken(c.id) && takeCoin(c.id, 1)) { c.got = true; float('+1', c.x, c.y - 30, '#ffd34d'); }
         if (f.t >= 0.22) {
           if (Math.abs(f.x - P.x) < P.r) { f.st = 'in'; f.t = 0; tone(180, 0.12, 'sine', 0.06); }
-          else { S.score = Math.max(0, S.score - 1); SFX.wrong(); float(t('dipMiss') + ' −1', f.x, P.y - 200, '#ff8a8a'); S.drops.push({ x: f.x, y: P.y - 40, vy: -120, t: 0 }); f.st = 'reload'; f.t = 0; }
+          else { S.score = Math.max(0, S.score - 1); SFX.wrong(); float(t('dipMiss') + ' −1', f.x, P.y - 200, '#ff8a8a'); S.drops.push({ x: f.x, y: P.y - 40, vy: -120, t: 0, to: D.tableY ? D.tableY * VH : P.y + 70 }); f.st = 'reload'; f.t = 0; }
         }
       }
       else if (f.st === 'in') { if (f.t > DIP.lost) { S.score = Math.max(0, S.score - 1); SFX.wrong(); float(t('dipLost') + ' −1', f.x, P.y - 200, '#ff8a8a'); f.st = 'reloadUp'; f.t = 0; } }
       else if (f.st === 'up') { f.y = Math.max(0, 1 - f.t / 0.35); if (f.t > (f.cheese ? 0.9 : 0.35)) { f.st = 'swing'; f.cheese = false; } }
       else if (f.st === 'reload' || f.st === 'reloadUp') { f.y = Math.max(0, 1 - f.t / 0.3); if (f.t > 0.55) { f.st = 'swing'; } }
-      for (const d of S.drops) { d.t += dt; d.vy += 1400 * dt; d.y = Math.min(P.y + 70, d.y + d.vy * dt); }
+      for (const d of S.drops) { d.t += dt; d.vy += 1400 * dt; d.y = Math.min(d.to, d.y + d.vy * dt); }
       S.drops = S.drops.filter(d => d.t < 1.6);
       const el = (D.time || 40) - S.time, next = (S.coinN + 0.7) * (D.time || 40) / (COINS + 0.5);   // Münze schwebt über dem Tisch: runtertunken genau dort holt sie
       if (S.coinN < COINS && el > next) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coinList.push({ id, x: lo + 40 + Math.random() * (hi - lo - 80), y: P.y - 120, t: 0 }); }
@@ -792,9 +792,9 @@ const Mini = (function () {
       lysImgOr(VW - 90, P.y + 40, 80);
       for (const c of S.coinList) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 46, 'coin', c.x);
       for (const d of S.drops) drawBread(d.x, d.y, false, 1);
-      const f = S.fork, top = P.y - 330, tipY = top + 150 + f.y * (P.y - 10 - (top + 150));   // Gabelspitze: oben schwingen, unten im Käse
+      const f = S.fork, up = P.y - 140, tipY = up + f.y * (P.y - 5 - up);   // Gabelspitze: oben schwingen, unten im Käse
       drawFork(f.x, tipY, f, now);
-      if (f.st === 'in') drawDipGauge(f.x + (f.x < VW - 200 ? 120 : -120), P.y - 200, f.t);   // Uhr neben der Gabel
+      if (f.st === 'in') drawDipGauge(f.x + (f.x < VW - 200 ? 130 : -130), P.y - 150, f.t);   // Uhr neben der Gabel
       drawFloats();
       timeHud(S.time); byId('hudStars').textContent = `${D.icon || '🧀'} ${S.score}`;
       byId('hudProg').style.width = Math.max(0, S.time / (D.time || 40) * 100) + '%';
@@ -822,7 +822,7 @@ const Mini = (function () {
   }
   function drawFork(x, tipY, f, now) {   // Fonduegabel: Bild 'fondue_fork' (Spitze unten), sonst gezeichnet
     const brot = !(f.st === 'reload' || f.st === 'reloadUp'), A = IMG.fondue_fork;
-    if (A) { const fr = A.frames[!brot ? 2 : f.cheese ? 1 : 0] || A.frames[0]; drawSprite(fr, x, tipY + 40, false, 1, 330 / fr.h); }
+    if (A) { const fr = A.frames[!brot ? 2 : f.cheese ? 1 : 0] || A.frames[0], s = 260 / A.frames[0].h, top = tipY + 40 - 260; drawSprite(fr, x, top + fr.h * s, false, 1, s); }   // alle Bilder oben (Griff) gleich ausgerichtet
     else {
       ctx.fillStyle = '#b0b6bd'; ctx.fillRect(x - 3, tipY - 210, 6, 210);
       ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.roundRect(x - 9, tipY - 330, 18, 130, 8); ctx.fill();

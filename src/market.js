@@ -26,8 +26,17 @@ const SOUVENIRS = {
   fr_shirt:     { country: 'france', price: 15, r: [1458, 235, 214, 230] },
   fr_globe:     { country: 'france', price: 18, r: [1692, 280, 165, 190] },
   fr_tower:     { country: 'france', price: 25, r: [1860, 90, 245, 382] },
+  // Schweiz (Laden mit dem Verkäufer in Tracht, Bild ch_shop.jpg)
+  ch_choc:      { country: 'switzerland', price: 5,  r: [368, 345, 184, 105] },
+  ch_postcard:  { country: 'switzerland', price: 6,  r: [578, 290, 124, 162] },
+  ch_bell:      { country: 'switzerland', price: 8,  r: [1578, 70, 94, 205] },
+  ch_cheese:    { country: 'switzerland', price: 10, r: [565, 150, 155, 112] },
+  ch_cow:       { country: 'switzerland', price: 12, r: [365, 70, 195, 198] },
+  ch_knife:     { country: 'switzerland', price: 15, r: [1542, 300, 183, 152] },
+  ch_horn:      { country: 'switzerland', price: 18, r: [1760, 298, 225, 157] },
+  ch_watch:     { country: 'switzerland', price: 25, r: [1780, 120, 192, 155] },
 };
-const SHOP_BG = { norway: ['assets/bg/laden.jpg', 2013], france: ['assets/bg/fr_shop.jpg', 2160] };   // Ladenbild und seine Breite bei 720 Höhe
+const SHOP_BG = { norway: ['assets/bg/laden.jpg', 2013], france: ['assets/bg/fr_shop.jpg', 2160], switzerland: ['assets/bg/ch_shop.jpg', 2160] };   // Ladenbild und seine Breite bei 720 Höhe
 // Kleines Bild des Souvenirs: Ausschnitt aus dem Ladenbild (SVG, funktioniert auch, wenn das Spiel direkt als Datei geöffnet wird)
 function svThumb(id) {
   const sv = SOUVENIRS[id], [src, w] = SHOP_BG[sv.country], [x, y, rw, rh] = sv.r;

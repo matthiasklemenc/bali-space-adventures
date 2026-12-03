@@ -23,11 +23,13 @@ BG = {
     'fr_riviera': '../Frankreich/Background - Mediterraner Hafen an der Côte d’Azur.png',
     'fr_cannes': '../Frankreich/Background - Glamour am roten Teppich in Cannes.png',
     'fr_shop': '../Frankreich/Souvenirladen Paris.png',   # Souvenirladen Paris (Verkäuferin Amélie)
-    'ch_bern': 'ch_bern.png',
-    'ch_hike': 'ch_hike.png',
-    'ch_snow': 'ch_snow.png',
-    'ch_fondue': 'ch_fondue.png',
-    'ch_matterhorn': 'ch_matterhorn.png',
+    # Schweiz (Game Assets\Schweiz)
+    'ch_hike': '../Schweiz/Uetliberg.png',
+    'ch_snow': '../Schweiz/Grosser St. Bernhard.png',
+    'ch_fondue': '../Schweiz/Käsefondue Stube.png',
+    'ch_climb': '../Schweiz/Kletterwand Eiger.png',   # Kletterwand: wird senkrecht gestapelt
+    'ch_matterhorn': '../Schweiz/Matterhorn.png',
+    'ch_shop': '../Schweiz/Souvenirladen Schweiz.png',
     'it_venice': 'it_venice.png',
     'it_sanmarco': '../Italien/Markusplatz.png',
     'it_pizza': 'it_pizza.png',

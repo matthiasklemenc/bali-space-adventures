@@ -10,6 +10,13 @@ const SHOPS = {
     counter: [676, 402, 816, 250],                // Theke (wird über die Verkäuferin gezeichnet)
     top: '#4a2c17',                               // Farbe für den Streifen über dem Bild
   },
+  switzerland: {
+    bg: 'assets/bg/ch_shop.jpg', iw: 2160, view: [330, 2010],
+    seller: 'seller_ch', who: 'sellerCh', hello: 'shopChHello', merci: 'shopChMerci',
+    mx: 1110, mbot: 650, mh: 520,
+    counter: [713, 376, 797, 260],
+    top: '#4a2c17',
+  },
 };
 const Shop = (function () {
   // Bilder der Verkäuferin (wie im Sprite-Sheet 1–8)

@@ -20,11 +20,11 @@ const COUNTRY_DEF = {
   switzerland: {
     photo: 'matterhorn',
     sections: [
-      { id: 'uetliberg', kind: 'run', scene: 'ch_hike', length: 13000, speed: 430, pick: '🌼', icon: '🌼', flyer: false, lys: [640], obstEmoji: ['🪨', '🪵', '🐄'] },
-      { id: 'stbernard', kind: 'chase', scene: 'ch_snow', time: 40, r: [10, 18], icon: '❤️', target: '🥶', touch: '❤️', targetSize: 64, lys: [0.85] },
-      { id: 'fondue', kind: 'dunk', scene: 'ch_fondue', time: 40, r: [14, 24], icon: '🧀' },   // NEU: Brot ins Fondue tunken (D.pot = Topf im echten Bild, kommt mit dem Bild)
+      { id: 'uetliberg', kind: 'run', scene: 'ch_hike', length: 13000, speed: 430, pick: '🌼', icon: '🌼', flyer: false, lys: [640, 450], obstEmoji: ['🪨', '🪵', '🐄'] },
+      { id: 'stbernard', kind: 'chase', scene: 'ch_snow', time: 40, r: [10, 18], icon: '❤️', target: '🥶', touch: '❤️', targetSize: 64, lys: [0.85], lysImg: [0.485, 0.55] },   // Lys beim Hospiz
+      { id: 'fondue', kind: 'dunk', scene: 'ch_fondue', time: 40, r: [14, 24], icon: '🧀', pot: [0.502, 0.549], potR: 150, tableY: 0.8, lysImg: [0.37, 0.8] },   // NEU: Brot ins Fondue tunken (D.pot = Topf im echten Bild, kommt mit dem Bild)
       { id: 'eiger', kind: 'climb', scene: 'ch_climb', length: 7000, speed: 240, icon: '🌼', lys: [260] },   // NEU: Klettern am Eiger, Edelweiss sammeln, Steinschlag ausweichen
-      { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🐄', '🐐', '🐕', '🦌', '🐑', '🐿️'], lys: [0.07] },
+      { id: 'matterhorn', kind: 'photo', scene: 'ch_matterhorn', stars: ['🐄', '🐐', '🐕', '🦌', '🐑', '🐿️'], lys: [0.07], lysImg: [0.6, 0.5] },   // Lys am Matterhorn (unter der Wunsch-Leiste)
     ],
   },
   italy: {

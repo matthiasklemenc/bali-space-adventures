@@ -2616,5 +2616,55 @@
   "hoehe": 300,
   "gruen": true,
   "anker_fuesse": true
+ },
+ "seller_ch": {
+  "bogen": "Schweiz/Verkäufer Schweiz.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 300,
+  "gruen": true,
+  "anker_fuesse": true
+ },
+ "kai_climb": {
+  "bogen": "Schweiz/Kai klettert 01.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 190,
+  "gruen": true,
+  "anker_fuesse": true
+ },
+ "rock_fall": {
+  "bogen": "Schweiz/Fallende Steine.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 90,
+  "gruen": true
+ },
+ "fondue_fork": {
+  "bogen": "Schweiz/Fonduegabel.png",
+  "bilder": [
+   1,
+   2,
+   3
+  ],
+  "hoehe": 330,
+  "gruen": true,
+  "ganz": true
  }
 }
