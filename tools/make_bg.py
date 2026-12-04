@@ -37,8 +37,8 @@ BG = {
     'it_rialto': '../Italien/Rialto Pizzastand.png',   # Bonus Pizzastand
     'it_venice': 'it_venice.png',
     'it_sanmarco': '../Italien/Markusplatz.png',
-    'it_rome': 'it_rome.png',
-    'it_etna': 'it_etna.png',
+    'it_rome': '../Italien/Kolosseum.png',   # Memory Rom
+    'it_etna': '../Italien/Ätna.png',   # Foto Ätna
     'eg_desert': 'eg_desert.png',
     'eg_pyramid': 'eg_pyramid.png',
     'eg_sphinx': 'eg_sphinx.png',

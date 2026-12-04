@@ -38,7 +38,7 @@ const COUNTRY_DEF = {
         good: [{ e: '🍅', sp: 'pizza_fall', f: 0 }, { e: '🧀', sp: 'pizza_fall', f: 1 }, { e: '🍄', sp: 'pizza_fall', f: 2 }, { e: '🫒', sp: 'pizza_fall', f: 3 }, { e: '🍖', sp: 'pizza_fall', f: 4 }, { e: '🌿', sp: 'pizza_fall', f: 5 }, { e: '🫑', sp: 'pizza_fall', f: 6 }], bad: [{ e: '🥾', sp: 'pizza_fall', f: 7 }, { e: '🧦', sp: 'pizza_fall', f: 8 }], badRate: 0.2 },   // Bild 'Pizza Zutaten fallend' (Emojis bis es da ist)
       { id: 'rome', kind: 'memory', scene: 'it_rome',
         cards: [{ e: '🍕', n: 'it_pizza' }, { e: '🍝', n: 'it_pasta' }, { e: '🍦', n: 'it_gelato' }, { e: '☕', n: 'it_espresso' }, { e: '🛶', n: 'it_gondola' }, { e: '🏛️', n: 'it_colosseum' }] },
-      { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦅', '🐐', '🦎', '🐕', '🐈', '🦊'], lys: [0.07] },
+      { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦊', '🐐', '🫏', '🐇', '🦔', '🦅'], starSprite: 'etna_animals', starFly: [5], starScale: [0.85, 1.05, 1.15, 0.6, 0.75, 1.05], lys: [0.07] },   // Rotfuchs, Girgentana-Ziege, Esel, Wildkaninchen, Stachelschwein, Mäusebussard (Bild 'Tiere Ätna')
     ],
   },
   egypt: {

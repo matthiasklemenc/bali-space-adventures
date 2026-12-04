@@ -171,6 +171,13 @@ for name,opt in cfg.items():
         def _fix(im):
             a=np.array(im).astype(int); a[...,1]=np.minimum(a[...,1],a[...,0]); soft=a[...,3]<220; a[soft,0]=255; a[soft,1]=np.maximum(a[soft,1],225); a[soft,2]=np.maximum(a[soft,2],130); return Image.fromarray(a.astype(np.uint8),'RGBA')
         fr=[(_fix(im),ax,b) for im,ax,b in fr]
+    if opt.get('entgruenen'):   # grünen Saum an feinen Rändern (Haare, Stacheln, Federn) entfernen: Grün nie stärker als Rot/Blau
+        def _desp(im):
+            a=np.array(im).astype(int); m=np.maximum(a[...,0],a[...,2]); spill=a[...,1]>m
+            a[...,1]=np.where(spill,m,a[...,1])
+            edge=(a[...,3]<250)|ndi.binary_dilation(a[...,3]<20,iterations=3)   # am Rand stärker: Grün höchstens Mitte von Rot und Blau (+10)
+            a[...,1]=np.where(edge,np.minimum(a[...,1],(a[...,0]+a[...,2])//2+10),a[...,1]); return Image.fromarray(a.astype(np.uint8),'RGBA')
+        fr=[(_desp(im),ax,b) for im,ax,b in fr]
     if opt.get('fluegel_hell'):   # durchsichtige Flügel auf Giftgrün (z. B. Biene): türkisen Schein heller und durchsichtiger machen
         def _wing(im):
             a=np.array(im).astype(float); r,g,b,al=a[...,0],a[...,1],a[...,2],a[...,3]

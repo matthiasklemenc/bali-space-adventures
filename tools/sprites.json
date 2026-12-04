@@ -2879,5 +2879,39 @@
   "gruen": true,
   "gruenstich": true,
   "_hinweis": "Masken-Musik (Markusplatz): 1-4 ruhig (rot, blau, gelb, lila), 5-8 dieselben singend + leuchtend"
+ },
+ "pizza_fall": {
+  "bogen": "Italien/Pizza Zutaten fallend.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "hoehe": 120,
+  "magenta": true,
+  "ganz": true,
+  "_hinweis": "Pizza-Auffangspiel: 1 Tomate, 2 Mozzarella, 3 Champignon, 4 Olive, 5 Salami, 6 Basilikum, 7 grüne Paprika (gut), 8 Schuh, 9 Socke (schlecht) – auf Magenta"
+ },
+ "etna_animals": {
+  "bogen": "Italien/Tiere Ätna.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "anker_fuesse": true,
+  "_hinweis": "Foto Ätna: 1 Rotfuchs, 2 Girgentana-Ziege, 3 Esel, 4 Wildkaninchen, 5 Stachelschwein, 6 Mäusebussard (fliegt)",
+  "entgruenen": true
  }
 }
