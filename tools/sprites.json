@@ -2913,5 +2913,117 @@
   "anker_fuesse": true,
   "_hinweis": "Foto Ätna: 1 Rotfuchs, 2 Girgentana-Ziege, 3 Esel, 4 Wildkaninchen, 5 Stachelschwein, 6 Mäusebussard (fliegt)",
   "entgruenen": true
+ },
+ "etna_fox": {
+  "bogen": "Italien/Fuchs läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": true,
+  "fps": 8,
+  "_hinweis": "Foto Ätna: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "etna_goat": {
+  "bogen": "Italien/Ziege läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": true,
+  "fps": 8,
+  "_hinweis": "Foto Ätna: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "etna_donkey": {
+  "bogen": "Italien/Esel läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": true,
+  "fps": 8,
+  "_hinweis": "Foto Ätna: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "etna_rabbit": {
+  "bogen": "Italien/Kaninchen hüpft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": true,
+  "fps": 7,
+  "_hinweis": "Foto Ätna: Laufbilder (countries.js starAnim)"
+ },
+ "etna_porcupine": {
+  "bogen": "Italien/Stachelschwein läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 2,
+  "fps": 9,
+  "_hinweis": "Foto Ätna: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "etna_buzzard": {
+  "bogen": "Italien/Bussard fliegt.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": true,
+  "fps": 7,
+  "_hinweis": "Foto Ätna: Flügelschlag (countries.js starAnim)"
  }
 }

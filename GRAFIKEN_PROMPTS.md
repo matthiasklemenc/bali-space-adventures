@@ -865,3 +865,35 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 6, der Mäusebussard), gleiche Farben, gleiches Fell, gleiche Grösse. Der Mäusebussard fliegt nach rechts, von der Seite gesehen, ganz zu sehen. Der Körper bleibt in allen Bildern an derselben Stelle. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und ist auf derselben Höhe, nur die Flügel bewegen sich: 1. Flügel ganz oben, 2. Flügel waagrecht ausgebreitet, 3. Flügel ganz unten, 4. Flügel wieder waagrecht. Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
 ```
+
+**H18–H23: Matterhorn-Tiere mit Laufbildern / Flügelschlag** – für jedes Tier ein eigenes Sprite-Sheet, in `Game Assets\Schweiz\` speichern. **`Schweiz\Tiere Matterhorn.png` jedes Mal mit hochladen**, damit die Tiere gleich aussehen. Das Spiel nimmt die Laufbilder automatisch (countries.js starAnim).
+
+**H18 `Murmeltier läuft.png`** (Sprite-Sheet, `alp_marmot`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 1, das Murmeltier), gleiche Farben, gleiches Fell, gleiche Grösse. Das Murmeltier watschelt gemütlich auf allen vier Pfoten nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die kurzen Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras, kein Schnee. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**H19 `Steinbock läuft.png`** (Sprite-Sheet, `alp_ibex`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 2, der Steinbock mit den grossen gebogenen Hörnern), gleiche Farben, gleiches Fell, gleiche Grösse. Der Steinbock läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras, kein Schnee. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**H20 `Gämse läuft.png`** (Sprite-Sheet, `alp_chamois`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 3, die Gämse), gleiche Farben, gleiches Fell, gleiche Grösse. Die Gämse läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras, kein Schnee. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**H21 `Schaf läuft.png`** (Sprite-Sheet, `alp_sheep`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 4, das Schwarznasenschaf), gleiche Farben, gleiches Fell, gleiche Grösse. Das Schaf läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras, kein Schnee. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**H22 `Kuh läuft.png`** (Sprite-Sheet, `alp_cow`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 5, die Kuh), gleiche Farben, gleiches Fell, gleiche Glocke, gleiche Grösse. Die Kuh läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen, die Glocke am Hals bleibt dran. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras, kein Schnee. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**H23 `Bartgeier fliegt.png`** (Sprite-Sheet, `alp_vulture`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Vogel wie auf dem hochgeladenen Bild (Bild 6, der Bartgeier), gleiche Farben, gleiches Gefieder, gleiche Grösse. Der Bartgeier fliegt nach rechts, von der Seite gesehen, ganz zu sehen. Der Körper bleibt in allen Bildern an derselben Stelle. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Der Vogel ist in allen 4 Bildern gleich gross und auf derselben Höhe, nur die Flügel bewegen sich: 1. Flügel ganz oben, 2. Flügel waagrecht ausgebreitet, 3. Flügel ganz unten, 4. Flügel wieder waagrecht. Kein Boden, kein Gras, kein Schnee. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Vogel darf kein Grün vorkommen.
+```
