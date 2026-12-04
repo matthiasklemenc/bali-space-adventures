@@ -3025,5 +3025,118 @@
   "entgruenen": true,
   "fps": 7,
   "_hinweis": "Foto Ätna: Flügelschlag (countries.js starAnim)"
+ },
+ "alp_marmot": {
+  "bogen": "Schweiz/Murmeltier läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 1,
+  "fps": 9,
+  "_hinweis": "Foto Matterhorn: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "alp_ibex": {
+  "bogen": "Schweiz/Steinbock läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 1,
+  "fps": 8,
+  "_hinweis": "Foto Matterhorn: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "alp_chamois": {
+  "bogen": "Schweiz/Gämse läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 1,
+  "fps": 8,
+  "_hinweis": "Foto Matterhorn: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "alp_sheep": {
+  "bogen": "Schweiz/Schaf läuft.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 2,
+  "fps": 8,
+  "_hinweis": "Foto Matterhorn: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "alp_cow": {
+  "bogen": "Schweiz/Kuh läuft 02.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 1,
+  "fps": 7,
+  "_hinweis": "Foto Matterhorn: Laufbilder (countries.js starAnim)",
+  "anker_fuesse": true
+ },
+ "alp_vulture": {
+  "bogen": "Schweiz/Bartgeier fliegt.png",
+  "raster": [
+   4,
+   1
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "hoehe": 160,
+  "gruen": true,
+  "entgruenen": 1,
+  "fps": 6,
+  "_hinweis": "Foto Matterhorn: Flügelschlag (countries.js starAnim)"
  }
 }
