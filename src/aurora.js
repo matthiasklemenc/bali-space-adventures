@@ -283,7 +283,7 @@ const AuroraFlight = (function () {
   function finishFly() {
     running = false; cancelAnimationFrame(raf); releaseAll(); Lys.hide();
     const all = S.sparks.length, p = prog('norway', 'aurora'), r = rating(S.got, all);
-    const isBest = !p.sparks || S.got > p.sparks;
+    const isBest = S.got > 0 && (!p.sparks || S.got > p.sparks);   // 0 Funken = nie ein Rekord
     if (isBest) p.sparks = S.got; p.rating = Math.max(p.rating || 0, r); store();
     dialog(`<div class="panel" style="text-align:center"><h2 style="text-shadow:none">${esc(t('finish'))}</h2>
       <div class="stars3">${'<b>★</b>'.repeat(r) + '★'.repeat(3 - r)}</div>

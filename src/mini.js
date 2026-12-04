@@ -432,9 +432,9 @@ const Mini = (function () {
       for (const c of S.coinsShown) if (!coinTaken(c.id)) drawCoin(c.x, c.y + Math.sin(now / 300 + c.x) * 6, now, 44, 'coin', c.x);
       const s = S.walker;
       if (s) {
-        const bob = Math.abs(Math.sin(s.t * 6)) * 10, wave = Math.sin(s.t * 4) * 0.15;
+        const anim = starAnimOf(s.i), bob = anim ? 0 : Math.abs(Math.sin(s.t * 6)) * 10, wave = anim ? 0 : Math.sin(s.t * 4) * 0.15;   // mit Laufbildern kein Hüpfen/Wackeln
         ctx.save(); const g = ctx.createRadialGradient(s.x, 600, 10, s.x, 600, 160); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(s.x - 170, 420, 340, 240); ctx.restore();
-        starArt(s.i, s.e, s.x, 615 - bob - (D.starFly && D.starFly.includes(s.i) ? 70 + Math.sin(s.t * 3) * 15 : 0), D.starSize || 150, wave, s.dir < 0);   // starFly = diese fliegen (z. B. Bartgeier) if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
+        starArt(s.i, s.e, s.x, 615 - bob - (D.starFly && D.starFly.includes(s.i) ? 70 + Math.sin(s.t * 3) * 15 : 0), D.starSize || 150, wave, s.dir < 0, s.t);   // starFly = diese fliegen (z. B. Bartgeier) if (D.shades) emoji('🕶️', s.x + 6, 530 - bob, 50);
       }
       if (S.grabDx !== undefined) { grab(S.grabDx); S.grabDx = undefined; }   // Foto aufnehmen, bevor Sucher, Leiste und Blitz darüber kommen
       lysImgOr(D.lys ? D.lys[0] * VW : VW * 0.07, 560, 76);
@@ -465,9 +465,15 @@ const Mini = (function () {
     },
   };
   // Star/Tier zeichnen: echtes Bild aus D.starSprite (Bild Nummer i, schaut nach rechts), sonst das Emoji
-  function starArt(i, e, x, y, size, rot, flip) {
-    const A = D.starSprite && IMG[D.starSprite], f = A && A.frames[i];
-    if (f) { const sc = size * (D.starScale && D.starScale[i] || 1) / Math.max(f.h, f.w * 0.6); ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot * 0.4); drawSprite(f, 0, 0, flip, ctx.globalAlpha, sc); ctx.restore(); return; }
+  // D.starAnim = ['etna_fox', …]: eigenes Sprite-Sheet je Tier (Laufbilder / Flügelschlag) – wird benutzt, sobald es da ist
+  function starAnimOf(i) { const n = D.starAnim && D.starAnim[i], B = n && IMG[n]; return B && B.frames && B.frames.length ? B : null; }
+  function starFrame(i, t) {   // { f = Bild jetzt, b = Bild für die Grösse (immer Bild 1, damit nichts pumpt) }
+    const B = starAnimOf(i); if (B) return { f: B.frames[Math.floor((t || 0) * (B.fps || 8)) % B.frames.length], b: B.frames[0] };
+    const A = D.starSprite && IMG[D.starSprite], f = A && A.frames[i]; return f ? { f, b: f } : null;
+  }
+  function starArt(i, e, x, y, size, rot, flip, t) {
+    const F = starFrame(i, t), f = F && F.f;
+    if (f) { const sc = size * (D.starScale && D.starScale[i] || 1) / Math.max(F.b.h, F.b.w * 0.6); ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot * 0.4); drawSprite(f, 0, 0, flip, ctx.globalAlpha, sc); ctx.restore(); return; }
     emoji(e, x, y, size, rot);
   }
   function drawWant(now) {   // Leiste oben: die 3 Wunsch-Stars; der mit dem goldenen Rahmen ist jetzt dran, erledigte bekommen ✓
@@ -501,8 +507,8 @@ const Mini = (function () {
     const v = [VW / 2 - 150, 380 + (280 - 187.5) / 2, 300, 187.5], parts = [];
     const img = bgImage(D.scene);
     if (img && img.naturalWidth) { const sc = VH / img.naturalHeight, tw = img.naturalWidth * sc, m = BG_FOCUS[D.scene] || 0.5, off = tw > VW ? Math.max(0, Math.min(tw - VW, tw * m - VW / 2)) : (tw - VW) / 2; parts.push({ src: 'assets/bg/' + D.scene + '.jpg', x: -off, y: 0, w: tw, h: VH }); }
-    const y = 615 - (D.starFly && D.starFly.includes(s.i) ? 70 : 0), size = D.starSize || 150, A = D.starSprite && IMG[D.starSprite], f = A && A.frames[s.i];
-    if (f) { const sc = size * (D.starScale && D.starScale[s.i] || 1) / Math.max(f.h, f.w * 0.6); parts.push({ src: f.img.getAttribute('src'), cx: s.x, ax: f.ax, w: f.w * sc, h: f.h * sc, yb: y, flip: s.dir < 0 }); }
+    const y = 615 - (D.starFly && D.starFly.includes(s.i) ? 70 : 0), size = D.starSize || 150, F = starFrame(s.i, s.t), f = F && F.f;
+    if (f) { const sc = size * (D.starScale && D.starScale[s.i] || 1) / Math.max(F.b.h, F.b.w * 0.6); parts.push({ src: f.img.getAttribute('src'), cx: s.x, ax: f.ax, w: f.w * sc, h: f.h * sc, yb: y, flip: s.dir < 0 }); }
     else parts.push({ emo: s.e, x: s.x, y, size });
     return { v, parts };
   }
@@ -1508,7 +1514,7 @@ const Mini = (function () {
     if (S.over) return; S.over = true; releaseAll(); Lys.hide();
     const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
     const bk = mem ? memBestKey(S.total * 2) : 'best';
-    const val = mem ? S.tries : S.score, better = mem ? !p[bk] || val < p[bk] : !p.best || val > p.best;
+    const val = mem ? S.tries : S.score, better = mem ? !p[bk] || val < p[bk] : val > 0 && (!p.best || val > p.best);   // 0 Punkte = nie ein Rekord
     if (better) p[bk] = val; p.rating = Math.max(p.rating || 0, r);
     store(); SFX.win();
     setTimeout(() => {

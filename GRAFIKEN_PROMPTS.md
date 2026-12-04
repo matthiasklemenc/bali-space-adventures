@@ -746,7 +746,7 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 
 ---
 
-## I – Italien (VORSCHLAG, erst nach Entscheidung machen) – speichern in `Game Assets\Italien\`
+## I – Italien – speichern in `Game Assets\Italien\`
 
 **I1 `Kanal Venedig von oben.png`** (`it_canal`, Gondel-Spiel)
 ```
@@ -832,4 +832,36 @@ Motiv: Der Vulkan Ätna auf Sizilien, gross im Hintergrund, mit Schnee auf der S
 **I14 `Tiere Ätna.png`** (Sprite-Sheet, freiwillig – Tiere nicht online geprüft)
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 6 echte Tiere aus Sizilien, jedes einzeln, ganz zu sehen, von der Seite, schaut nach rechts, freundlich, natürlich gezeichnet (keine Fantasietiere). 6 Bilder in 2 Reihen zu je 3, gleich gross, mit viel Abstand dazwischen: 1. ein Rotfuchs, 2. eine Girgentana-Ziege (weisses Fell, lange, korkenzieherartig gedrehte Hörner), 3. ein grauer sizilianischer Esel, 4. ein Wildkaninchen, 5. ein Stachelschwein mit aufgestellten schwarz-weissen Stacheln, 6. ein Mäusebussard mit ausgebreiteten Flügeln im Flug. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Tieren darf kein Grün vorkommen.
+```
+
+**I15–I20: Ätna-Tiere mit Laufbildern / Flügelschlag** – für jedes Tier ein eigenes Sprite-Sheet. **`Italien\Tiere Ätna.png` jedes Mal mit hochladen**, damit die Tiere gleich aussehen. Das Spiel nimmt die Laufbilder automatisch, sobald sie eingebaut sind (countries.js starAnim).
+
+**I15 `Fuchs läuft.png`** (Sprite-Sheet, `etna_fox`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 1, der Rotfuchs), gleiche Farben, gleiches Fell, gleiche Grösse. Der Rotfuchs läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**I16 `Ziege läuft.png`** (Sprite-Sheet, `etna_goat`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 2, die weisse Ziege mit den gedrehten Hörnern), gleiche Farben, gleiches Fell, gleiche Grösse. Die Ziege läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**I17 `Esel läuft.png`** (Sprite-Sheet, `etna_donkey`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 3, der graue Esel), gleiche Farben, gleiches Fell, gleiche Grösse. Der Esel läuft gemütlich nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**I18 `Kaninchen hüpft.png`** (Sprite-Sheet, `etna_rabbit`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 4, das Wildkaninchen), gleiche Farben, gleiches Fell, gleiche Grösse. Das Kaninchen hüpft nach rechts, von der Seite gesehen, ganz zu sehen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die Beine und der Körper bewegen sich: 1. sitzt geduckt, bereit zum Absprung, 2. stösst sich mit den Hinterbeinen ab, Körper gestreckt, 3. in der Luft, ganz lang gestreckt, Vorderpfoten nach vorne, 4. landet auf den Vorderpfoten, Hinterbeine kommen nach. Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**I19 `Stachelschwein läuft.png`** (Sprite-Sheet, `etna_porcupine`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 5, das Stachelschwein), gleiche Farben, gleiches Fell, gleiche Grösse. Das Stachelschwein trippelt nach rechts, von der Seite gesehen, ganz zu sehen, die Stacheln bleiben gleich. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und steht auf derselben Höhe (die Füsse auf derselben Linie), nur die kurzen Beine bewegen sich: 1. linkes Vorderbein und rechtes Hinterbein vorne, 2. alle Beine unter dem Körper (Mitte), 3. rechtes Vorderbein und linkes Hinterbein vorne, 4. alle Beine unter dem Körper (Mitte). Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
+```
+
+**I20 `Bussard fliegt.png`** (Sprite-Sheet, `etna_buzzard`)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau dasselbe Tier wie auf dem hochgeladenen Bild (Bild 6, der Mäusebussard), gleiche Farben, gleiches Fell, gleiche Grösse. Der Mäusebussard fliegt nach rechts, von der Seite gesehen, ganz zu sehen. Der Körper bleibt in allen Bildern an derselben Stelle. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand. Das Tier ist in allen 4 Bildern gleich gross und ist auf derselben Höhe, nur die Flügel bewegen sich: 1. Flügel ganz oben, 2. Flügel waagrecht ausgebreitet, 3. Flügel ganz unten, 4. Flügel wieder waagrecht. Kein Boden, kein Gras. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. Im Tier darf kein Grün vorkommen.
 ```
