@@ -787,9 +787,9 @@ Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixa
 Motiv: Eine gemütliche italienische Pizzeria in Rom. Hinten ein grosser gemauerter Holzofen mit Feuer, Regale mit Tomatendosen, Olivenöl-Flaschen und Mehlsäcken, Knoblauchzöpfe an der Wand, ein Fenster mit Blick auf das Kolosseum. Warmes Licht. Die obere Bildhälfte ist eher ruhig (dort fallen später Sachen herunter).
 ```
 
-**I8 `Pizza Zutaten fallend.png`** (Sprite-Sheet, `pizza_fall`)
+**I8 `Pizza Zutaten fallend.png`** (Sprite-Sheet, `pizza_fall`, **MAGENTA**, damit grünes Gemüse möglich ist)
 ```
-Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 7 Dinge, jedes einzeln, ganz zu sehen, etwa gleich gross, nebeneinander in einer Reihe mit viel Abstand: 1. eine reife rote Tomate ohne grünen Stiel, 2. eine weisse Mozzarella-Kugel, 3. ein brauner Champignon, 4. eine glänzende schwarze Olive, 5. ein Stück Salami (Wurstende mit Anschnitt), 6. ein alter, schmutziger Wanderschuh, 7. eine bunt geringelte Socke mit Loch. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Grün vorkommen.
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 9 Dinge, jedes einzeln, ganz zu sehen, etwa gleich gross, nebeneinander in einer Reihe mit viel Abstand: 1. eine reife rote Tomate mit kleinem grünem Stiel, 2. eine weisse Mozzarella-Kugel, 3. ein brauner Champignon, 4. eine glänzende schwarze Olive, 5. ein Stück Salami (Wurstende mit Anschnitt), 6. ein Zweig frisches grünes Basilikum mit 3–4 Blättern, 7. eine glänzende grüne Paprika, 8. ein alter, schmutziger Wanderschuh, 9. eine bunt geringelte Socke mit Loch. Hintergrund: einfarbig knallpink / Magenta (#FF00FF), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Pink und kein Lila vorkommen.
 ```
 
 **I9 `Rialto Pizzastand.png`** (`it_rialto`, Bonus Pizzastand)
@@ -799,7 +799,7 @@ Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixa
 Motiv: Hinten die berühmte weisse Rialtobrücke aus Stein über den Canal Grande in Venedig, mit Gondeln auf dem Wasser und bunten Häusern, blauer Himmel. Ganz vorne ein kleiner Pizzastand aus Holz mit rot-weiss gestreiftem Sonnendach: eine hölzerne Theke geht über das untere Viertel des Bildes. Rechts auf der Theke steht ein runder gemauerter Steinofen mit offener Öffnung und leuchtendem Feuer darin. Die Mitte der Theke ist frei (dort liegt später die Pizza), links vor dem Stand ist Platz für einen Gast. Oben links ist der Himmel ruhig (dort kommt später eine Sprechblase hin).
 ```
 
-**I10 `Pizza Zutaten von oben.png`** (Sprite-Sheet, `pizza_items`)
+**I10 `Pizza Zutaten von oben.png`** (Sprite-Sheet, `pizza_items`) – erledigt (auf Magenta gemacht, mit Basilikum: 1 Teig, 2 Tomatensauce, 3 Mozzarella, 4 Salami, 5 Pilze, 6 Oliven, 7 Basilikum, 8 Mais)
 ```
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Alles genau von oben gesehen, jedes Ding einzeln, nebeneinander in einer Reihe mit viel Abstand: 1. ein runder, roher Pizzateig (gross), 2. ein kleines Schälchen mit Tomatensauce, 3. eine Scheibe Mozzarella, 4. eine Scheibe Salami, 5. eine Scheibe Champignon, 6. eine Scheibe schwarze Olive (Ring), 7. ein kleines Häufchen gelbe Maiskörner. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Dingen darf kein Grün vorkommen.
 ```
@@ -814,3 +814,22 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 - I10 `Pizza Zutaten von oben.png`: jetzt auf MAGENTA (#FF00FF), 8 Dinge: Teig, Tomatensauce, Mozzarella, Salami (kräftig rot), Champignon, schwarze Olive, Basilikumblatt (grün!), Mais. sprites.json: "magenta": true.
 - I12 `Kai Pizzabäcker.png` (`kai_pizza`, Charactersheet mit hochladen): Kochmütze + Schürze, von der Hüfte aufwärts, 6 Bilder: steht/lächelt, belegt, schiebt mit Pizzaschaufel in den Ofen, holt Pizza heraus, gibt Pizza nach vorne, jubelt. Giftgrün.
 - Speisekarte im Spiel: Marinara, Margherita, Salami, Funghi, Salami-Funghi, Pizza Venezia, Pizza Kai.
+
+**I12 `Kolosseum.png`** (`it_rome`, Memory Rom – Bild steht still)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Keine Personen, keine Tiere, keine Schrift, keine Buchstaben.
+
+Motiv: Das Kolosseum in Rom an einem sonnigen Tag, gross in der Mitte, mit seinen vielen Bögen in warmem, goldbraunem Stein. Links und rechts hohe, schlanke Zypressen und Pinien, ein paar alte Säulen und Steinreste vom Forum Romanum, blauer Himmel mit kleinen weissen Wolken. Unten ein heller, flacher Platz aus alten Pflastersteinen. Freundliche, warme Farben.
+```
+
+**I13 `Ätna.png`** (`it_etna`, Foto-Spiel – Bild steht still)
+```
+Erstelle ein Hintergrundbild im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar), passend zu einem Weltraum- und Reise-Abenteuer für Kinder. Sehr breites Querformat (etwa 3:1). Es ist der Hintergrund für ein seitliches Kinderspiel: Im untersten Achtel des Bildes ist ein flacher, freier Boden, auf dem die Spielfigur läuft – dort steht nichts im Weg. Keine Personen, keine Tiere, keine Schrift, keine Buchstaben.
+
+Motiv: Der Vulkan Ätna auf Sizilien, gross im Hintergrund, mit Schnee auf der Spitze und einer kleinen, friedlichen weissen Rauchwolke (kein Feuer, keine Lava). Davor grüne Hügel mit Zitronen- und Orangenbäumen, Weinreben und ein kleines Dorf mit hellen Häusern und roten Dächern. Blauer Himmel. Unten eine flache Wiese mit ein paar gelben Blumen.
+```
+
+**I14 `Tiere Ätna.png`** (Sprite-Sheet, freiwillig – Tiere nicht online geprüft)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). 6 echte Tiere aus Sizilien, jedes einzeln, ganz zu sehen, von der Seite, schaut nach rechts, freundlich, natürlich gezeichnet (keine Fantasietiere). 6 Bilder in 2 Reihen zu je 3, gleich gross, mit viel Abstand dazwischen: 1. ein Rotfuchs, 2. eine Girgentana-Ziege (weisses Fell, lange, korkenzieherartig gedrehte Hörner), 3. ein grauer sizilianischer Esel, 4. ein Wildkaninchen, 5. ein Stachelschwein mit aufgestellten schwarz-weissen Stacheln, 6. ein Mäusebussard mit ausgebreiteten Flügeln im Flug. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Keine Schrift, keine Schatten. In den Tieren darf kein Grün vorkommen.
+```

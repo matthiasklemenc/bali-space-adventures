@@ -35,7 +35,7 @@ const COUNTRY_DEF = {
       { id: 'gondola', kind: 'gondola', scene: 'it_canal', length: 9000, speed: 260 },   // NEU: Gondel steuern in Venedig (von oben)
       { id: 'masks', kind: 'masks', scene: 'it_sanmarco', r: [4, 7], lysImg: [0.485, 0.39] },   // NEU: Masken-Musik (Melodie nachspielen), Lys im Glockenturm
       { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 30, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
-        good: [{ e: '🍅', sp: 'pizza_fall', f: 0 }, { e: '🧀', sp: 'pizza_fall', f: 1 }, { e: '🍄', sp: 'pizza_fall', f: 2 }, { e: '🫒', sp: 'pizza_fall', f: 3 }, { e: '🍖', sp: 'pizza_fall', f: 4 }], bad: [{ e: '🥾', sp: 'pizza_fall', f: 5 }, { e: '🧦', sp: 'pizza_fall', f: 6 }], badRate: 0.2 },   // Bild 'Pizza Zutaten fallend' (Emojis bis es da ist)
+        good: [{ e: '🍅', sp: 'pizza_fall', f: 0 }, { e: '🧀', sp: 'pizza_fall', f: 1 }, { e: '🍄', sp: 'pizza_fall', f: 2 }, { e: '🫒', sp: 'pizza_fall', f: 3 }, { e: '🍖', sp: 'pizza_fall', f: 4 }, { e: '🌿', sp: 'pizza_fall', f: 5 }, { e: '🫑', sp: 'pizza_fall', f: 6 }], bad: [{ e: '🥾', sp: 'pizza_fall', f: 7 }, { e: '🧦', sp: 'pizza_fall', f: 8 }], badRate: 0.2 },   // Bild 'Pizza Zutaten fallend' (Emojis bis es da ist)
       { id: 'rome', kind: 'memory', scene: 'it_rome',
         cards: [{ e: '🍕', n: 'it_pizza' }, { e: '🍝', n: 'it_pasta' }, { e: '🍦', n: 'it_gelato' }, { e: '☕', n: 'it_espresso' }, { e: '🛶', n: 'it_gondola' }, { e: '🏛️', n: 'it_colosseum' }] },
       { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦅', '🐐', '🦎', '🐕', '🐈', '🦊'], lys: [0.07] },
@@ -141,7 +141,8 @@ const Country = (function () {
     const names = t(id + 'Sections');
     byId('cTiles').innerHTML = def.sections.map((s, n) => {
       const p = (SAVE.progress[id] || {})[s.id] || {};
-      const sub = p.best !== undefined ? (s.kind === 'memory' ? `🔁 ${p.best}` : `${t('points')}: ${p.best}`) : '';
+      const mn = [6, 8, 12].includes(SAVE.memCards) ? SAVE.memCards : 12, mb = p[mn === 12 ? 'best' : 'best' + mn];   // Memory: Rekord für die zuletzt gewählte Kartenzahl
+      const sub = s.kind === 'memory' ? (mb !== undefined ? `🔁 ${mb} · 🃏 ${mn}` : '') : p.best !== undefined ? `${t('points')}: ${p.best}` : '';
       return `<button class="tile sect" data-n="${n}"><span class="num">${n + 1}</span>
         ${p.rating ? `<span class="st">${'★'.repeat(p.rating)}</span>` : ''}
         <span class="t">${esc(names[n])}</span><span class="s">${esc(sub)}</span></button>`;

@@ -13,7 +13,7 @@ Object.assign(TEXT.de, {
   story7: '… steigt ein, schnallt sich an und startet die Motoren.',
   story8: 'Und los geht es – ab zum Planeten Erde!',
   story9: 'Die Erde nennt man auch den blauen Planeten. Wusstest du, dass etwa 71 Prozent der Erde mit Wasser bedeckt sind? Wähle auf der Reisekarte, wohin du zuerst fliegst!',
-  points: 'Punkte', tries: 'Versuche', combo: 'Bonus!', poopHit: 'Igitt! −1', poopSlip: 'Ausgerutscht! −1',
+  points: 'Punkte', tries: 'Versuche', memCards: 'Mit wie vielen Karten willst du spielen?', combo: 'Bonus!', poopHit: 'Igitt! −1', poopSlip: 'Ausgerutscht! −1',
   photoPerfect: 'Super Foto!', photoOk: 'Gutes Foto!', photoMiss: 'Daneben!', photoWrong: 'Falsch! −1', photoPick: 'Welches Foto soll ins Fotoalbum für Abu? Tipp es an!', photoOld: 'Bisheriges Foto', photoAlbum: 'Dieses Foto kommt ins Fotoalbum für Abu.',
   food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Hummer', food_fish: 'Fisch', food_cake: 'Törtchen',
 
@@ -64,7 +64,7 @@ Object.assign(TEXT.en, {
   story7: '… climbs in, buckles up and starts the engines.',
   story8: 'And off we go – to Planet Earth!',
   story9: 'Earth is also called the Blue Planet. Did you know that about 71 percent of the Earth is covered with water? Choose on the travel map where you want to fly first!',
-  points: 'Points', tries: 'Tries', combo: 'Bonus!', poopHit: 'Yuck! −1', poopSlip: 'Slipped! −1',
+  points: 'Points', tries: 'Tries', memCards: 'How many cards do you want to play with?', combo: 'Bonus!', poopHit: 'Yuck! −1', poopSlip: 'Slipped! −1',
   photoPerfect: 'Super photo!', photoOk: 'Good photo!', photoMiss: 'Missed!', photoWrong: 'Wrong one! −1', photoPick: 'Which photo should go into the photo album for Abu? Tap it!', photoOld: 'Current photo', photoAlbum: 'This photo goes into the photo album for Abu.',
   food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Lobster', food_fish: 'Fish', food_cake: 'Pastry',
 
@@ -115,7 +115,7 @@ Object.assign(TEXT.es, {
   story7: '… sube, se abrocha el cinturón y enciende los motores.',
   story8: '¡Y nos vamos al planeta Tierra!',
   story9: 'A la Tierra también la llaman el planeta azul. ¿Sabías que cerca del 71 por ciento de la Tierra está cubierta de agua? ¡Elige en el mapa de viaje a dónde quieres volar primero!',
-  points: 'Puntos', tries: 'Intentos', combo: '¡Bono!', poopHit: '¡Puaj! −1', poopSlip: '¡Resbalón! −1',
+  points: 'Puntos', tries: 'Intentos', memCards: '¿Con cuántas cartas quieres jugar?', combo: '¡Bono!', poopHit: '¡Puaj! −1', poopSlip: '¡Resbalón! −1',
   photoPerfect: '¡Foto genial!', photoOk: '¡Buena foto!', photoMiss: '¡Fallaste!', photoWrong: '¡Ese no! −1', photoPick: '¿Qué foto va al álbum de fotos para Abu? ¡Tócala!', photoOld: 'Foto actual', photoAlbum: 'Esta foto va al álbum de fotos para Abu.',
   food_crepe: 'Crepa', food_croissant: 'Cruasán', food_baguette: 'Baguette', food_lobster: 'Langosta', food_fish: 'Pescado', food_cake: 'Pastelito',
 

@@ -852,7 +852,7 @@ Object.assign(TEXT.de, {
   story7: '… steigt ein, schnallt sich an und startet die Motoren.',
   story8: 'Und los geht es – ab zum Planeten Erde!',
   story9: 'Die Erde nennt man auch den blauen Planeten. Wusstest du, dass etwa 71 Prozent der Erde mit Wasser bedeckt sind? Wähle auf der Reisekarte, wohin du zuerst fliegst!',
-  points: 'Punkte', tries: 'Versuche', combo: 'Bonus!', poopHit: 'Igitt! −1', poopSlip: 'Ausgerutscht! −1',
+  points: 'Punkte', tries: 'Versuche', memCards: 'Mit wie vielen Karten willst du spielen?', combo: 'Bonus!', poopHit: 'Igitt! −1', poopSlip: 'Ausgerutscht! −1',
   photoPerfect: 'Super Foto!', photoOk: 'Gutes Foto!', photoMiss: 'Daneben!', photoWrong: 'Falsch! −1', photoPick: 'Welches Foto soll ins Fotoalbum für Abu? Tipp es an!', photoOld: 'Bisheriges Foto', photoAlbum: 'Dieses Foto kommt ins Fotoalbum für Abu.',
   food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Hummer', food_fish: 'Fisch', food_cake: 'Törtchen',
 
@@ -903,7 +903,7 @@ Object.assign(TEXT.en, {
   story7: '… climbs in, buckles up and starts the engines.',
   story8: 'And off we go – to Planet Earth!',
   story9: 'Earth is also called the Blue Planet. Did you know that about 71 percent of the Earth is covered with water? Choose on the travel map where you want to fly first!',
-  points: 'Points', tries: 'Tries', combo: 'Bonus!', poopHit: 'Yuck! −1', poopSlip: 'Slipped! −1',
+  points: 'Points', tries: 'Tries', memCards: 'How many cards do you want to play with?', combo: 'Bonus!', poopHit: 'Yuck! −1', poopSlip: 'Slipped! −1',
   photoPerfect: 'Super photo!', photoOk: 'Good photo!', photoMiss: 'Missed!', photoWrong: 'Wrong one! −1', photoPick: 'Which photo should go into the photo album for Abu? Tap it!', photoOld: 'Current photo', photoAlbum: 'This photo goes into the photo album for Abu.',
   food_crepe: 'Crêpe', food_croissant: 'Croissant', food_baguette: 'Baguette', food_lobster: 'Lobster', food_fish: 'Fish', food_cake: 'Pastry',
 
@@ -954,7 +954,7 @@ Object.assign(TEXT.es, {
   story7: '… sube, se abrocha el cinturón y enciende los motores.',
   story8: '¡Y nos vamos al planeta Tierra!',
   story9: 'A la Tierra también la llaman el planeta azul. ¿Sabías que cerca del 71 por ciento de la Tierra está cubierta de agua? ¡Elige en el mapa de viaje a dónde quieres volar primero!',
-  points: 'Puntos', tries: 'Intentos', combo: '¡Bono!', poopHit: '¡Puaj! −1', poopSlip: '¡Resbalón! −1',
+  points: 'Puntos', tries: 'Intentos', memCards: '¿Con cuántas cartas quieres jugar?', combo: '¡Bono!', poopHit: '¡Puaj! −1', poopSlip: '¡Resbalón! −1',
   photoPerfect: '¡Foto genial!', photoOk: '¡Buena foto!', photoMiss: '¡Fallaste!', photoWrong: '¡Ese no! −1', photoPick: '¿Qué foto va al álbum de fotos para Abu? ¡Tócala!', photoOld: 'Foto actual', photoAlbum: 'Esta foto va al álbum de fotos para Abu.',
   food_crepe: 'Crepa', food_croissant: 'Cruasán', food_baguette: 'Baguette', food_lobster: 'Langosta', food_fish: 'Pescado', food_cake: 'Pastelito',
 
@@ -4580,7 +4580,8 @@ const Mini = (function () {
   const memory = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
     setup() {
-      const pairs = D.cards.slice(0, 6); S.cards = pairs.concat(pairs).map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+      const n = memN(); S.cols = n === 6 ? 3 : 4; S.rows = n === 12 ? 3 : 2;   // Kartenzahl wählt das Kind im Start-Fenster (6 · 8 · 12)
+      const pairs = D.cards.slice().sort(() => Math.random() - 0.5).slice(0, n / 2); S.cards = pairs.concat(pairs).map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
       S.open = []; S.found = 0; S.tries = 0; S.lock = false; S.total = pairs.length;
       const box = byId('memGrid'); box.innerHTML = S.cards.map((x, i) => `<button class="mcard" data-i="${i}"><span class="back">?</span><span class="front"><b>${x.c.e}</b><i>${esc(t(x.c.n))}</i></span></button>`).join('');
       box.querySelectorAll('.mcard').forEach(b => b.addEventListener('click', () => flip(+b.dataset.i, b)));
@@ -4603,15 +4604,17 @@ const Mini = (function () {
     S.tries++; const [a, c] = S.open; S.open = [];
     if (S.cards[a.i].c.e === S.cards[c.i].c.e) {
       S.found++; a.b.classList.add('ok'); c.b.classList.add('ok'); SFX.right(); speak(t(S.cards[a.i].c.n), true);
-      const id = coinId(S.found - 1); if (S.found <= COINS && takeCoin(id, 1)) refreshWallet();
+      for (let j = 0; j < COINS; j++) if (!coinTaken(coinId(j))) { if (takeCoin(coinId(j), 1)) refreshWallet(); break; }   // nächste noch nicht gefundene Münze (auch mit wenig Karten kommt man so zu allen 5)
       if (S.found === S.total) setTimeout(finish, 900);
     } else { S.lock = true; setTimeout(() => { a.b.classList.remove('up'); c.b.classList.remove('up'); S.lock = false; }, 900); }
   }
+  function memN() { return [6, 8, 12].includes(SAVE.memCards) ? SAVE.memCards : 12; }
+  function memBestKey(n) { return n === 12 ? 'best' : 'best' + n; }   // Rekord je Kartenzahl (12 Karten = alter Rekord)
   function layoutMem() {
     const box = byId('memGrid'); if (!box.classList.contains('on')) return;
-    const top = 64, side = 12, right = 120, bottom = 10, W = innerWidth - side - right, H = innerHeight - top - bottom, cols = 4, rows = 3, gap = 8;
+    const top = 64, side = 12, right = 120, bottom = 10, W = innerWidth - side - right, H = innerHeight - top - bottom, cols = S.cols || 4, rows = S.rows || 3, gap = 8;
     const cw = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) * 0.8);
-    box.style.cssText = `left:${side + (W - (cw * cols + gap * (cols - 1))) / 2}px;top:${top}px;width:${cw * cols + gap * (cols - 1)}px;--cw:${cw}px;--ch:${cw / 0.8}px`;
+    box.style.cssText = `left:${side + (W - (cw * cols + gap * (cols - 1))) / 2}px;top:${top}px;width:${cw * cols + gap * (cols - 1)}px;--cw:${cw}px;--ch:${cw / 0.8}px;grid-template-columns:repeat(${cols},var(--cw))`;
   }
   addEventListener('resize', layoutMem);
 
@@ -5535,11 +5538,23 @@ const Mini = (function () {
     bindInput(); hudOn(true); paused = true; running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     const txt = fill(t(key('intro')));
     dialog(`<div class="panel"><div class="speaker">${esc(t(C + 'Guide'))}</div><p class="say" style="font-size:18px;margin-top:4px">${esc(txt)}</p>
-      <p class="say" style="font-size:15px;margin-top:10px;opacity:.75">${esc(fill(t(key('help')) || t('help_' + D.kind)))}</p></div>
+      <p class="say" style="font-size:15px;margin-top:10px;opacity:.75">${esc(fill(t(key('help')) || t('help_' + D.kind)))}</p>${D.kind === 'memory' ? memPickHTML() : ''}</div>
       <div class="row"><button class="big" id="dlgGo">${esc(t('go'))}</button><button class="soft" id="dlgBack">${esc(t('back'))}</button></div>`);
-    speak(txt);
+    speak(txt); if (D.kind === 'memory') memPickBind();
     byId('dlgGo').onclick = () => { audio(); SFX.click(); closeDialog(); paused = false; last = performance.now(); if (K.dom) S.count = 0; };
     byId('dlgBack').onclick = () => { closeDialog(); stop(); Country.open(C); };
+  }
+  function memPickHTML() {   // Memory: Kind wählt, mit wie vielen Karten es spielt
+    const q = t('memCards'), cur = memN();
+    return `<p class="qline pickq" style="margin-top:10px"><span class="say">${esc(q)}</span><span class="spk" id="memSpk" role="button" tabindex="0" aria-label="${esc(t('readAloud'))}">🔊</span></p>
+      <div class="row mempick" style="justify-content:center">${[6, 8, 12].map(n => `<button class="soft${n === cur ? ' on' : ''}" data-n="${n}">🃏 ${n}</button>`).join('')}</div>`;
+  }
+  function memPickBind() {
+    byId('memSpk').onclick = () => { audio(); speak(t('memCards'), true); };
+    document.querySelectorAll('.mempick button').forEach(b => b.onclick = () => {
+      SAVE.memCards = +b.dataset.n; store(); SFX.click(); speak(String(b.dataset.n), true);
+      document.querySelectorAll('.mempick button').forEach(x => x.classList.toggle('on', x === b)); K.setup();
+    });
   }
   function pause() {
     if (!running || paused || S.over) return; paused = true; releaseAll();
@@ -5550,7 +5565,7 @@ const Mini = (function () {
     byId('pB').onclick = () => { closeDialog(); stop(); Country.open(C); };
   }
   function rating() {
-    if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
+    if (D.kind === 'memory') { const P = S.total; return S.tries <= Math.floor(P * 1.5) ? 3 : S.tries <= Math.floor(P * 2.4) ? 2 : 1; }   // 12 Karten: 9/14 Versuche wie bisher
     const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' || D.kind === 'bike' || D.kind === 'gondola' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     const r = D.r || [3, 6];   // Sterne-Grenzen (Punkte für 2 und 3 Sterne)
@@ -5559,15 +5574,16 @@ const Mini = (function () {
   function finish() {
     if (S.over) return; S.over = true; releaseAll(); Lys.hide();
     const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
-    const val = mem ? S.tries : S.score, better = mem ? !p.best || val < p.best : !p.best || val > p.best;
-    if (better) p.best = val; p.rating = Math.max(p.rating || 0, r);
+    const bk = mem ? memBestKey(S.total * 2) : 'best';
+    const val = mem ? S.tries : S.score, better = mem ? !p[bk] || val < p[bk] : !p.best || val > p.best;
+    if (better) p[bk] = val; p.rating = Math.max(p.rating || 0, r);
     store(); SFX.win();
     setTimeout(() => {
       running = false; cancelAnimationFrame(raf);
       if (D.kind === 'photo' && S.shots && S.shots.length && !S.picked) { pickPhoto(() => { S.picked = true; result(r, better, line0()); }); return; }
       result(r, better, line0());
     }, 700);
-    function line0() { return mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`; }
+    function line0() { return mem ? `${t('tries')}: ${S.tries} · 🃏 ${S.total * 2}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`; }
   }
   function result(r, better, line) {
     {
@@ -5645,7 +5661,7 @@ const COUNTRY_DEF = {
       { id: 'gondola', kind: 'gondola', scene: 'it_canal', length: 9000, speed: 260 },   // NEU: Gondel steuern in Venedig (von oben)
       { id: 'masks', kind: 'masks', scene: 'it_sanmarco', r: [4, 7], lysImg: [0.485, 0.39] },   // NEU: Masken-Musik (Melodie nachspielen), Lys im Glockenturm
       { id: 'pizza', kind: 'catch', scene: 'it_pizza', time: 30, r: [16, 26], icon: '🍕', lys: [0.9], badRaw: true,
-        good: [{ e: '🍅', sp: 'pizza_fall', f: 0 }, { e: '🧀', sp: 'pizza_fall', f: 1 }, { e: '🍄', sp: 'pizza_fall', f: 2 }, { e: '🫒', sp: 'pizza_fall', f: 3 }, { e: '🍖', sp: 'pizza_fall', f: 4 }], bad: [{ e: '🥾', sp: 'pizza_fall', f: 5 }, { e: '🧦', sp: 'pizza_fall', f: 6 }], badRate: 0.2 },   // Bild 'Pizza Zutaten fallend' (Emojis bis es da ist)
+        good: [{ e: '🍅', sp: 'pizza_fall', f: 0 }, { e: '🧀', sp: 'pizza_fall', f: 1 }, { e: '🍄', sp: 'pizza_fall', f: 2 }, { e: '🫒', sp: 'pizza_fall', f: 3 }, { e: '🍖', sp: 'pizza_fall', f: 4 }, { e: '🌿', sp: 'pizza_fall', f: 5 }, { e: '🫑', sp: 'pizza_fall', f: 6 }], bad: [{ e: '🥾', sp: 'pizza_fall', f: 7 }, { e: '🧦', sp: 'pizza_fall', f: 8 }], badRate: 0.2 },   // Bild 'Pizza Zutaten fallend' (Emojis bis es da ist)
       { id: 'rome', kind: 'memory', scene: 'it_rome',
         cards: [{ e: '🍕', n: 'it_pizza' }, { e: '🍝', n: 'it_pasta' }, { e: '🍦', n: 'it_gelato' }, { e: '☕', n: 'it_espresso' }, { e: '🛶', n: 'it_gondola' }, { e: '🏛️', n: 'it_colosseum' }] },
       { id: 'etna', kind: 'photo', scene: 'it_etna', stars: ['🦅', '🐐', '🦎', '🐕', '🐈', '🦊'], lys: [0.07] },
@@ -5751,7 +5767,8 @@ const Country = (function () {
     const names = t(id + 'Sections');
     byId('cTiles').innerHTML = def.sections.map((s, n) => {
       const p = (SAVE.progress[id] || {})[s.id] || {};
-      const sub = p.best !== undefined ? (s.kind === 'memory' ? `🔁 ${p.best}` : `${t('points')}: ${p.best}`) : '';
+      const mn = [6, 8, 12].includes(SAVE.memCards) ? SAVE.memCards : 12, mb = p[mn === 12 ? 'best' : 'best' + mn];   // Memory: Rekord für die zuletzt gewählte Kartenzahl
+      const sub = s.kind === 'memory' ? (mb !== undefined ? `🔁 ${mb} · 🃏 ${mn}` : '') : p.best !== undefined ? `${t('points')}: ${p.best}` : '';
       return `<button class="tile sect" data-n="${n}"><span class="num">${n + 1}</span>
         ${p.rating ? `<span class="st">${'★'.repeat(p.rating)}</span>` : ''}
         <span class="t">${esc(names[n])}</span><span class="s">${esc(sub)}</span></button>`;

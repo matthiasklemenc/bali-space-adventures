@@ -513,7 +513,8 @@ const Mini = (function () {
   const memory = {
     btn: [{ ic: '⬇', lb: 'btnDuck' }, { ic: '⤒', lb: 'btnJump' }], dom: true,
     setup() {
-      const pairs = D.cards.slice(0, 6); S.cards = pairs.concat(pairs).map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
+      const n = memN(); S.cols = n === 6 ? 3 : 4; S.rows = n === 12 ? 3 : 2;   // Kartenzahl wählt das Kind im Start-Fenster (6 · 8 · 12)
+      const pairs = D.cards.slice().sort(() => Math.random() - 0.5).slice(0, n / 2); S.cards = pairs.concat(pairs).map((c, i) => ({ c, i })).sort(() => Math.random() - 0.5);
       S.open = []; S.found = 0; S.tries = 0; S.lock = false; S.total = pairs.length;
       const box = byId('memGrid'); box.innerHTML = S.cards.map((x, i) => `<button class="mcard" data-i="${i}"><span class="back">?</span><span class="front"><b>${x.c.e}</b><i>${esc(t(x.c.n))}</i></span></button>`).join('');
       box.querySelectorAll('.mcard').forEach(b => b.addEventListener('click', () => flip(+b.dataset.i, b)));
@@ -536,15 +537,17 @@ const Mini = (function () {
     S.tries++; const [a, c] = S.open; S.open = [];
     if (S.cards[a.i].c.e === S.cards[c.i].c.e) {
       S.found++; a.b.classList.add('ok'); c.b.classList.add('ok'); SFX.right(); speak(t(S.cards[a.i].c.n), true);
-      const id = coinId(S.found - 1); if (S.found <= COINS && takeCoin(id, 1)) refreshWallet();
+      for (let j = 0; j < COINS; j++) if (!coinTaken(coinId(j))) { if (takeCoin(coinId(j), 1)) refreshWallet(); break; }   // nächste noch nicht gefundene Münze (auch mit wenig Karten kommt man so zu allen 5)
       if (S.found === S.total) setTimeout(finish, 900);
     } else { S.lock = true; setTimeout(() => { a.b.classList.remove('up'); c.b.classList.remove('up'); S.lock = false; }, 900); }
   }
+  function memN() { return [6, 8, 12].includes(SAVE.memCards) ? SAVE.memCards : 12; }
+  function memBestKey(n) { return n === 12 ? 'best' : 'best' + n; }   // Rekord je Kartenzahl (12 Karten = alter Rekord)
   function layoutMem() {
     const box = byId('memGrid'); if (!box.classList.contains('on')) return;
-    const top = 64, side = 12, right = 120, bottom = 10, W = innerWidth - side - right, H = innerHeight - top - bottom, cols = 4, rows = 3, gap = 8;
+    const top = 64, side = 12, right = 120, bottom = 10, W = innerWidth - side - right, H = innerHeight - top - bottom, cols = S.cols || 4, rows = S.rows || 3, gap = 8;
     const cw = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) * 0.8);
-    box.style.cssText = `left:${side + (W - (cw * cols + gap * (cols - 1))) / 2}px;top:${top}px;width:${cw * cols + gap * (cols - 1)}px;--cw:${cw}px;--ch:${cw / 0.8}px`;
+    box.style.cssText = `left:${side + (W - (cw * cols + gap * (cols - 1))) / 2}px;top:${top}px;width:${cw * cols + gap * (cols - 1)}px;--cw:${cw}px;--ch:${cw / 0.8}px;grid-template-columns:repeat(${cols},var(--cw))`;
   }
   addEventListener('resize', layoutMem);
 
@@ -1468,11 +1471,23 @@ const Mini = (function () {
     bindInput(); hudOn(true); paused = true; running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     const txt = fill(t(key('intro')));
     dialog(`<div class="panel"><div class="speaker">${esc(t(C + 'Guide'))}</div><p class="say" style="font-size:18px;margin-top:4px">${esc(txt)}</p>
-      <p class="say" style="font-size:15px;margin-top:10px;opacity:.75">${esc(fill(t(key('help')) || t('help_' + D.kind)))}</p></div>
+      <p class="say" style="font-size:15px;margin-top:10px;opacity:.75">${esc(fill(t(key('help')) || t('help_' + D.kind)))}</p>${D.kind === 'memory' ? memPickHTML() : ''}</div>
       <div class="row"><button class="big" id="dlgGo">${esc(t('go'))}</button><button class="soft" id="dlgBack">${esc(t('back'))}</button></div>`);
-    speak(txt);
+    speak(txt); if (D.kind === 'memory') memPickBind();
     byId('dlgGo').onclick = () => { audio(); SFX.click(); closeDialog(); paused = false; last = performance.now(); if (K.dom) S.count = 0; };
     byId('dlgBack').onclick = () => { closeDialog(); stop(); Country.open(C); };
+  }
+  function memPickHTML() {   // Memory: Kind wählt, mit wie vielen Karten es spielt
+    const q = t('memCards'), cur = memN();
+    return `<p class="qline pickq" style="margin-top:10px"><span class="say">${esc(q)}</span><span class="spk" id="memSpk" role="button" tabindex="0" aria-label="${esc(t('readAloud'))}">🔊</span></p>
+      <div class="row mempick" style="justify-content:center">${[6, 8, 12].map(n => `<button class="soft${n === cur ? ' on' : ''}" data-n="${n}">🃏 ${n}</button>`).join('')}</div>`;
+  }
+  function memPickBind() {
+    byId('memSpk').onclick = () => { audio(); speak(t('memCards'), true); };
+    document.querySelectorAll('.mempick button').forEach(b => b.onclick = () => {
+      SAVE.memCards = +b.dataset.n; store(); SFX.click(); speak(String(b.dataset.n), true);
+      document.querySelectorAll('.mempick button').forEach(x => x.classList.toggle('on', x === b)); K.setup();
+    });
   }
   function pause() {
     if (!running || paused || S.over) return; paused = true; releaseAll();
@@ -1483,7 +1498,7 @@ const Mini = (function () {
     byId('pB').onclick = () => { closeDialog(); stop(); Country.open(C); };
   }
   function rating() {
-    if (D.kind === 'memory') return S.tries <= 9 ? 3 : S.tries <= 14 ? 2 : 1;
+    if (D.kind === 'memory') { const P = S.total; return S.tries <= Math.floor(P * 1.5) ? 3 : S.tries <= Math.floor(P * 2.4) ? 2 : 1; }   // 12 Karten: 9/14 Versuche wie bisher
     const max = D.kind === 'run' || D.kind === 'swim' || D.kind === 'photo' || D.kind === 'climb' || D.kind === 'bike' || D.kind === 'gondola' ? S.total : null;
     if (max) { const p = S.score / max; return p >= 0.75 ? 3 : p >= 0.45 ? 2 : 1; }
     const r = D.r || [3, 6];   // Sterne-Grenzen (Punkte für 2 und 3 Sterne)
@@ -1492,15 +1507,16 @@ const Mini = (function () {
   function finish() {
     if (S.over) return; S.over = true; releaseAll(); Lys.hide();
     const p = prog(C, D.id), r = rating(), mem = D.kind === 'memory';
-    const val = mem ? S.tries : S.score, better = mem ? !p.best || val < p.best : !p.best || val > p.best;
-    if (better) p.best = val; p.rating = Math.max(p.rating || 0, r);
+    const bk = mem ? memBestKey(S.total * 2) : 'best';
+    const val = mem ? S.tries : S.score, better = mem ? !p[bk] || val < p[bk] : !p.best || val > p.best;
+    if (better) p[bk] = val; p.rating = Math.max(p.rating || 0, r);
     store(); SFX.win();
     setTimeout(() => {
       running = false; cancelAnimationFrame(raf);
       if (D.kind === 'photo' && S.shots && S.shots.length && !S.picked) { pickPhoto(() => { S.picked = true; result(r, better, line0()); }); return; }
       result(r, better, line0());
     }, 700);
-    function line0() { return mem ? `${t('tries')}: ${S.tries}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`; }
+    function line0() { return mem ? `${t('tries')}: ${S.tries} · 🃏 ${S.total * 2}` : `${t('points')}: ${S.score}${S.total && D.kind !== 'catch' ? ' / ' + S.total : ''}`; }
   }
   function result(r, better, line) {
     {
