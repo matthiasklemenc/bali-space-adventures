@@ -2842,5 +2842,42 @@
   "hoehe": 200,
   "magenta": true,
   "ganz": true
+ },
+ "customers": {
+  "bogen": "Italien/Pizza Gäste.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 300,
+  "gruen": true,
+  "anker_fuesse": true
+ },
+ "masks": {
+  "bogen": "Italien/Karnevalsmasken.png",
+  "raster": [
+   4,
+   2
+  ],
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "hoehe": 200,
+  "gruen": true,
+  "gruenstich": true,
+  "_hinweis": "Masken-Musik (Markusplatz): 1-4 ruhig (rot, blau, gelb, lila), 5-8 dieselben singend + leuchtend"
  }
 }
