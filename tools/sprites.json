@@ -3138,5 +3138,21 @@
   "entgruenen": 1,
   "fps": 6,
   "_hinweis": "Foto Matterhorn: Flügelschlag (countries.js starAnim)"
+ },
+ "kai_duck": {
+  "bogen": "Frankreich/Kai duckt sich.png",
+  "bilder": [
+   3,
+   4
+  ],
+  "hoehe_ref": [
+   1
+  ],
+  "hoehe": 175,
+  "fps": 2,
+  "gruen": true,
+  "anker_fuesse": true,
+  "entgruenen": true,
+  "_hinweis": "Lavendelfeld: Kai duckt sich vor Bienen. Bogen: 1 steht, 2 geht in die Hocke, 3 geduckt Augen zu, 4 geduckt blinzelt. Benutzt 3+4; Grösse nach Bild 1 (= stehender Kai 175)"
  }
 }

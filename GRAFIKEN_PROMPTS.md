@@ -335,6 +335,11 @@ Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar).
 Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Ein lustiger roter Strandkrebs mit grossen Scheren und Stielaugen, frecher Blick. Seitenansicht, er krabbelt schnell nach rechts. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand – ein Krabbelzyklus mit 4 verschiedenen Beinstellungen, die Scheren schnappen. Alle 4 Bilder stehen auf derselben Höhe. Keine Schrift, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. Im Tier darf kein Grün vorkommen.
 ```
 
+**F5 `Game Assets\Frankreich\Kai duckt sich.png`** – Kai duckt sich vor den Bienen (Lavendelfeld) – ERLEDIGT 04.12. (von Claude über ChatGPT im eingebauten Browser gemacht, Vorlage: KAI Charactersheet 01)
+```
+Erstelle ein Sprite-Sheet im Stil eines farbenfrohen 3D-Kinderbuchs (wie Pixar). Es ist genau derselbe Junge wie auf dem hochgeladenen Bild: gleiches Gesicht, gleiche blonde Haare, gleiche Kleidung (blau-weiss gestreiftes Shirt, blaue Weste, Jeans, blaue Turnschuhe), gleicher brauner Rucksack, gleiche Grösse und gleicher Stil. Seitenansicht, er schaut nach rechts. Er duckt sich schnell, weil über ihm Bienen vorbeifliegen. 4 Bilder nebeneinander in einer Reihe, gleich gross, mit viel Abstand: 1. steht normal, 2. geht schnell in die Hocke, 3. ganz tief geduckt, Kopf eingezogen, beide Hände schützend über dem Kopf, 4. wie Bild 3, aber blinzelt frech nach oben. Die Füsse stehen in allen 4 Bildern auf derselben Linie. Kein Boden, keine Bienen, keine Schrift, keine Schatten. Hintergrund: einfarbig giftgrün (#00FF00), ganz flach. In der Figur darf kein Grün vorkommen.
+```
+
 Später möglich (jetzt Emojis): Glücksdrachen (China), Affen (Indonesien), Kängurus (Australien) – je stehen/hüpfen/weglaufen wie die Tauben.
 
 ---

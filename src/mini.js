@@ -56,8 +56,8 @@ const Mini = (function () {
     if (k.fall > 0) { drawKaiFall(k); return; }
     ctx.fillStyle = 'rgba(30,40,60,.25)'; ctx.beginPath(); ctx.ellipse(k.x, GY + 2, 34 * (1 - Math.min((GY - k.y) / 500, 0.5)), 7, 0, 0, 7); ctx.fill();
     const vis = k.blink > 0 && Math.floor(k.blink * 14) % 2 ? 0.35 : 1;
-    if (k.duck) {   // Ducken: eigenes Bild 'kai_duck', sonst das Laufbild flach gedrückt
-      if (IMG.kai_duck) { drawSprite(IMG.kai_duck.frames[Math.floor(k.dist / 60) % IMG.kai_duck.frames.length], k.x, k.y + 2, k.face < 0, vis); return; }
+    if (k.duck) {   // Ducken: eigenes Bild 'kai_duck' (Augen zu / blinzelt, wechselt alle 0,7 s), sonst das Laufbild flach gedrückt
+      if (IMG.kai_duck) { drawSprite(IMG.kai_duck.frames[Math.floor(performance.now() / 700) % IMG.kai_duck.frames.length], k.x, k.y + 2, k.face < 0, vis); return; }
       ctx.save(); ctx.translate(k.x, k.y + 2); ctx.scale(1.12, 0.52); drawSprite(kaiFrame(k), 0, 0, k.face < 0, vis); ctx.restore(); return;
     }
     drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
