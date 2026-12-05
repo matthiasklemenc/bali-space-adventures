@@ -46,7 +46,15 @@ function hudCoins(found, total) {   // Anzeige oben: Münzen dieses Levels
 
 // ---------- Texte ----------
 function t(key) { const v = TEXT[SAVE.lang][key]; return v === undefined ? TEXT.de[key] : v; }
-function fill(s) { return String(s).replace('{name}', SAVE.name || 'Kai'); }
+// Platzhalter in Texten: {name} = Name, den das Kind eingegeben hat · {fig} = gewählte Spielfigur (Kai/Bali …)
+// Fürwörter passend zur Figur: {er}/{Er}/{ihn} (DE), {he}/{He}/{him}/{his} (EN), {lo} (ES: búsca{lo} -> búscalo/búscala)
+const GIRLS = { bali: 1, luna: 1 };
+function fill(s) {
+  const c = SAVE.char || 'kai', g = !!GIRLS[c], fig = c.charAt(0).toUpperCase() + c.slice(1);
+  const P = { name: SAVE.name || 'Kai', fig, er: g ? 'sie' : 'er', Er: g ? 'Sie' : 'Er', ihn: g ? 'sie' : 'ihn',
+    he: g ? 'she' : 'he', He: g ? 'She' : 'He', him: g ? 'her' : 'him', his: g ? 'her' : 'his', lo: g ? 'la' : 'lo' };
+  return String(s).replace(/\{(name|fig|er|Er|ihn|he|He|him|his|lo)\}/g, (m, k) => P[k]);
+}
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function applyTexts(root) {
   (root || document).querySelectorAll('[data-t]').forEach(el => { el.textContent = fill(t(el.dataset.t)); });

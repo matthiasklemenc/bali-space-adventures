@@ -77,10 +77,10 @@ const TrollWorld = (function () {
   }
   // Nachricht: Kai ist weg. Mit Mikrofon: rufen. Sonst (oder zusätzlich): Knopf.
   function goneDialog(key) {
-    const v = Voice.ok(), txt = fill(t(key)) + (v ? ' ' + t('kaiCall' + (S.kai.calls ? '2' : '1')) : '');
+    const v = Voice.ok(), txt = fill(t(key)) + (v ? ' ' + fill(t('kaiCall' + (S.kai.calls ? '2' : '1'))) : '');
     dialog(`<div class="panel">${spk(txt)}<div class="speaker">${esc(t('mika'))}</div><p class="say" style="font-size:19px;margin-top:4px">${esc(txt)}</p>
       ${v ? `<p class="mic" id="micHint">🎤 ${esc(t('listening'))}</p>` : ''}</div>
-      <div class="row"><button class="big" id="goneOk">${esc(t('kaiFound'))}</button></div>`);
+      <div class="row"><button class="big" id="goneOk">${esc(fill(t('kaiFound')))}</button></div>`);
     speak(txt);
     byId('goneOk').onclick = () => callKai();
   }

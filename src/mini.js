@@ -63,7 +63,7 @@ const Mini = (function () {
     drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
   }
   function kaiPhysics(k, dt) {
-    if (!k.ground) { k.vy += 2300 * dt; k.y += k.vy * dt; if (k.y >= GY) { k.y = GY; k.vy = 0; k.ground = true; } }
+    if (!k.ground) { k.vy += (k.g || 2300) * dt; k.y += k.vy * dt; if (k.y >= GY) { k.y = GY; k.vy = 0; k.ground = true; k.g = undefined; } }   // k.g = eigene Schwerkraft (z. B. Riesensprung an der Schanze: höher schweben)
     k.dist += Math.abs(k.vx) * dt; k.blink = Math.max(0, k.blink - dt);
   }
   function jump(k, v) { if (k.ground) { k.ground = false; k.vy = -(v || 980); SFX.jump(); } }
@@ -931,10 +931,11 @@ const Mini = (function () {
           if (k.ground && u > 0 && u < 0.92) { k.y = GY - o.h * 1.1 * u; continue; }
           if (k.ground && u >= 0.92) {
             o.done = true; k.ground = false;
-            if (o.boost || INPUT.act) {   // Riesensprung mit Rückwärtssalto, oben aus dem Bild – beim Herunterfliegen Münzen im Bogen
-              k.vx = 520; k.vy = -1900; k.spin = 0; k.spinT = 0; float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star();
+            if (o.boost || INPUT.act) {   // Riesensprung mit Rückwärtssalto – bleibt ganz im Bild (nur ~260 px hoch, dafür langsamer = lange in der Luft), beim Herunterfliegen Münzen im Bogen
+              const VY = 655, G = 820;   // ergibt ca. 1,7 s in der Luft, der Salto (1,1 s) ist vor der Landung fertig
+              k.vx = 520; k.vy = -VY; k.g = G; k.spin = 0; k.spinT = 0; float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star();
               const x0 = k.x, y0 = k.y;
-              for (const tt of [1.42, 1.52, 1.61]) if (S.coinN < COINS) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coins.push({ id, x: x0 + 520 * tt, y: y0 - 90 - (1900 * tt - 1150 * tt * tt) }); }
+              for (const tt of [1.15, 1.3, 1.45]) if (S.coinN < COINS) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coins.push({ id, x: x0 + 520 * tt, y: y0 - 90 - (VY * tt - G / 2 * tt * tt) }); }
             } else { k.vy = -520; tone(500, 0.1, 'sine', 0.06, 700); }   // ohne Springen: nur ein kleiner Hüpfer
           }
           continue;

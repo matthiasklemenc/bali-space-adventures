@@ -393,12 +393,12 @@ const SPRITES={"kai_stand": {"fps": 10, "frames": [{"f": "assets/sprites/kai_sta
 const TEXT = {
   de: {
     album: "Fotoalbum", albumHint: "Tippe auf das Album, dann klappt es auf.", noPhoto: "noch kein Foto",
-    kaiCall1: "Oder ruf ihn ganz laut: „Kai, komm zurück!“",
-    kaiPeeked: "Hast du das gesehen? Kai hat ein paar Mal kopfüber hereingeschaut – aber er traut sich noch nicht.",
-    kaiCall2: "Ruf noch einmal: „Kai, komm jetzt!“",
+    kaiCall1: "Oder ruf {ihn} ganz laut: „{fig}, komm zurück!“",
+    kaiPeeked: "Hast du das gesehen? {fig} hat ein paar Mal kopfüber hereingeschaut – aber {er} traut sich noch nicht.",
+    kaiCall2: "Ruf noch einmal: „{fig}, komm jetzt!“",
     listening: "Ich höre zu …",
-    kaiGone: "Hoppla! Kai ist so hoch gesprungen, dass er aus dem Computer herausgesprungen ist! Jetzt ist er irgendwo bei dir in der echten Welt. Bitte such ihn: Ist er unter dem Tisch? Hinter dem Sofa? Im Kühlschrank? Wenn du ihn gefunden hast, drück auf den Knopf – dann springt er wieder zurück ins Spiel.",
-    kaiFound: "Ich habe Kai gefunden!",
+    kaiGone: "Hoppla! {fig} ist so hoch gesprungen, dass {er} aus dem Computer herausgesprungen ist! Jetzt ist {er} irgendwo bei dir in der echten Welt. Bitte such {ihn}: Ist {er} unter dem Tisch? Hinter dem Sofa? Im Kühlschrank? Wenn du {ihn} gefunden hast, drück auf den Knopf – dann springt {er} wieder zurück ins Spiel.",
+    kaiFound: "Ich habe {fig} gefunden!",
     museumMissing1: "Super, du hast alles angeschaut! Aber eine Wikinger-Goldmünze ist noch versteckt. Schau genau hin – sie funkelt manchmal!",
     say_vcoin: "Für eine Wikinger-Goldmünze bekommst du 5 Münzen.",
     say_fish: "Für 5 Fische bekommst du 1 Münze.",
@@ -543,12 +543,12 @@ const TEXT = {
   },
   en: {
     album: "Photo album", albumHint: "Tap the album to open it.", noPhoto: "no photo yet",
-    kaiCall1: "Or call him really loud: \"Kai, come back!\"",
-    kaiPeeked: "Did you see that? Kai peeked in upside down a few times – but he does not dare yet.",
-    kaiCall2: "Call once more: \"Kai, come now!\"",
+    kaiCall1: "Or call {him} really loud: \"{fig}, come back!\"",
+    kaiPeeked: "Did you see that? {fig} peeked in upside down a few times – but {he} does not dare yet.",
+    kaiCall2: "Call once more: \"{fig}, come now!\"",
     listening: "Listening …",
-    kaiGone: "Oops! Kai jumped so high that he jumped right out of the computer! Now he is somewhere with you in the real world. Please look for him: Is he under the table? Behind the sofa? In the fridge? When you have found him, press the button – then he will jump back into the game.",
-    kaiFound: "I found Kai!",
+    kaiGone: "Oops! {fig} jumped so high that {he} jumped right out of the computer! Now {he} is somewhere with you in the real world. Please look for {him}: Is {he} under the table? Behind the sofa? In the fridge? When you have found {him}, press the button – then {he} will jump back into the game.",
+    kaiFound: "I found {fig}!",
     museumMissing1: "Great, you have seen everything! But one Viking gold coin is still hidden. Look closely – sometimes it sparkles!",
     say_vcoin: "For one Viking gold coin you get 5 coins.",
     say_fish: "For 5 fish you get 1 coin.",
@@ -693,12 +693,12 @@ const TEXT = {
   },
   es: {
     album: "Álbum de fotos", albumHint: "Toca el álbum para abrirlo.", noPhoto: "todavía no hay foto",
-    kaiCall1: "O llámalo bien fuerte: «¡Kai, vuelve!»",
-    kaiPeeked: "¿Lo viste? Kai se asomó de cabeza unas cuantas veces, pero todavía no se atreve.",
-    kaiCall2: "Llámalo otra vez: «¡Kai, ven ya!»",
+    kaiCall1: "O lláma{lo} bien fuerte: «¡{fig}, vuelve!»",
+    kaiPeeked: "¿Lo viste? {fig} se asomó de cabeza unas cuantas veces, pero todavía no se atreve.",
+    kaiCall2: "Lláma{lo} otra vez: «¡{fig}, ven ya!»",
     listening: "Te escucho …",
-    kaiGone: "¡Uy! Kai saltó tan alto que se salió de la computadora. Ahora está en algún lugar contigo en el mundo real. Por favor, búscalo: ¿Está debajo de la mesa? ¿Detrás del sofá? ¿En el refrigerador? Cuando lo encuentres, aprieta el botón y volverá a saltar al juego.",
-    kaiFound: "¡Encontré a Kai!",
+    kaiGone: "¡Uy! {fig} saltó tan alto que se salió de la computadora. Ahora está en algún lugar contigo en el mundo real. Por favor, búsca{lo}: ¿Está debajo de la mesa? ¿Detrás del sofá? ¿En el refrigerador? Cuando {lo} encuentres, aprieta el botón y volverá a saltar al juego.",
+    kaiFound: "¡Encontré a {fig}!",
     museumMissing1: "¡Genial, ya lo viste todo! Pero todavía hay una moneda de oro vikinga escondida. Mira bien: ¡a veces brilla!",
     say_vcoin: "Por una moneda de oro vikinga recibes 5 monedas.",
     say_fish: "Por 5 peces recibes 1 moneda.",
@@ -881,7 +881,7 @@ Object.assign(TEXT.de, {
   lys_france_bakery_q: 'Weisst du, was das Wort BAGUETTE bedeutet?',
   lys_france_bakery_a: 'Das französische Wort „Baguette“ bedeutet „Stab“ oder „Stöckchen“. Das passt perfekt, denn das Brot sieht aus wie ein langer, dünner Stab!',
   france_valensole_intro: 'Jetzt fliegen wir in den Süden, {name}, in das hübsche Dorf Valensole in der Provence. Schau mal – Lavendelfelder, so weit das Auge reicht! Wie ein lila Meer. Lauf durch die Felder und sammle Lavendelsträusse.',
-  france_valensole_help: 'Kai läuft von allein. Mit „Springen“ (oder Tippen) hüpfst du über Steine, Heuballen und Holz. Pass auf die Bienen auf – unter ihnen bleibst du am Boden! Unter einem Bienenschwarm auf Kopfhöhe musst du dich ducken (⬇). Fang einen Schmetterling – dann fliegst du ein Stück und sammelst Lavendel hoch oben! Jeder Zusammenstoss kostet 3 Sträusse.',
+  france_valensole_help: '{fig} läuft von allein. Mit „Springen“ (oder Tippen) hüpfst du über Steine, Heuballen und Holz. Pass auf die Bienen auf – unter ihnen bleibst du am Boden! Unter einem Bienenschwarm auf Kopfhöhe musst du dich ducken (⬇). Fang einen Schmetterling – dann fliegst du ein Stück und sammelst Lavendel hoch oben! Jeder Zusammenstoss kostet 3 Sträusse.',
   france_valensole_quizQ: 'Welche Farbe haben die Lavendelfelder?', france_valensole_quizA: ['Lila', 'Gelb', 'Rot'],
   france_valensole_fact: 'Lavendelfelder bedecken das Land wie ein lila Teppich. Aus Lavendel macht man duftende Öle, Seifen und Parfums – und die Bienen lieben seinen süssen Nektar.',
   lys_france_valensole_q: 'Weisst du, wofür man Lavendel braucht?',
@@ -933,7 +933,7 @@ Object.assign(TEXT.en, {
   lys_france_bakery_q: 'Do you know what the word BAGUETTE means?',
   lys_france_bakery_a: 'The word “baguette” means “wand” or “stick” in French. That fits perfectly, because it looks like a long, skinny stick of bread!',
   france_valensole_intro: 'Now we fly south, {name}, to the charming village of Valensole in Provence. Look – lavender fields as far as the eye can see! Like a purple sea. Run through the fields and collect bunches of lavender.',
-  france_valensole_help: 'Kai runs by himself. Press “Jump” (or tap) to hop over stones, hay bales and logs. Watch out for the bees – stay on the ground under them! Under a bee swarm at head height you have to duck (⬇). Catch a butterfly – then you fly for a while and collect lavender high up! Every bump costs 3 bunches.',
+  france_valensole_help: '{fig} runs on {his} own. Press “Jump” (or tap) to hop over stones, hay bales and logs. Watch out for the bees – stay on the ground under them! Under a bee swarm at head height you have to duck (⬇). Catch a butterfly – then you fly for a while and collect lavender high up! Every bump costs 3 bunches.',
   france_valensole_quizQ: 'What colour are the lavender fields?', france_valensole_quizA: ['Purple', 'Yellow', 'Red'],
   france_valensole_fact: 'Lavender fields cover the countryside like a purple carpet. People use lavender to make fragrant oils, soaps and perfumes – and bees love its sweet nectar.',
   lys_france_valensole_q: 'Do you know what lavender is used for?',
@@ -985,7 +985,7 @@ Object.assign(TEXT.es, {
   lys_france_bakery_q: '¿Sabes qué significa la palabra BAGUETTE?',
   lys_france_bakery_a: 'En francés, «baguette» significa «varita» o «palito». ¡Le queda perfecto, porque parece un palo de pan largo y delgado!',
   france_valensole_intro: 'Ahora volamos al sur, {name}, al bonito pueblo de Valensole en la Provenza. Mira: ¡campos de lavanda hasta donde alcanza la vista! Como un mar morado. Corre por los campos y recoge ramos de lavanda.',
-  france_valensole_help: 'Kai corre solo. Pulsa «Saltar» (o toca la pantalla) para saltar piedras, pacas de paja y troncos. ¡Cuidado con las abejas: debajo de ellas quédate en el suelo! Debajo de un enjambre a la altura de la cabeza tienes que agacharte (⬇). Atrapa una mariposa: ¡vuelas un rato y recoges lavanda muy arriba! Cada choque cuesta 3 ramos.',
+  france_valensole_help: '{fig} corre sin parar. Pulsa «Saltar» (o toca la pantalla) para saltar piedras, pacas de paja y troncos. ¡Cuidado con las abejas: debajo de ellas quédate en el suelo! Debajo de un enjambre a la altura de la cabeza tienes que agacharte (⬇). Atrapa una mariposa: ¡vuelas un rato y recoges lavanda muy arriba! Cada choque cuesta 3 ramos.',
   france_valensole_quizQ: '¿De qué color son los campos de lavanda?', france_valensole_quizA: ['Morados', 'Amarillos', 'Rojos'],
   france_valensole_fact: 'Los campos de lavanda cubren el paisaje como una alfombra morada. Con la lavanda se hacen aceites aromáticos, jabones y perfumes, y a las abejas les encanta su dulce néctar.',
   lys_france_valensole_q: '¿Sabes para qué se usa la lavanda?',
@@ -1996,7 +1996,15 @@ function hudCoins(found, total) {   // Anzeige oben: Münzen dieses Levels
 
 // ---------- Texte ----------
 function t(key) { const v = TEXT[SAVE.lang][key]; return v === undefined ? TEXT.de[key] : v; }
-function fill(s) { return String(s).replace('{name}', SAVE.name || 'Kai'); }
+// Platzhalter in Texten: {name} = Name, den das Kind eingegeben hat · {fig} = gewählte Spielfigur (Kai/Bali …)
+// Fürwörter passend zur Figur: {er}/{Er}/{ihn} (DE), {he}/{He}/{him}/{his} (EN), {lo} (ES: búsca{lo} -> búscalo/búscala)
+const GIRLS = { bali: 1, luna: 1 };
+function fill(s) {
+  const c = SAVE.char || 'kai', g = !!GIRLS[c], fig = c.charAt(0).toUpperCase() + c.slice(1);
+  const P = { name: SAVE.name || 'Kai', fig, er: g ? 'sie' : 'er', Er: g ? 'Sie' : 'Er', ihn: g ? 'sie' : 'ihn',
+    he: g ? 'she' : 'he', He: g ? 'She' : 'He', him: g ? 'her' : 'him', his: g ? 'her' : 'his', lo: g ? 'la' : 'lo' };
+  return String(s).replace(/\{(name|fig|er|Er|ihn|he|He|him|his|lo)\}/g, (m, k) => P[k]);
+}
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function applyTexts(root) {
   (root || document).querySelectorAll('[data-t]').forEach(el => { el.textContent = fill(t(el.dataset.t)); });
@@ -3131,10 +3139,10 @@ const TrollWorld = (function () {
   }
   // Nachricht: Kai ist weg. Mit Mikrofon: rufen. Sonst (oder zusätzlich): Knopf.
   function goneDialog(key) {
-    const v = Voice.ok(), txt = fill(t(key)) + (v ? ' ' + t('kaiCall' + (S.kai.calls ? '2' : '1')) : '');
+    const v = Voice.ok(), txt = fill(t(key)) + (v ? ' ' + fill(t('kaiCall' + (S.kai.calls ? '2' : '1'))) : '');
     dialog(`<div class="panel">${spk(txt)}<div class="speaker">${esc(t('mika'))}</div><p class="say" style="font-size:19px;margin-top:4px">${esc(txt)}</p>
       ${v ? `<p class="mic" id="micHint">🎤 ${esc(t('listening'))}</p>` : ''}</div>
-      <div class="row"><button class="big" id="goneOk">${esc(t('kaiFound'))}</button></div>`);
+      <div class="row"><button class="big" id="goneOk">${esc(fill(t('kaiFound')))}</button></div>`);
     speak(txt);
     byId('goneOk').onclick = () => callKai();
   }
@@ -4180,7 +4188,7 @@ const Mini = (function () {
     drawSprite(kaiFrame(k), k.x, k.y + 2, k.face < 0, vis);
   }
   function kaiPhysics(k, dt) {
-    if (!k.ground) { k.vy += 2300 * dt; k.y += k.vy * dt; if (k.y >= GY) { k.y = GY; k.vy = 0; k.ground = true; } }
+    if (!k.ground) { k.vy += (k.g || 2300) * dt; k.y += k.vy * dt; if (k.y >= GY) { k.y = GY; k.vy = 0; k.ground = true; k.g = undefined; } }   // k.g = eigene Schwerkraft (z. B. Riesensprung an der Schanze: höher schweben)
     k.dist += Math.abs(k.vx) * dt; k.blink = Math.max(0, k.blink - dt);
   }
   function jump(k, v) { if (k.ground) { k.ground = false; k.vy = -(v || 980); SFX.jump(); } }
@@ -5048,10 +5056,11 @@ const Mini = (function () {
           if (k.ground && u > 0 && u < 0.92) { k.y = GY - o.h * 1.1 * u; continue; }
           if (k.ground && u >= 0.92) {
             o.done = true; k.ground = false;
-            if (o.boost || INPUT.act) {   // Riesensprung mit Rückwärtssalto, oben aus dem Bild – beim Herunterfliegen Münzen im Bogen
-              k.vx = 520; k.vy = -1900; k.spin = 0; k.spinT = 0; float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star();
+            if (o.boost || INPUT.act) {   // Riesensprung mit Rückwärtssalto – bleibt ganz im Bild (nur ~260 px hoch, dafür langsamer = lange in der Luft), beim Herunterfliegen Münzen im Bogen
+              const VY = 655, G = 820;   // ergibt ca. 1,7 s in der Luft, der Salto (1,1 s) ist vor der Landung fertig
+              k.vx = 520; k.vy = -VY; k.g = G; k.spin = 0; k.spinT = 0; float(t('rampJump'), k.x, GY - 260, '#ffe28a'); SFX.star();
               const x0 = k.x, y0 = k.y;
-              for (const tt of [1.42, 1.52, 1.61]) if (S.coinN < COINS) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coins.push({ id, x: x0 + 520 * tt, y: y0 - 90 - (1900 * tt - 1150 * tt * tt) }); }
+              for (const tt of [1.15, 1.3, 1.45]) if (S.coinN < COINS) { const id = coinId(S.coinN++); if (!coinTaken(id)) S.coins.push({ id, x: x0 + 520 * tt, y: y0 - 90 - (VY * tt - G / 2 * tt * tt) }); }
             } else { k.vy = -520; tone(500, 0.1, 'sine', 0.06, 700); }   // ohne Springen: nur ein kleiner Hüpfer
           }
           continue;
