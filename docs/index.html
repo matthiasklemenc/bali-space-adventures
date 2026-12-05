@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{height:100%;background:var(--sky);overflow:hidden;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;
   user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
-canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas#game{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
 button{font:inherit;cursor:pointer;border:0}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;overflow:auto;
   padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
@@ -2086,10 +2086,17 @@ function loadImage(src) { const i = new Image(); i.src = src; return i; }
 // ---------- Zeichenfläche ----------
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const VH = 720; let VW = 1280, SC = 1, DPR = 1;
+// Schmaler als 16:9 (z. B. enges Browserfenster): das ganze Spielbild wird kleiner (oben/unten dunkler Rand), statt links/rechts abgeschnitten.
+// Breiter (Handy quer) bleibt wie bisher: volle Höhe, mehr Bild in der Breite.
+const MIN_AR = 16 / 9;
+let CVX = 0, CVY = 0;   // wo die Zeichenfläche auf dem Bildschirm beginnt (CSS-Pixel)
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = Math.round(innerWidth * DPR); cv.height = Math.round(innerHeight * DPR);
-  SC = innerHeight / VH; VW = innerWidth / SC;
+  const w = innerWidth, h = Math.min(innerHeight, Math.round(w / MIN_AR));
+  CVX = 0; CVY = Math.round((innerHeight - h) / 2);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.style.top = CVY + 'px'; cv.style.left = '0px';
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  SC = h / VH; VW = w / SC;
 }
 addEventListener('resize', resize); resize();
 function drawSprite(f, x, y, flip, alpha, scale) {
@@ -2449,6 +2456,7 @@ const Lys = (function () {
     return fr[0].img.src;
   }
   function at(id, x, y, h, hooks) {
+    x += CVX; y += CVY;   // Spielpunkt -> Bildschirmpunkt (Zeichenfläche kann oben/unten einen Rand haben)
     ensure(); if (cur !== id) { closeBub(); cur = id; } hk = hooks;
     const now = performance.now(), bob = isOpen ? 0 : Math.sin(now / 450) * h * 0.03;
     pos = { x, y, h };
@@ -5991,15 +5999,15 @@ const Market = (function () {
   function resizeCv() {
     const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     cvs.width = Math.round(r.width * d); cvs.height = Math.round(r.height * d);
-    const s = Math.max(cvs.width / IW, cvs.height / IH);
+    const s = Math.min(cvs.width / IW, cvs.height / IH);   // ganzes Bild sichtbar (schmaleres Fenster = kleiner, nichts abgeschnitten)
     view = { s, ox: (cvs.width - IW * s) / 2, oy: (cvs.height - IH * s) / 2 };
   }
   function part(img, x, y, w, h) { if (img.complete && img.naturalWidth) c2.drawImage(img, x, y, w, h, x, y, w, h); }
   function draw(now) {
     if (!on) return;
     const dt = Math.min(0.05, (now - now0) / 1000); now0 = now;
-    if (cvs.width !== Math.round(cvs.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2))) resizeCv();
-    c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#7ec0ee'; c2.fillRect(0, 0, cvs.width, cvs.height);
+    { const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (cvs.width !== Math.round(r.width * d) || cvs.height !== Math.round(r.height * d)) resizeCv(); }
+    c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#061430'; c2.fillRect(0, 0, cvs.width, cvs.height);
     c2.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
     if (bg.complete && bg.naturalWidth) c2.drawImage(bg, 0, 0, IW, IH);
     const f = IMG.marco && IMG.marco.frames[marcoFrame(dt)];
@@ -6119,9 +6127,12 @@ const Shop = (function () {
     place();
   }
   function place() {
-    const W = cfg.iw, cw = cvs.width, ch = cvs.height, s = Math.max(cw / W, ch / 720);
-    const half = cw / 2 / s; cx = Math.max(half, Math.min(W - half, cx));
-    view = { s, ox: cw / 2 - cx * s, oy: ch - 720 * s };   // unten bündig
+    // Der Bereich cfg.view (Theke + alle Souvenirs) ist immer ganz sichtbar: wird das Fenster schmaler, wird das ganze Bild kleiner
+    // (Rand oben/unten), statt dass links/rechts etwas verschwindet. Ist Platz übrig, sieht man mehr vom Bild und kann wischen.
+    const W = cfg.iw, cw = cvs.width, ch = cvs.height, V = cfg.view || [0, W], s = Math.min(ch / 720, cw / (V[1] - V[0]));
+    const half = cw / 2 / s;
+    cx = W * s <= cw ? W / 2 : Math.max(half, Math.min(W - half, cx));
+    view = { s, ox: cw / 2 - cx * s, oy: (ch - 720 * s) / 2 };   // senkrecht in der Mitte
     const can = W * s > cw + 4;
     byId('shopL').classList.toggle('on', can && cx > half + 4); byId('shopR').classList.toggle('on', can && cx < W - half - 4);
   }
@@ -6133,10 +6144,10 @@ const Shop = (function () {
   function draw(now) {
     if (!on) return;
     const dt = Math.min(0.05, (now - now0) / 1000); now0 = now;
-    if (cvs.width !== Math.round(cvs.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2))) resizeCv();
+    { const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (cvs.width !== Math.round(r.width * d) || cvs.height !== Math.round(r.height * d)) resizeCv(); }
     if (goal !== null) { cx += (goal - cx) * Math.min(1, dt * 7); if (Math.abs(goal - cx) < 1) { cx = goal; goal = null; } place(); }
     c2.setTransform(1, 0, 0, 1, 0, 0);
-    c2.fillStyle = cfg.top; c2.fillRect(0, 0, cvs.width, cvs.height);
+    c2.fillStyle = '#061430'; c2.fillRect(0, 0, cvs.width, cvs.height);
     c2.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
     if (ready(bg)) c2.drawImage(bg, 0, 0, cfg.iw, 720);
     const sp = IMG[cfg.seller], f = sp && sp.frames[frame(dt)];
@@ -6633,7 +6644,7 @@ const Oslo = (function () {
   }
 
   // ---------- Tippen / Maus ----------
-  function world(e) { return { x: e.clientX / SC + cam(), y: e.clientY / SC }; }
+  function world(e) { return { x: (e.clientX - CVX) / SC + cam(), y: (e.clientY - CVY) / SC }; }
   function hit(p) { return spots().find(s => s.poly ? inPoly(s.poly, p.x, p.y) : p.x > s.r[0] - 15 && p.x < s.r[0] + s.r[2] + 15 && p.y > s.r[1] - 15 && p.y < s.r[1] + s.r[3] + 15); }
   cv.addEventListener('pointerdown', e => {
     if (!running || paused || !S || S.next || S.ship.state !== 'parked') return; audio();

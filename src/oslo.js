@@ -242,7 +242,7 @@ const Oslo = (function () {
   }
 
   // ---------- Tippen / Maus ----------
-  function world(e) { return { x: e.clientX / SC + cam(), y: e.clientY / SC }; }
+  function world(e) { return { x: (e.clientX - CVX) / SC + cam(), y: (e.clientY - CVY) / SC }; }
   function hit(p) { return spots().find(s => s.poly ? inPoly(s.poly, p.x, p.y) : p.x > s.r[0] - 15 && p.x < s.r[0] + s.r[2] + 15 && p.y > s.r[1] - 15 && p.y < s.r[1] + s.r[3] + 15); }
   cv.addEventListener('pointerdown', e => {
     if (!running || paused || !S || S.next || S.ship.state !== 'parked') return; audio();

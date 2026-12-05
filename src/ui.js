@@ -256,6 +256,7 @@ const Lys = (function () {
     return fr[0].img.src;
   }
   function at(id, x, y, h, hooks) {
+    x += CVX; y += CVY;   // Spielpunkt -> Bildschirmpunkt (Zeichenfläche kann oben/unten einen Rand haben)
     ensure(); if (cur !== id) { closeBub(); cur = id; } hk = hooks;
     const now = performance.now(), bob = isOpen ? 0 : Math.sin(now / 450) * h * 0.03;
     pos = { x, y, h };

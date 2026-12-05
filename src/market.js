@@ -97,15 +97,15 @@ const Market = (function () {
   function resizeCv() {
     const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     cvs.width = Math.round(r.width * d); cvs.height = Math.round(r.height * d);
-    const s = Math.max(cvs.width / IW, cvs.height / IH);
+    const s = Math.min(cvs.width / IW, cvs.height / IH);   // ganzes Bild sichtbar (schmaleres Fenster = kleiner, nichts abgeschnitten)
     view = { s, ox: (cvs.width - IW * s) / 2, oy: (cvs.height - IH * s) / 2 };
   }
   function part(img, x, y, w, h) { if (img.complete && img.naturalWidth) c2.drawImage(img, x, y, w, h, x, y, w, h); }
   function draw(now) {
     if (!on) return;
     const dt = Math.min(0.05, (now - now0) / 1000); now0 = now;
-    if (cvs.width !== Math.round(cvs.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2))) resizeCv();
-    c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#7ec0ee'; c2.fillRect(0, 0, cvs.width, cvs.height);
+    { const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (cvs.width !== Math.round(r.width * d) || cvs.height !== Math.round(r.height * d)) resizeCv(); }
+    c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#061430'; c2.fillRect(0, 0, cvs.width, cvs.height);
     c2.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
     if (bg.complete && bg.naturalWidth) c2.drawImage(bg, 0, 0, IW, IH);
     const f = IMG.marco && IMG.marco.frames[marcoFrame(dt)];

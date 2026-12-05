@@ -49,9 +49,12 @@ const Shop = (function () {
     place();
   }
   function place() {
-    const W = cfg.iw, cw = cvs.width, ch = cvs.height, s = Math.max(cw / W, ch / 720);
-    const half = cw / 2 / s; cx = Math.max(half, Math.min(W - half, cx));
-    view = { s, ox: cw / 2 - cx * s, oy: ch - 720 * s };   // unten bündig
+    // Der Bereich cfg.view (Theke + alle Souvenirs) ist immer ganz sichtbar: wird das Fenster schmaler, wird das ganze Bild kleiner
+    // (Rand oben/unten), statt dass links/rechts etwas verschwindet. Ist Platz übrig, sieht man mehr vom Bild und kann wischen.
+    const W = cfg.iw, cw = cvs.width, ch = cvs.height, V = cfg.view || [0, W], s = Math.min(ch / 720, cw / (V[1] - V[0]));
+    const half = cw / 2 / s;
+    cx = W * s <= cw ? W / 2 : Math.max(half, Math.min(W - half, cx));
+    view = { s, ox: cw / 2 - cx * s, oy: (ch - 720 * s) / 2 };   // senkrecht in der Mitte
     const can = W * s > cw + 4;
     byId('shopL').classList.toggle('on', can && cx > half + 4); byId('shopR').classList.toggle('on', can && cx < W - half - 4);
   }
@@ -63,10 +66,10 @@ const Shop = (function () {
   function draw(now) {
     if (!on) return;
     const dt = Math.min(0.05, (now - now0) / 1000); now0 = now;
-    if (cvs.width !== Math.round(cvs.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2))) resizeCv();
+    { const r = cvs.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (cvs.width !== Math.round(r.width * d) || cvs.height !== Math.round(r.height * d)) resizeCv(); }
     if (goal !== null) { cx += (goal - cx) * Math.min(1, dt * 7); if (Math.abs(goal - cx) < 1) { cx = goal; goal = null; } place(); }
     c2.setTransform(1, 0, 0, 1, 0, 0);
-    c2.fillStyle = cfg.top; c2.fillRect(0, 0, cvs.width, cvs.height);
+    c2.fillStyle = '#061430'; c2.fillRect(0, 0, cvs.width, cvs.height);
     c2.setTransform(view.s, 0, 0, view.s, view.ox, view.oy);
     if (ready(bg)) c2.drawImage(bg, 0, 0, cfg.iw, 720);
     const sp = IMG[cfg.seller], f = sp && sp.frames[frame(dt)];

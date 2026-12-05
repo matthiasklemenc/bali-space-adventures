@@ -136,10 +136,17 @@ function loadImage(src) { const i = new Image(); i.src = src; return i; }
 // ---------- Zeichenfläche ----------
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const VH = 720; let VW = 1280, SC = 1, DPR = 1;
+// Schmaler als 16:9 (z. B. enges Browserfenster): das ganze Spielbild wird kleiner (oben/unten dunkler Rand), statt links/rechts abgeschnitten.
+// Breiter (Handy quer) bleibt wie bisher: volle Höhe, mehr Bild in der Breite.
+const MIN_AR = 16 / 9;
+let CVX = 0, CVY = 0;   // wo die Zeichenfläche auf dem Bildschirm beginnt (CSS-Pixel)
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = Math.round(innerWidth * DPR); cv.height = Math.round(innerHeight * DPR);
-  SC = innerHeight / VH; VW = innerWidth / SC;
+  const w = innerWidth, h = Math.min(innerHeight, Math.round(w / MIN_AR));
+  CVX = 0; CVY = Math.round((innerHeight - h) / 2);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.style.top = CVY + 'px'; cv.style.left = '0px';
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  SC = h / VH; VW = w / SC;
 }
 addEventListener('resize', resize); resize();
 function drawSprite(f, x, y, flip, alpha, scale) {
