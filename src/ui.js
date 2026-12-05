@@ -1,7 +1,7 @@
 // ===== Menüs: Start, Figurenwahl, Reisekarte, Norwegen, Dialoge =====
 const CHARS = [
-  { id: 'kai', name: 'Kai', img: 'kai_stand', ready: true },
-  { id: 'bali', name: 'Bali', img: 'bali_stand', ready: true },
+  { id: 'kai', name: 'Kai', img: 'kai_card', ready: true },
+  { id: 'bali', name: 'Bali', img: 'bali_card', ready: true },
   { id: 'luna', name: 'Luna', ready: false },
   { id: 'mateo', name: 'Mateo', ready: false },
 ];

@@ -3252,5 +3252,25 @@
   "entgruenen": true,
   "anker_links": 0.12,
   "_hinweis": "vorerst Bild 1 vom Laufzyklus (eigenes Stehbild fehlt noch)"
+ },
+ "kai_card": {
+  "bogen": "Frankreich/Kai duckt sich.png",
+  "bilder": [
+   1
+  ],
+  "hoehe": 330,
+  "gruen": true,
+  "entgruenen": 2,
+  "_hinweis": "Figurenwahl: grosses, scharfes Bild von Kai (Bild 1 = steht, Seite rechts). Nur für die Karte, nicht im Spiel."
+ },
+ "bali_card": {
+  "bogen": "Bali/Bali duckt sich 02.png",
+  "bilder": [
+   1
+  ],
+  "hoehe": 330,
+  "gruen": true,
+  "entgruenen": 2,
+  "_hinweis": "Figurenwahl: grosses, scharfes Bild von Bali (gleiche Pose wie Kai). Nur für die Karte."
  }
 }
