@@ -3186,20 +3186,21 @@
   "weiss_ok": true
  },
  "bali_walk": {
-  "bogen": "Bali/Bali geht 02.png",
+  "bogen": "Bali/Bali geht 03.png",
   "bilder": [
    1,
    2,
    3,
-   4,
    5,
-   6
+   6,
+   7
   ],
   "hoehe": 185,
   "fps": 9,
   "gruen": true,
   "anker_fuesse": true,
-  "entgruenen": true
+  "entgruenen": true,
+  "_hinweis": "Bogen hat 8 Bilder, aber 4+5 sind zwei Auftritte hintereinander (sah aus wie zweimal derselbe Schritt). Richtige Reihenfolge: 1 Auftritt (rechts vorne), 2 Abstossen, 3 Durchschwingen, 5 Auftritt (links vorne), 6 Abstossen, 7 Durchschwingen. 4 und 8 weggelassen."
  },
  "bali_duck": {
   "bogen": "Bali/Bali duckt sich 02.png",

@@ -238,6 +238,9 @@ body:not(:has(#actBtn.on)):not(:has(#duckBtn.on)) .movepad{left:0;right:0;paddin
 body:not(:has(#actBtn.on)):not(:has(#duckBtn.on)) .movepad .mv{pointer-events:auto}
 .sect.bonust{background:linear-gradient(160deg,#e8a33a,#a85a12)}
 .sect.shopt{background:linear-gradient(160deg,#b0436a,#5a1f3f)}
+/* Zurück-Knopf oben links während der Spiele (04.12.) */
+.backbtn{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:6;display:none;white-space:nowrap}
+.backbtn.vis{display:block}
 </style>
 </head>
 <body>

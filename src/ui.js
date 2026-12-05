@@ -47,6 +47,23 @@ const FS = (() => {
   if (pb) new MutationObserver(vis).observe(pb, { attributes: true, attributeFilter: ['class'] }); vis();
   return { toggle, can };
 })();
+// Zurück-Knopf oben links: sichtbar, solange der Pause-Knopf sichtbar ist (also in jedem Spiel).
+// Er macht dasselbe wie "Zurück" im Pause-Fenster (bzw. im Start-Fenster eines Spiels).
+(function () {
+  const pb = byId('pauseBtn'), bb = byId('backBtn'), hud = byId('hud');
+  const upd = () => {
+    const on = pb.classList.contains('on'); bb.classList.toggle('vis', on);
+    hud.style.left = on ? (bb.offsetLeft + bb.offsetWidth + 10) + 'px' : '';   // Anzeige oben rechts neben den Knopf schieben
+  };
+  new MutationObserver(upd).observe(pb, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', upd);
+  bb.addEventListener('click', e => {
+    e.stopPropagation(); bb.blur(); SFX.click();
+    const open = byId('pB') || byId('dlgBack'); if (open) { open.click(); return; }
+    if (INPUT.on && INPUT.on.pause) INPUT.on.pause();
+    const b = byId('pB'); if (b) b.click();
+  });
+})();
 ttsBtn.addEventListener('click', e => { e.stopPropagation(); SAVE.tts = !SAVE.tts; store(); refreshToggles(); if (!SAVE.tts) stopSpeak(); else speak(t('readAloud')); });
 
 // ---------- Startbildschirm ----------
