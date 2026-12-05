@@ -117,6 +117,20 @@ function loadSprites() {
   }
   return Promise.all(all);
 }
+// Gewählte Figur: Bilder 'kai_xxx' werden durch '<figur>_xxx' ersetzt (z. B. bali_walk), wo es sie schon gibt – sonst bleibt das Kai-Bild.
+// Hat die Figur weniger Bilder als Kai (z. B. Sprung), werden ihre Bilder wiederholt.
+const IMG_BASE = {};
+function applyChar() {
+  for (const k in IMG) if (!(k in IMG_BASE)) IMG_BASE[k] = IMG[k];
+  const c = (SAVE && SAVE.char) || 'kai';
+  for (const k in IMG_BASE) {
+    if (!k.startsWith('kai_')) continue;
+    const alt = c !== 'kai' && IMG_BASE[c + k.slice(3)];
+    if (!alt) { IMG[k] = IMG_BASE[k]; continue; }
+    const n = IMG_BASE[k].frames.length, F = alt.frames;
+    IMG[k] = { fps: alt.fps, frames: F.length >= n ? F : Array.from({ length: n }, (_, i) => F[i % F.length]) };
+  }
+}
 function loadImage(src) { const i = new Image(); i.src = src; return i; }
 
 // ---------- Zeichenfläche ----------

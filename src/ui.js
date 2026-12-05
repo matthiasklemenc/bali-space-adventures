@@ -1,7 +1,7 @@
 // ===== Menüs: Start, Figurenwahl, Reisekarte, Norwegen, Dialoge =====
 const CHARS = [
   { id: 'kai', name: 'Kai', img: 'kai_stand', ready: true },
-  { id: 'bali', name: 'Bali', ready: false },
+  { id: 'bali', name: 'Bali', img: 'bali_stand', ready: true },
   { id: 'luna', name: 'Luna', ready: false },
   { id: 'mateo', name: 'Mateo', ready: false },
 ];
@@ -76,7 +76,7 @@ let pickedChar = 'kai';
 function renderChars() {
   const box = byId('cards');
   box.innerHTML = CHARS.map(c => {
-    const f = c.img && IMG[c.img] && IMG[c.img].frames[0];
+    const A = c.img && (IMG_BASE[c.img] || IMG[c.img]), f = A && A.frames[0];   // Originalbild der Figur (nicht das ersetzte)
     return `<button class="char ${c.ready ? '' : 'lock'} ${pickedChar === c.id ? 'sel' : ''}" data-c="${c.id}">
       ${c.ready ? '' : `<span class="tag">${esc(t('soon'))}</span>`}
       ${f ? `<img src="${f.img.src}" alt="">` : '<span class="q">?</span>'}
@@ -92,7 +92,7 @@ function renderChars() {
 byId('charNext').addEventListener('click', () => {
   SFX.click(); saveChar(); show('scrMap');
 });
-function saveChar() { SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store(); }
+function saveChar() { SAVE.char = pickedChar; SAVE.name = (byId('nameIn').value || 'Kai').trim().slice(0, 16) || 'Kai'; store(); applyChar(); }
 // "Die Geschichte" auf der Figurenwahl: erst Figur + Name merken, dann die Geschichte für diese Figur zeigen, danach zurück zur Figurenwahl
 byId('storyBtn').addEventListener('click', () => { audio(); SFX.click(); saveChar(); Story.open(() => openChar()); });
 

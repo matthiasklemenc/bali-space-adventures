@@ -12,7 +12,7 @@ const Story = (function () {
   function srcOf(n) { const p = PAGES[n], c = SAVE.char || 'kai'; return 'assets/story/' + (WITH_CHAR[p] && c !== 'bali' ? c + '/' : '') + p + '.jpg'; }
   function preload(n) { if (n < PAGES.length && !pre[n]) { const im = new Image(); im.onerror = () => { im.bad = true; }; im.src = srcOf(n); pre[n] = im; } }
   function render() {
-    const src = srcOf(i), txt = fill(t('story' + (i + 1))), im = byId('stImg');
+    const src = srcOf(i), txt = fill(t('story' + (i + 1) + (i === 0 && SAVE.char === 'bali' ? 'bali' : ''))), im = byId('stImg');
     byId('stMiss').style.display = 'none'; im.style.display = '';
     im.onerror = () => { im.style.display = 'none'; byId('stMiss').style.display = ''; byId('stBg').style.backgroundImage = 'none'; };
     im.src = src; byId('stBg').style.backgroundImage = `url(${src})`;

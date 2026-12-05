@@ -3154,5 +3154,102 @@
   "anker_fuesse": true,
   "entgruenen": true,
   "_hinweis": "Lavendelfeld: Kai duckt sich vor Bienen. Bogen: 1 steht, 2 geht in die Hocke, 3 geduckt Augen zu, 4 geduckt blinzelt. Benutzt 3+4; Grösse nach Bild 1 (= stehender Kai 175)"
+ },
+ "bali_stand": {
+  "bogen": "Bali/Bali geht 02.png",
+  "bilder": [
+   1
+  ],
+  "hoehe": 185,
+  "gruen": true,
+  "entgruenen": true,
+  "_hinweis": "Bali (8 Jahre, Matts Wahl 04.12.) – Stehbild = Bild 1 vom Gehzyklus. Bali ist etwas grösser als Kai (175)."
+ },
+ "bali_cheer": {
+  "bogen": "Bali/Bali Charakterbogen 02_transparent.png",
+  "bilder": [
+   8
+  ],
+  "hoehe": 170,
+  "weiss_ok": true
+ },
+ "bali_jump": {
+  "bogen": "Bali/Bali Charakterbogen 02_transparent.png",
+  "bilder": [
+   7
+  ],
+  "hoehe_ref": [
+   3
+  ],
+  "hoehe": 185,
+  "_hinweis": "vorerst nur 1 Sprungbild aus dem Charakterbogen; das Spiel wiederholt es für alle Sprungphasen, bis 'Bali springt' da ist",
+  "weiss_ok": true
+ },
+ "bali_walk": {
+  "bogen": "Bali/Bali geht 02.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "hoehe": 185,
+  "fps": 9,
+  "gruen": true,
+  "anker_fuesse": true,
+  "entgruenen": true
+ },
+ "bali_duck": {
+  "bogen": "Bali/Bali duckt sich 02.png",
+  "bilder": [
+   3,
+   4
+  ],
+  "hoehe_ref": [
+   1
+  ],
+  "hoehe": 185,
+  "fps": 2,
+  "gruen": true,
+  "anker_fuesse": true,
+  "entgruenen": true
+ },
+ "bali_sled": {
+  "bogen": "Norwegen/Bali Hundeschlitten mit lila Jacke.png",
+  "bilder": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "raster": [
+   3,
+   2
+  ],
+  "hoehe": 215,
+  "fps": 10,
+  "gruen": true,
+  "entgruenen": true,
+  "anker_links": 0.12,
+  "_hinweis": "Bali auf Hundeschlitten: 1-3 stehend, 4-6 Hocke (wie kai_sled). Raster, weil die dünnen Leinen Hunde und Schlitten trennen."
+ },
+ "bali_sled_stand": {
+  "bogen": "Norwegen/Bali Hundeschlitten mit lila Jacke.png",
+  "bilder": [
+   1
+  ],
+  "raster": [
+   3,
+   2
+  ],
+  "hoehe": 215,
+  "gruen": true,
+  "entgruenen": true,
+  "anker_links": 0.12,
+  "_hinweis": "vorerst Bild 1 vom Laufzyklus (eigenes Stehbild fehlt noch)"
  }
 }
